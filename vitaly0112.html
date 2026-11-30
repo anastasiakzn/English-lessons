@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vitaliy: exam prep, vocabulary and grammar (01.12)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Onest:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEEF2; --paper:#FFFFFF; --ink:#1D2230; --muted:#5E6677; --line:#D6DAE1;
+  --v:#0E6B5C; --v-soft:#E0EFEB; --g:#3A4AA6; --g-soft:#E6E9F7;
+  --ok:#1F8A4C; --ok-soft:#E2F3E8; --bad:#B3261E; --bad-soft:#FBE8E6; --key:#FFF0B3;
+}
+body[data-block="v"]{--acc:var(--v);--acc-soft:var(--v-soft)}
+body[data-block="g"]{--acc:var(--g);--acc-soft:var(--g-soft)}
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+.top{max-width:1000px;margin:0 auto;padding:28px 20px 14px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top h1{font-family:'Literata',Georgia,serif;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.12;margin:0}
+.top p{margin:6px 0 0;color:var(--muted)}
+.blocks{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.blocks button{border:0;background:none;padding:8px 18px;border-radius:10px;text-align:left;font-weight:600;color:var(--muted)}
+.blocks button small{display:block;font-weight:400;font-size:.78rem}
+.blocks button[aria-pressed="true"]{background:var(--acc);color:#fff}
+
+.tabs{max-width:1000px;margin:0 auto;padding:4px 20px 2px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px 6px 6px;font-size:.92rem}
+.tab .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-size:.8rem;font-weight:700;margin-right:8px}
+.tab[aria-selected="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}
+
+.ex{max-width:1000px;margin:14px auto 48px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 30px}
+.ex-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ex-head h2{font-family:'Literata',Georgia,serif;font-weight:600;font-size:1.65rem;margin:0}
+.time{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.instr{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:10px 14px;margin-top:12px}
+.instr p{margin:0;flex:1}
+
+.parts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 0}
+.part{min-width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:.9rem;padding:0 8px}
+.part.done{border-color:var(--acc);color:var(--acc)}
+.part[aria-current="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.set-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
+.set-title{font-family:'Literata',Georgia,serif;font-size:1.25rem;font-weight:600;margin:0}
+.score{font-size:.9rem;color:var(--muted)}
+.score b{color:var(--ink)}
+.linkbtn{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:.85rem;padding:0 0 0 10px}
+
+.box{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;border:1.5px dashed var(--acc);border-radius:12px;margin:12px 0 4px}
+.chip{font-size:.9rem;padding:2px 10px;background:var(--acc-soft);border-radius:999px}
+
+ol.items{list-style:none;counter-reset:q;padding:0;margin:8px 0 0}
+ol.items li{counter-increment:q;display:grid;grid-template-columns:2.1em 1fr auto;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+ol.items li:first-child{border-top:0}
+ol.items li::before{content:counter(q);color:var(--muted);font-variant-numeric:tabular-nums;padding-top:5px;font-size:.9rem}
+.txt{font-family:'Literata',Georgia,serif;font-size:1.06rem;line-height:1.75}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:96px;padding-top:2px}
+.reveal{grid-column:2 / -1;font-size:.93rem}
+.reveal:empty{display:none}
+
+select,input[type="text"]{font-family:'Onest',system-ui,sans-serif;font-size:.95rem;color:var(--ink);border:0;border-bottom:2px solid var(--acc);background:var(--acc-soft);padding:2px 6px;border-radius:5px 5px 0 0;max-width:100%}
+select{padding-right:2px}
+.ok{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.key{background:var(--key);padding:1px 7px;border-radius:5px;font-family:'Onest',system-ui,sans-serif;font-size:.9rem;line-height:1.5;display:inline-block}
+.tick{color:var(--ok);font-weight:700}
+.cross{color:var(--bad);font-weight:700}
+.ans{font-size:.84rem;font-weight:600;border:1px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:8px;padding:4px 12px}
+.ans:hover{background:var(--acc-soft)}
+.opts{display:block;font-family:'Onest',system-ui,sans-serif}
+.opt{font-size:.92rem;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:3px 12px;margin:6px 6px 0 0}
+.opt.chosen{border-color:var(--acc);background:var(--acc-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+.blank{display:inline-block;width:3.6em;border-bottom:2px solid var(--ink);margin:0 3px;vertical-align:-3px}
+.def{color:var(--ink)}
+.orig{display:block}
+.kw{display:inline-block;font-family:'Onest',system-ui,sans-serif;font-weight:700;letter-spacing:.05em;font-size:.8rem;background:var(--ink);color:#fff;padding:1px 9px;border-radius:5px;margin:6px 0 2px}
+.stem{display:block}
+.fixrow{display:block;margin-top:8px;font-family:'Onest',system-ui,sans-serif;font-size:.95rem;color:var(--muted)}
+.jumble{display:block;font-style:italic;color:var(--muted)}
+input.wide{width:100%;margin-top:8px;font-family:'Onest',system-ui,sans-serif}
+.why{display:block;margin-top:6px;padding:6px 10px;border-left:3px solid var(--bad);background:#FAFAFB;border-radius:0 6px 6px 0;line-height:1.5}
+.why.ok-why{border-left-color:var(--ok)}
+.reveal .key + .why{margin-top:6px}
+
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.nav button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 16px;font-weight:600}
+.nav button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav button[disabled]{opacity:.35;cursor:default}
+
+@media (max-width:640px){
+  .top{padding:20px 14px 10px}
+  .tabs{padding:4px 14px 2px}
+  .ex{padding:18px 16px;border-radius:14px;margin:10px 8px 40px}
+  ol.items li{grid-template-columns:1.8em 1fr}
+  .side{grid-column:2;flex-direction:row-reverse;justify-content:flex-end;align-items:center;min-width:0}
+}
+@media (prefers-reduced-motion:no-preference){.opt,.ans,.part,.tab{transition:background-color .12s,border-color .12s}}
+</style>
+</head>
+<body data-block="v">
+
+<header class="top">
+  <div>
+    <h1>Exam prep: vocabulary and grammar</h1>
+    <p>Vitaliy · Tuesday, 01.12</p>
+  </div>
+  <nav class="blocks" aria-label="Blocks">
+    <button data-block="v" aria-pressed="true">Vocabulary<small id="tv"></small></button>
+    <button data-block="g" aria-pressed="false">Grammar<small id="tg"></small></button>
+  </nav>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Exercises"></nav>
+<main id="panel"></main>
+
+<script id="data">
+const DATA = [
+
+/* ===================== VOCABULARY ===================== */
+
+{block:`v`, id:`v1`, type:`mc`, min:6, title:`Idioms & fixed expressions`,
+ en:`Choose the expression that best completes each sentence.`,
+ sets:[{t:``, items:`
+She never waits for opportunities to come to her — she is a real ___ who creates her own projects. | *go-getter / worrywart / wet blanket | • go-getter — предприимчивый, энергичный и целеустремленный человек; • worrywart — человек, который вечно тревожится по пустякам; • wet blanket — зануда, человек, который портит всем настроение.
+He loves lecturing doctors about medicine even though he has zero training; he's such ___. | *a know-it-all / an early bird / a night owl | • a know-it-all — всезнайка, умник; • an early bird — «жаворонок» (человек, который рано встает); • a night owl — «сова» (человек, который поздно ложится).
+The two co-founders have been ___ over the company's marketing budget for months. | *at odds / at ease / at fault | • at odds — в разногласиях, в конфликте; • at ease — свободно, непринужденно, спокойно; • at fault — виноватый, в ответе за ошибку.
+When the fire alarm went off in the cockpit, the pilot didn't panic — she clearly ___. | *has nerves of steel / has a sweet tooth / has a soft spot | • have nerves of steel — иметь железные нервы; • have a sweet tooth — быть сладкоежкой; • have a soft spot (for) — питать слабость, симпатию к кому-либо.
+Watching that horror film alone at midnight made me ___. | *scared stiff / ill at ease / down-to-earth | • scared stiff — напуганный до смерти, оцепеневший от страха; • ill at ease — не в своей тарелке, скованно; • down-to-earth — приземленный, практичный.
+You look completely exhausted — take five minutes to ___ before we go into the boardroom. | *pull yourself together / beat around the bush / get your wires crossed | • pull oneself together — взять себя в руки, собраться; • beat around the bush — ходить вокруг да около; • get one's wires crossed — неправильно понять друг друга.
+Public speakers often weave personal stories into their talks to ___ with the audience. | *bridge the gap / blur the line / set boundaries | • bridge the gap — преодолеть разрыв, навести мосты; • blur the line — размыть границу; • set boundaries — установить личные границы.
+When the thunder crashed right above our tent, everyone inside ___. | *got goosebumps / went to pieces / made headlines | • get goosebumps — покрыться мурашками (от страха, холода или восторга); • go to pieces — расклеиться, потерять самообладание; • make headlines — попасть в заголовки новостей.
+He never buys a round of drinks for his colleagues; everyone in the office knows he's a total ___. | *cheapskate / prodigy / busybody | • cheapskate — скряга, скупой человек; • prodigy — вундеркинд, одаренный ребенок; • busybody — любопытный человек, сующий нос в чужие дела.
+Despite her huge fame, she remains remarkably ___ and still takes the bus to work. | *down-to-earth / high-and-mighty / on edge | • down-to-earth — приземленный, простой в общении, без заносчивости; • high-and-mighty — высокомерный, надменный; • on edge — на взводе, как на иголках.`}]},
+
+{block:`v`, id:`v2`, type:`gap`, mode:`select`, min:6, title:`Phrasal verbs in action`,
+ en:`Complete each sentence with a phrasal verb from the box.`,
+ sets:[{t:``, items:`
+Huge dark storm clouds began to ___ the little fishing village. | bear down on | Bear down on — стремительно надвигаться, приближаться с угрозой.
+Stop ___ and tell me directly whether the deal is going ahead. | beating around the bush | Beat around the bush — ходить вокруг да около, уходить от прямого ответа.
+If you don't set boundaries, work stress will inevitably ___ into your personal life. | spill over | Spill over — переплеснуться, выйти за пределы и затронуть другую сферу.
+She tried to ___ her fear of flying by reading a gripping novel during takeoff. | shake off | Shake off — стряхнуть, избавиться от неприятного чувства или состояния.
+A good mentor knows how to ___ hidden strengths in every student. | bring out | Bring out — раскрывать, выявлять лучшие качества.
+The investors decided to ___ when they realised the financial figures had been faked. | back out | Back out — пойти на попятную, отказаться от участия в сделке.
+Let's schedule a call tomorrow to ___ the final details of the contract. | nail down | Nail down — окончательно согласовать, точно зафиксировать детали.
+You don't need to ___ every single detail of the trip — leave some room for spontaneity! | map out | Map out — детально распланировать (или come up with / nail down).
+After a hectic ten-hour shift, I just want to put on some quiet music and ___. | wind down | Wind down — постепенно расслабиться, сбросить напряжение.
+The editor asked him to ___ his harsh criticism so the article wouldn't seem offensive. | water down | Water down — смягчить, сгладить резкость высказывания.
+Many childhood phobias ___ a single distressing incident that happened years earlier. | stem from | Stem from — происходить из, иметь корнями что-либо.
+Even when the odds were against them, the underdog team refused to give up and ___. | put up a fight | Put up a fight — оказать упорное сопротивление, побороться.`}]},
+
+{block:`v`, id:`v3`, type:`gap`, mode:`type`, min:6, title:`Word formation`,
+ en:`Use the word in capitals to form a word that fits the gap.`,
+ sets:[{t:``, items:`
+He is a ___ worker who never leaves a task half-done. (CONSCIENCE) | conscientious | Conscience → conscientious: добросовестный, сознательный.
+After three nights without proper sleep, sheer ___ forced him to cancel the trip. (TIRE) | tiredness | Tire → tiredness: усталость.
+When the teleprompter crashed, she saved the speech through pure ___. (IMPROVISE) | improvisation | Improvise → improvisation: импровизация.
+The witness's ___ testimony helped the jury reach a fair verdict. (PERSUADE) | persuasive | Persuade → persuasive: убедительный.
+Leading questions from detectives can easily lead to the ___ of eyewitness memories. (DISTORT) | distortion | Distort → distortion: искажение.
+Success in ultramarathons depends as much on mental ___ as on physical speed. (ENDURE) | endurance | Endure → endurance: выносливость.
+Elderly citizens are often more ___ to online banking scams. (SUSCEPTIBLE) | susceptibility;susceptible | В данном контексте после more требуется прилагательное: susceptible (восприимчивый).
+The new virtual reality museum offers an ___ journey into ancient Rome. (IMMERSE) | immersive | Immerse → immersive: с полным погружением, иммерсивный.
+In many countries, primary education is ___ for all children. (COMPEL) | compulsory | Compel → compulsory: обязательный, принудительный.
+Despite early ___, the young inventor kept testing new prototypes. (DISCOURAGE) | discouragement | Discourage → discouragement: разочарование, потеря присутствия духа.
+The company promised full ___ regarding how user data is collected. (TRANSPARENT) | transparency | Transparent → transparency: прозрачность, открытость.
+Realising she had sent the email to the wrong client, she ___ tried to recall it. (HASTE) | hastily | Haste → hastily: поспешно, второпях.`}]},
+
+{block:`v`, id:`v4`, type:`fix`, mode:`type`, label:`Correct preposition:`, min:6, title:`Prepositions: spot the mistake`,
+ en:`Each sentence has ONE wrong preposition. Type ONLY the correct preposition.`,
+ sets:[{t:``, items:`
+The scholarship is open to all students, irrespective from their background. | of | Irrespective OF something — независимо от чего-либо.
+Nobody is completely immune from clever marketing manipulation. | to | Immune TO something — невосприимчивый к чему-либо.
+His erratic schedule is incompatible to having a regular nine-to-five job. | with | Incompatible WITH something — несовместимый с чем-либо.
+Only residents over eighteen are eligible to a free library card. | for | Eligible FOR something — имеющий право на что-либо.
+Parents are naturally anxious for their teenagers' exam results. | about | Anxious ABOUT something — тревожащийся о чем-либо.
+She has always been keen in learning rare foreign languages. | on | Keen ON doing something — сильно увлеченный чем-либо.
+Even experienced mountaineers stood in awe for the sheer ice wall. | of | Be in awe OF something/somebody — испытывать благоговейный трепет перед чем-либо.
+The two departments are constantly at odds to how to split the budget. | over;with | Be at odds WITH somebody OVER something — быть в разногласиях.
+Meditation can help free your mind of unnecessary anxiety. | from | Free somebody/something FROM something — освобождать от чего-либо.
+Strict encryption prevents hackers to accessing confidential files. | from | Prevent somebody/something FROM doing something — препятствовать.
+They searched the entire archive for clues, but for no avail. | to | To no avail — безуспешно, тщетно.
+She is remarkably adept in calming down anxious passengers during turbulence. | at | Adept AT doing something — искусный, умелый в чем-либо.`}]},
+
+{block:`v`, id:`v5`, type:`def`, mode:`select`, min:6, title:`Match the definition`,
+ en:`Select the word or phrase from the box that matches each definition.`,
+ sets:[{t:``, items:`
+Understanding a situation only after it has happened | hindsight | Hindsight — понимание задним числом.
+A person who saw a crime or an accident happen | eyewitness | Eyewitness — очевидец, свидетель.
+Solving problems through an indirect and creative approach | lateral thinking | Lateral thinking — нестандартное, латеральное мышление.
+Medical methods or remedies that are fake and dishonest | quackery | Quackery — шарлатанство, знахарство.
+Unfair preference for or against one person or group | bias | Bias — предвзятость, необъективность.
+A strong feeling that you are suited for a particular career | vocation | Vocation (или calling) — призвание.
+Material things that make daily life comfortable and pleasant | creature comforts | Creature comforts — привычные бытовые удобства.
+A deep and accurate understanding of a complex problem | insight | Insight — глубокое понимание, проникновение в суть.
+A hidden danger or unexpected difficulty in a plan | pitfall | Pitfall — подводный камень, скрытая ловушка.
+A confused or disorganized mixture of different things | mishmash | Mishmash — мешанина, сумбур.
+Widespread and very common, especially of something bad | rife | Rife — широко распространенный, изобилующий.
+Awkward, slow, and complicated to use or carry | cumbersome | Cumbersome — громоздкий, неуклюжий, неповоротливый.`}]},
+
+{block:`v`, id:`v6`, type:`gap`, mode:`select`, min:6, title:`Vocabulary in context: article`,
+ en:`Complete the article with the target words from the box.`,
+ sets:[{t:``, items:`
+Human memory is far less reliable than most people assume — it does not record events like a camera, but rather reconstructs them, which makes it easy to ___. | distort | Distort — искажать, перевирать.
+Even a single ___ question from a police officer can plant false details in a witness's mind. | suggestive | Suggestive — наводящий на определенную мысль.
+Once a false detail is accepted, it blends seamlessly with real memories until the person can no longer ___ fact from fiction. | differentiate | Differentiate — различать, проводить грань.
+In an era when online ___ spreads faster than verified journalism, critical thinking is essential. | misinformation | Misinformation — дезинформация, ложные сведения.
+Algorithms often trap users inside a filter bubble, keeping alternative viewpoints completely ___. | out of view | Out of view — вне поля зрения.
+When sensational headlines ___ our emotions, we are much more likely to share a story without checking its source. | trigger | Trigger — запускать реакцию, провоцировать эмоции.
+Some viral stories are pure ___ designed solely to generate clicks and advertising revenue. | smoke and mirrors | Smoke and mirrors — обманчивая видимость, пускание пыли в глаза.
+To avoid falling for clever tricks, readers should remain ___ of dramatic claims that lack credible evidence. | wary | Wary — настороженный, осмотрительный.
+Taking a moment to pause and ___ on why a post makes us angry helps break the cycle of impulsive sharing. | reflect | Reflect (on/upon) — размышлять, обдумывать.
+At the end of the day, cultivating healthy scepticism is an ___ skill in the digital age. | invaluable | Invaluable — бесценный, неоценимый.`}]},
+
+/* ===================== GRAMMAR ===================== */
+
+{block:`g`, id:`g1`, type:`kw`, min:12, title:`Impersonal passive constructions`,
+ en:`Complete the second sentence so that it has a similar meaning to the first, using the word given.`,
+ sets:[{t:``, items:`
+People widely believe that chronic stress impairs long-term memory. | BELIEVED | It ___ chronic stress impairs long-term memory. | is widely believed that | Безличная пассивная конструкция: It + is + наречие + V3 + that...
+Journalists report that the stolen historical artefacts were smuggled abroad yesterday. | REPORTED | The stolen historical artefacts ___ abroad yesterday. | are reported to have been smuggled | Действие произошло в прошлом (yesterday) в пассивном залоге → Perfect Passive Infinitive: to have been smuggled.
+Archaeologists think that a massive fire destroyed the ancient library centuries ago. | THOUGHT | The ancient library ___ by a massive fire centuries ago. | is thought to have been destroyed | Прошлое пассивное действие → is thought + to have been destroyed.
+Economists expect that cashless transactions will boost retail growth this year. | EXPECTED | Cashless transactions ___ retail growth this year. | are expected to boost | Будущее действие в личной конструкции передается простым инфинитивом: to boost (без will).
+Everyone knows that the tech giant is developing a lightweight VR headset. | KNOWN | The tech giant ___ a lightweight VR headset. | is known to be developing | Процесс идет прямо сейчас → длительный инфинитив: to be developing.
+Police allege that the scammer stole over two million pounds from investors. | ALLEGED | The scammer ___ over two million pounds from investors. | is alleged to have stolen | Кража произошла раньше обвинения (активный залог) → перфектный инфинитив: to have stolen.
+Experts claim that intermittent fasting enhances cellular repair. | CLAIMED | Intermittent fasting ___ cellular repair. | is claimed to enhance | Постоянное свойство в настоящем → простой инфинитив: to enhance.
+Witnesses said that the suspect had been loitering near the entrance all morning. | SAID | The suspect ___ near the entrance all morning. | was said to have been loitering | Длительное действие до момента в прошлом → was said + to have been loitering.
+Media outlets rumour that the celebrity is on the verge of launching a skincare brand. | RUMOURED | It ___ the celebrity is on the verge of launching a skincare brand. | is rumoured that | Безличная конструкция с that: It is rumoured that...
+Historians consider that this treaty was a turning point in European diplomacy. | CONSIDERED | This treaty ___ a turning point in European diplomacy. | is considered to have been | Состояние в прошлом (was) при оценке в настоящем (is considered) → to have been.
+Analysts estimate that remote workers save up to ten hours a week on commuting. | ESTIMATED | Remote workers ___ up to ten hours a week on commuting. | are estimated to save | Регулярное действие в настоящем → простой инфинитив: to save.
+Insiders suggest that the merger talks collapsed due to a clash of egos. | SUGGESTED | It ___ the merger talks collapsed due to a clash of egos. | is suggested that;was suggested that | Безличная конструкция с that: It is/was suggested that...`}]},
+
+{block:`g`, id:`g2`, type:`mc`, min:10, title:`Participle & relative clauses`,
+ en:`Choose the grammatically correct form to complete each sentence.`,
+ sets:[{t:``, items:`
+___ down the high street, Tom unexpectedly ran into an old university friend. | *Walking / Having walked / Walked | Два действия происходили одновременно («когда он шел по улице»), поэтому используется Present Participle (Walking).
+___ all the bugs in the software, the lead developer finally signed off on the release. | *Having patched / Patching / Patched | Одно действие строго завершилось до начала другого («сначала исправил все баги, и только потом подписал»), поэтому нужен Perfect Participle (Having patched).
+___ by the sudden deafening noise, the stray cat darted under a parked car. | *Alarmed / Having alarmed / Alarming | Пассивная причина («напуганный шумом»): используется Past Participle (Alarmed).
+___ as a management consultant for twelve years, Sarah knew every pitfall in the industry. | *Having worked / Working / Worked | Длительный опыт в прошлом, объясняющий текущий результат («проработав 12 лет...»): Having worked.
+___ that he had left his passport at home, he immediately turned the taxi around. | *Realizing / Having realized / Realized | Мгновенная реакция и причина в один момент: Present Participle (Realizing).
+The local architect, ___ design won the international award, was invited to give a keynote speech. | *whose / whom / which | Притяжательное местоимение («чей проект»): whose.
+The old town hall, ___ was built in 1924, is currently undergoing major restoration. | *which / where / that | После запятой в невыделительном придаточном (где слово является подлежащим: «которое было построено») используется только which.
+She is the senior researcher with ___ I collaborated on the clinical trial. | *whom / who / whose | Сразу после предлога (with) для людей используется только whom.
+The company introduced a flexible policy ___ employees can choose their own working hours. | *whereby / whose / whom | Whereby = «посредством которого, согласно которому».
+___ in a calm, reassuring tone, the paramedic helped the injured cyclist relax. | *Speaking / Spoken / Having spoken | Одновременное активное действие («говоря спокойным тоном»): Speaking.`}]},
+
+{block:`g`, id:`g3`, type:`fix`, mode:`type`, label:`Corrected words:`, min:10, title:`Modals, future & habits: spot the error`,
+ en:`Each sentence has ONE grammatical error. Type ONLY the corrected word or phrase.`,
+ sets:[{t:``, items:`
+You may not bring your printed ticket — the new biometric scanner recognises your face automatically. | need not;don't need to;needn't | Нет необходимости (отсутствие обязанности) передается через need not / needn't / don't need to, а не запретом may not.
+He could pass his driving test easily, but he made a silly mistake while parallel parking. | could have passed | Упущенная возможность в прошлом («мог бы сдать, но не сдал»): could have + V3.
+Quiet please! Take your seats — the keynote speech is bound to begin right now. | about to begin | Действие, которое произойдет в следующую секунду: be about to + V1 (be bound to = неизбежно).
+Look at that climber — he is on the verge to jump across the narrow gap! | of jumping | Устойчивая конструкция: be on the verge OF + V-ing.
+According to the official timetable, the express train is about to depart at 14:20. | due to depart | Событие строго по расписанию передается через be due to + V1.
+Don't worry about the office noise; she is completely used to work in an open-plan space. | used to working | Конструкция be used to требует герундия (V-ing).
+It took him almost four months to get used to drive on the left side of the road. | to driving | Конструкция get used to также сочетается только с герундием (V-ing).
+She might not speak much in meetings, but she did produce brilliant analytical reports every week. | does produce | Первая часть в настоящем времени (Present Simple), поэтому для усиления во второй части нужно does, а не did.
+You had better to double-check all the figures before sending the proposal. | better double-check | После had better идет голый инфинитив без частицы to.
+I'd rather you don't eavesdrop on my private phone conversations. | didn't eavesdrop;didn't | Когда у would rather меняется подлежащее (you), глагол ставится в Past Simple (didn't).`}]},
+
+{block:`g`, id:`g4`, type:`kw`, min:10, title:`Conditionals, wishes & concession`,
+ en:`Complete the second sentence so that it means the same as the first, using the word given.`,
+ sets:[{t:``, items:`
+Even though he possessed no formal management experience, he led the team brilliantly. | DESPITE | ___ no formal management experience, he led the team brilliantly. | Despite possessing;Despite having | После despite требуется герундий (possessing / having) или существительное, а не полное предложение.
+Despite the torrential rain, the outdoor tournament went ahead as scheduled. | THOUGH | ___ raining torrentially, the outdoor tournament went ahead as scheduled. | Even though it was;Although it was | После Even though / Although нужно полноценное придаточное с подлежащим и сказуемым.
+We only avoided a major financial loss because our accountant spotted the error. | FOR | Had ___ our accountant's vigilance, we would have suffered a major financial loss. | it not been for | Устойчивая инверсия 3-го типа: Had it not been for + существительное («Если бы не...»).
+I regret not taking a leap of faith when I had the chance to move abroad. | WISH | I ___ a leap of faith when I had the chance to move abroad. | wish I had taken;wish I'd taken | Сожаление о прошлом после wish выражается через Past Perfect (had taken).
+It drives me crazy that my colleague constantly interrupts me during client calls! | WOULD | If only my colleague ___ me during client calls! | wouldn't interrupt;would not interrupt | Раздражающая привычка другого человека: If only / wish + would(n't) + V1.
+He didn't hone his interview skills, so he isn't working at his dream company now. | HONED | If he ___ his interview skills, he would be working at his dream company now. | had honed | Смешанный тип: условие в прошлом (had honed), результат в настоящем (would be working).
+If you happen to need any further clarification, please do not hesitate to reach out. | SHOULD | ___ any further clarification, please do not hesitate to reach out. | Should you need | Инверсия в 1-м типе условных: Should + subject + V1.
+She won't recover from burnout unless she sets strict boundaries at work. | IF | She won't recover from burnout ___ strict boundaries at work. | if she doesn't set;if she does not set | Unless = if ... not.
+Whether you agree with the decision or not, you still have to implement it. | EVEN | You still have to implement the decision ___ with it. | even if you don't agree;even if you do not agree | Альтернативное условие whether ... or not передается через even if в отрицании.
+I prefer cooking a healthy meal at home to ordering greasy takeaway. | RATHER | I ___ a healthy meal at home than order greasy takeaway. | would rather cook;'d rather cook | Конструкция предпочтения: would rather + V1 ... than + V1.`}]},
+
+{block:`g`, id:`g5`, type:`order`, mode:`type`, min:10, title:`Sentence building: word order`,
+ en:`Put the words in the correct order to make a grammatically accurate sentence.`,
+ sets:[{t:``, items:`
+believed / is / widely / sleep / that / memory / consolidates / it | It is widely believed that sleep consolidates memory. | Безличная пассивная конструкция: It is widely believed that + S + V.
+reported / the / to / artifacts / been / are / stolen / have | The artifacts are reported to have been stolen. | Сложное подлежащее с перфектным пассивным инфинитивом: are reported to have been stolen.
+against / counsel / signing / the / legal / him / advised / contract / the | The legal counsel advised him against signing the contract. | Управление глагола: advise somebody against + V-ing.
+had / his / hacked / yesterday / account / he / bank / got | He got his bank account hacked yesterday.;Yesterday he got his bank account hacked. | Каузативная конструкция get + object + V3 для неприятного происшествия.
+the / spent / entire / data / reviewing / afternoon / we / the | We spent the entire afternoon reviewing the data. | Устойчивая модель: spend + time + V-ing.
+apologised / forgetting / keys / for / his / he / everyone / to | He apologised to everyone for forgetting his keys. | Управление глагола: apologise to somebody for + V-ing.
+not / been / it / had / for / help, / would / failed / have / we / your | Had it not been for your help, we would have failed. | Инверсия 3-го типа: Had it not been for + noun, S + would have V3.
+supposed / were / submit / yesterday / you / report / the / to | You were supposed to submit the report yesterday. | Конструкция ожидания в прошлом: were supposed to + V1.
+no / had / sooner / arrived / than / it / to / started / rain / we | No sooner had we arrived than it started to rain. | Инверсия с No sooner had + S + V3 + than...
+she / does / brilliant / speak / seldom, / yet / write / essays / she | She seldom speaks, yet she does write brilliant essays.;She speaks seldom, yet she does write brilliant essays. | Эмфатическое does в Present Simple для контраста.`}]},
+
+{block:`g`, id:`g6`, type:`gap`, mode:`type`, min:10, title:`Open cloze: grammar in context`,
+ en:`Read the text and write ONE grammatical word in each gap.`,
+ sets:[{t:``, items:`
+For decades, sleep was regarded as a passive state, ___ is now known to be completely inaccurate. | which | Невыделительное определительное придаточное после запятой ко всей предыдущей мысли — which.
+In fact, while we are asleep, our brains are busy sorting through information ___ we absorbed during the day. | that;which | Относительное местоимение для неодушевленного существительного information.
+It is now widely ___ that deep sleep plays a crucial role in committing new skills to memory. | believed;known;accepted;recognised | Безличная пассивная конструкция: It is widely believed/known that...
+Specific neural patterns are thought ___ be reactivated overnight, strengthening key connections. | to | Личная пассивная конструкция (Complex Subject): are thought + TO + инфинитив.
+___ deprived of adequate rest, even the sharpest minds suffer from severe cognitive impairment. | When;If;Once | Сокращенное придаточное с пассивным причастием (When/If deprived of...).
+In one study, students ___ sleep was restricted to five hours scored significantly lower on problem-solving tests. | whose | Притяжательное относительное местоимение («студенты, чей сон был ограничен») — whose.
+___ having consumed strong coffee, sleep-deprived participants still showed slower reaction times. | Despite | Предлог уступки перед герундием (having consumed) без of — Despite.
+Researchers advise ___ pulling all-nighters before important exams or presentations. | against | Управление глагола: advise AGAINST + V-ing («не советовать, отговаривать от чего-либо»).
+___ those students gone to bed two hours earlier, their retention rates would have been far higher. | Had | Инверсия в 3-м типе условных предложений: Had + subject + V3 (вместо If those students had gone).
+Clearly, you ___ not sacrifice your health to be productive — a well-rested brain simply works faster. | need | Модальный глагол отсутствия необходимости: need not (needn't) + голый инфинитив.`}]}
+
+];
+</script>
+
+<script>
+const tabsEl = document.getElementById('tabs');
+const panel = document.getElementById('panel');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const alts = a => a.split(';').map(x => x.trim()).filter(Boolean);
+const norm = s => String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?,\s]+$/, '').trim();
+const loose = s => norm(s).replace(/[.,!?;:"]/g, '').replace(/\s+/g, ' ').trim();
+const sortKey = s => s.toLowerCase().replace(/^(a|an|the|to)\s+/, '');
+
+DATA.forEach(ex => ex.sets.forEach(s => {
+  s.p = s.items.trim().split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split(/\s+\|\s+/));
+  if (ex.mode === 'select') {
+    const seen = new Set(); s.bank = [];
+    s.p.forEach(it => { const w = alts(it[1])[0]; if (!seen.has(w)) { seen.add(w); s.bank.push(w); } });
+    s.bank.sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+  }
+}));
+
+const cur = { block: 'v', ex: 0, set: 0 };
+const state = {};
+const exOf = b => DATA.filter(e => e.block === b);
+const byId = Object.fromEntries(DATA.map(e => [e.id, e]));
+const fmtMin = m => m >= 60 ? `about ${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `about ${m} min`;
+document.getElementById('tv').textContent = fmtMin(exOf('v').reduce((a, e) => a + e.min, 0));
+document.getElementById('tg').textContent = fmtMin(exOf('g').reduce((a, e) => a + e.min, 0));
+
+function control(ex, s, it, k) {
+  if (ex.mode === 'select') {
+    return `<select data-k="${k}" aria-label="Answer"><option value="">choose…</option>${s.bank.map(w => `<option>${esc(w)}</option>`).join('')}</select>`;
+  }
+  const ans = ex.type === 'kw' ? it[3] : it[1];
+  const len = Math.max(...alts(ans).map(a => a.length));
+  return `<input type="text" data-k="${k}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(6, len + 3)}ch">`;
+}
+const fill = (t, ctrl) => t.split('___').map(esc).join(ctrl);
+
+function itemHTML(ex, s, it, k) {
+  let body = '';
+  switch (ex.type) {
+    case 'def': body = `<span class="txt">${control(ex, s, it, k)} <span class="def">${esc(it[0])}</span></span>`; break;
+    case 'gap': body = `<span class="txt">${fill(it[0], control(ex, s, it, k))}</span>`; break;
+    case 'mc': {
+      const opts = it[1].split(' / ');
+      body = `<span class="txt">${fill(it[0], '<span class="blank"></span>')}<span class="opts">${opts.map((o, i) => `<button class="opt" data-k="${k}" data-i="${i}">${esc(o.replace(/^\*/, ''))}</button>`).join('')}</span></span>`;
+      break;
+    }
+    case 'tf': body = `<span class="txt">${esc(it[0])}<span class="opts"><button class="opt" data-k="${k}" data-i="T">${esc(ex.tfT || 'Correct')}</button><button class="opt" data-k="${k}" data-i="F">${esc(ex.tfF || 'Incorrect')}</button></span></span>`; break;
+    case 'kw': body = `<span class="txt"><span class="orig">${esc(it[0])}</span><span class="kw">${esc(it[1])}</span><span class="stem">${fill(it[2], control(ex, s, it, k))}</span></span>`; break;
+    case 'fix': body = `<span class="txt">${esc(it[0])}<span class="fixrow">${esc(ex.label || 'Correct version:')} ${control(ex, s, it, k)}</span></span>`; break;
+    case 'order': body = `<span class="txt"><span class="jumble">${esc(it[0])}</span><input type="text" class="wide" data-k="${k}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span>`; break;
+  }
+  return `<li data-k="${k}">${body}<span class="side"><button class="ans" data-k="${k}">Answer</button><span class="res" aria-live="polite"></span></span><div class="reveal" aria-live="polite"></div></li>`;
+}
+
+function render() {
+  document.body.dataset.block = cur.block;
+  document.querySelectorAll('.blocks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.block === cur.block));
+  const list = exOf(cur.block);
+  tabsEl.innerHTML = list.map((e, i) => `<button class="tab" role="tab" aria-selected="${i === cur.ex}" data-i="${i}"><span class="n">${i + 1}</span>${esc(e.title)}</button>`).join('');
+  const ex = list[cur.ex], s = ex.sets[cur.set], si = cur.set;
+  const keys = s.p.map((_, i) => `${ex.id}-${si}-${i}`);
+  const isLastSet = si === ex.sets.length - 1, isLastEx = cur.ex === list.length - 1;
+  panel.innerHTML = `
+  <section class="ex">
+    <div class="ex-head"><h2>${esc(ex.title)}</h2><span class="time">${fmtMin(ex.min)}</span></div>
+    <div class="instr"><p class="en">${esc(ex.en)}</p></div>
+    ${ex.sets.length > 1 ? `<div class="parts" aria-label="Parts">${ex.sets.map((x, i) => `<button class="part${setDone(ex, i) ? ' done' : ''}" data-i="${i}" aria-current="${i === si}" title="${esc(x.t)}">${i + 1}</button>`).join('')}</div>` : ''}
+    <div class="set-row">${s.t ? `<h3 class="set-title">${esc(s.t)}</h3>` : '<span></span>'}<span class="score" id="score"></span></div>
+    ${s.bank ? `<div class="box">${s.bank.map(w => `<span class="chip">${esc(w)}</span>`).join('')}</div>` : ''}
+    <ol class="items">${s.p.map((it, i) => itemHTML(ex, s, it, keys[i])).join('')}</ol>
+    <div class="nav">
+      <button class="prev" ${si === 0 && cur.ex === 0 ? 'disabled' : ''}>Back</button>
+      <button class="next primary" ${isLastSet && isLastEx ? 'disabled' : ''}>${isLastSet ? 'Next exercise' : 'Next part'}</button>
+    </div>
+  </section>`;
+  keys.forEach(k => {
+    const st = state[k]; if (!st) return;
+    const el = panel.querySelector(`[data-k="${k}"]:is(select,input,textarea)`);
+    if (el && st.v !== undefined) el.value = st.v;
+    if (st.v !== undefined) panel.querySelectorAll(`.opt[data-k="${k}"]`).forEach(b => b.classList.toggle('chosen', b.dataset.i === String(st.v)));
+    if (st.done) check(k);
+  });
+  updateScore();
+}
+
+function setDone(ex, si) {
+  return ex.sets[si].p.every((_, i) => state[`${ex.id}-${si}-${i}`]?.done);
+}
+
+function check(k) {
+  const [id, si, ii] = k.split('-');
+  const ex = byId[id], it = ex.sets[+si].p[+ii];
+  const li = panel.querySelector(`li[data-k="${k}"]`); if (!li) return;
+  const st = state[k] || (state[k] = {}); st.done = true;
+  const res = li.querySelector('.res'), rev = li.querySelector('.reveal');
+  let ok = null;
+  const why = ex.type === 'kw' ? it[4] : it[2];
+  if (ex.type === 'def' || ex.type === 'gap' || ex.type === 'kw' || ex.type === 'fix' || ex.type === 'order') {
+    const ans = alts(ex.type === 'kw' ? it[3] : it[1]);
+    const cmp = ex.type === 'order' ? loose : norm;
+    ok = ans.some(a => cmp(a) === cmp(st.v));
+    const whyHTML = why ? `<span class="why${ok ? ' ok-why' : ''}">${esc(why)}</span>` : '';
+    const inp = li.querySelector('select,input');
+    inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = ok ? (ans.length > 1 ? `<span class="key">${esc(ans.join('  /  '))}</span>` : '') : `<span class="key">${esc(ans.join('  /  '))}</span>${whyHTML}`;
+  } else if (ex.type === 'mc') {
+    const opts = it[1].split(' / '), right = opts.findIndex(o => o.startsWith('*'));
+    const chosen = st.v === undefined ? -1 : +st.v;
+    ok = chosen === right;
+    const whyHTML = why ? `<span class="why${ok ? ' ok-why' : ''}">${esc(why)}</span>` : '';
+    li.querySelectorAll('.opt').forEach(b => {
+      const i = +b.dataset.i;
+      b.classList.toggle('right', i === right);
+      b.classList.toggle('wrong', i === chosen && !ok);
+    });
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = (ok && ex.id !== 'v1') ? '' : whyHTML;
+  } else if (ex.type === 'tf') {
+    const right = it[1];
+    ok = st.v === right;
+    const whyHTML = why ? `<span class="why${ok ? ' ok-why' : ''}">${esc(why)}</span>` : '';
+    li.querySelectorAll('.opt').forEach(b => {
+      b.classList.toggle('right', b.dataset.i === right);
+      b.classList.toggle('wrong', b.dataset.i === st.v && !ok);
+    });
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = ok ? '' : whyHTML;
+  }
+  st.ok = ok;
+}
+
+function updateScore() {
+  const list = exOf(cur.block), ex = list[cur.ex], si = cur.set, s = ex.sets[si];
+  const el = document.getElementById('score'); if (!el) return;
+  let c = 0, d = 0;
+  s.p.forEach((_, i) => { const st = state[`${ex.id}-${si}-${i}`]; if (st?.done) { d++; if (st.ok) c++; } });
+  el.innerHTML = `Correct: <b>${c}</b> of ${s.p.length}${d ? `<button class="linkbtn" id="reset">Start this part again</button>` : ''}`;
+  const part = panel.querySelector(`.part[data-i="${si}"]`);
+  if (part) part.classList.toggle('done', setDone(ex, si));
+}
+
+function go(dir) {
+  const list = exOf(cur.block), ex = list[cur.ex];
+  if (dir > 0) {
+    if (cur.set < ex.sets.length - 1) cur.set++;
+    else if (cur.ex < list.length - 1) { cur.ex++; cur.set = 0; }
+  } else {
+    if (cur.set > 0) cur.set--;
+    else if (cur.ex > 0) { cur.ex--; cur.set = list[cur.ex].sets.length - 1; }
+  }
+  render(); window.scrollTo({ top: 0 });
+}
+
+document.querySelector('.blocks').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.block === cur.block) return;
+  cur.block = b.dataset.block; cur.ex = 0; cur.set = 0; render();
+});
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  cur.ex = +b.dataset.i; cur.set = 0; render();
+});
+panel.addEventListener('click', e => {
+  const t = e.target;
+  const part = t.closest('.part'); if (part) { cur.set = +part.dataset.i; render(); return; }
+  if (t.closest('.next')) return go(1);
+  if (t.closest('.prev')) return go(-1);
+  if (t.id === 'reset') {
+    const ex = exOf(cur.block)[cur.ex];
+    ex.sets[cur.set].p.forEach((_, i) => delete state[`${ex.id}-${cur.set}-${i}`]);
+    render(); return;
+  }
+  const opt = t.closest('.opt');
+  if (opt) {
+    const k = opt.dataset.k, st = state[k] || (state[k] = {});
+    st.v = opt.dataset.i;
+    panel.querySelectorAll(`.opt[data-k="${k}"]`).forEach(b => b.classList.toggle('chosen', b === opt));
+    if (st.done) { check(k); updateScore(); }
+    return;
+  }
+  const ans = t.closest('.ans');
+  if (ans) { check(ans.dataset.k); updateScore(); }
+});
+const onInput = e => {
+  const k = e.target.dataset.k; if (!k) return;
+  (state[k] || (state[k] = {})).v = e.target.value;
+};
+panel.addEventListener('input', onInput);
+panel.addEventListener('change', onInput);
+panel.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('input[data-k]')) { e.preventDefault(); check(e.target.dataset.k); updateScore(); }
+});
+
+render();
+</script>
+</body>
+</html>
