@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General English · Translation Masterclass (Set 2)</title>
+    <style>
+        :root {
+            --primary: #312e81;
+            --primary-light: #4f46e5;
+            --accent: #059669;
+            --background: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #cbd5e1;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --error: #dc2626;
+            --error-bg: #fef2f2;
+            --nav-bg: #1e1b4b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.65;
+            padding-bottom: 70px;
+        }
+
+        nav {
+            background-color: var(--nav-bg);
+            color: #ffffff;
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 12px rgba(30, 27, 75, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.7px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .logo span {
+            background: var(--accent);
+            font-size: 0.72rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            width: 160px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            transition: width 0.35s ease;
+        }
+
+        .main-container {
+            max-width: 1040px;
+            margin: 28px auto;
+            padding: 0 20px;
+        }
+
+        .tab-container {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+        }
+
+        .tablinks {
+            padding: 12px 10px;
+            background: #f8fafc;
+            border: 1px solid transparent;
+            text-align: center;
+            color: var(--text);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .tablinks:hover {
+            background-color: #e2e8f0;
+        }
+
+        .tablinks.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(49, 46, 129, 0.28);
+        }
+
+        .tabcontent {
+            display: none;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 36px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            border: 1px solid var(--border);
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 26px;
+            background-color: var(--accent);
+            border-radius: 3px;
+        }
+
+        .instruction {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-bottom: 26px;
+            font-weight: 500;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .exercise-item {
+            margin-bottom: 22px;
+            background: #ffffff;
+            padding: 20px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: border-color 0.25s, background-color 0.25s;
+        }
+
+        .exercise-item.solved-item {
+            border-color: var(--success);
+            background-color: #fbfffd;
+        }
+
+        .ru-prompt {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1.03rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .grammar-tag {
+            display: inline-block;
+            background: #eef2ff;
+            color: #3730a3;
+            border: 1px solid #c7d2fe;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 6px;
+        }
+
+        .dir-badge {
+            display: inline-block;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.4px;
+        }
+
+        .contrast-pair {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .pair-row {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+        }
+
+        .pair-ru {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .pair-en {
+            font-size: 1.02rem;
+            line-height: 2;
+            color: #0f172a;
+        }
+
+        /* Dialogue Box */
+        .dialogue-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+
+        .dlg-line {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .dlg-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .speaker {
+            font-weight: 800;
+            color: var(--primary-light);
+            margin-right: 6px;
+        }
+
+        .dialogue-box .inline-input {
+            width: 340px;
+            max-width: 100%;
+        }
+
+        /* Draft Box for Error Audit */
+        .draft-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1.04rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .interactive-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .text-input {
+            flex: 1;
+            min-width: 240px;
+            padding: 11px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.96rem;
+            outline: none;
+            transition: all 0.25s;
+        }
+
+        .text-input:focus {
+            border-color: var(--primary-light);
+        }
+
+        .inline-input {
+            width: 240px;
+            max-width: 100%;
+            padding: 5px 10px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.97rem;
+            font-weight: 600;
+            outline: none;
+            display: inline-block;
+            margin: 0 4px;
+            transition: all 0.25s;
+        }
+
+        .inline-input:focus {
+            border-color: var(--primary-light);
+        }
+
+        .correct-input {
+            border-color: var(--success) !important;
+            background-color: var(--success-bg) !important;
+            color: #15803d !important;
+        }
+
+        .btn-action {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .btn-action:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #334155;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .ans-block {
+            display: none;
+            font-size: 0.94rem;
+            color: var(--primary);
+            margin-top: 12px;
+            padding: 12px 15px;
+            background: #eef2ff;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-light);
+            width: 100%;
+        }
+
+        .ans-block .ans-main {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .ans-block .ans-note {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.86rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* Tile Assembly */
+        .tile-builder {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .tile-dropzone {
+            min-height: 50px;
+            border: 2px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+            background: #ffffff;
+            transition: all 0.25s;
+        }
+
+        .tile-dropzone.correct-zone {
+            border-style: solid;
+            border-color: var(--success);
+            background-color: var(--success-bg);
+        }
+
+        .tile-bank {
+            min-height: 48px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .tile-chip {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s, background 0.15s;
+        }
+
+        .tile-chip:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+        }
+
+        .tile-dropzone .tile-chip {
+            background: #0f766e;
+        }
+
+        .tile-dropzone.correct-zone .tile-chip {
+            background: var(--success);
+        }
+
+        .tile-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Multiple Choice */
+        .quiz-options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 10px;
+        }
+
+        .quiz-option {
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-light);
+            background: #f8fafc;
+        }
+
+        .quiz-option.correct {
+            background-color: var(--success) !important;
+            color: #ffffff !important;
+            border-color: var(--success) !important;
+            font-weight: 600;
+        }
+
+        .quiz-option.incorrect {
+            background-color: var(--error) !important;
+            color: #ffffff !important;
+            border-color: var(--error) !important;
+        }
+
+        @media (max-width: 680px) {
+            .tabcontent { padding: 20px; }
+            .inline-input, .dialogue-box .inline-input { width: 100%; margin: 6px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        TRANSLATION MASTERCLASS · SET 2
+        <span>Inversion · Phrasal Verbs · Impersonal Passive · Clauses</span>
+    </div>
+    <div class="progress-wrap">
+        <span id="score-text">0 / 60 solved</span>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+    </div>
+</nav>
+
+<div class="main-container">
+    <div class="tab-container">
+        <button class="tablinks active" onclick="openTab(event, 'ex1')">1. Contrast Pairs</button>
+        <button class="tablinks" onclick="openTab(event, 'ex2')">2. Tile Assembly</button>
+        <button class="tablinks" onclick="openTab(event, 'ex3')">3. Mini-Dialogues</button>
+        <button class="tablinks" onclick="openTab(event, 'ex4')">4. Error Audit</button>
+        <button class="tablinks" onclick="openTab(event, 'ex5')">5. Nuances (EN ↔ RU)</button>
+        <button class="tablinks" onclick="openTab(event, 'ex6')">6. Full Synthesis</button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- EXERCISE 1: DUAL-CONTRAST PAIRS (RU -> EN)                -->
+    <!-- ========================================================= -->
+    <div id="ex1" class="tabcontent" style="display: block;">
+        <h2>Format 1: Dual-Contrast Pairs (RU → EN)</h2>
+        <div class="instruction">💡 Translate the missing clause in both <strong>A</strong> and <strong>B</strong>. Each pair contrasts a key grammar form or vocabulary pair. When both inputs turn green, the pair is marked solved.</div>
+
+        <!-- Pair 1 -->
+        <div class="exercise-item" data-task-id="t1-1">
+            <div class="ru-prompt">1. Impersonal Passive: Simple Infinitive vs. Perfect Infinitive <span class="grammar-tag">poem · for the first time</span></div>
+            <div class="contrast-pair">
+                <div class="pair-row">
+                    <div class="pair-ru">A) Говорят, что это стихотворение трогает читателей каждый раз.</div>
+                    <div class="pair-en">This poem <input type="text" class="inline-input" oninput="liveCheckPair(this, ['is said to move', 'is said to touch'])" placeholder="Type clause..."> readers every time.</div>
+                </div>
+                <div class="pair-row">
+                    <div class="pair-ru">B) Говорят, что это стихотворение впервые опубликовали в прошлом веке.</div>
+                    <div class="pair-en">This poem <input type="text" class="inline-input" style="width: 280px;" oninput="liveCheckPair(this, ['is said to have been published'])" placeholder="Type clause..."> for the first time in the last century.</div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">A) is said to move / touch &nbsp;|&nbsp; B) is said to have been published</span><span class="ans-note">В A действие относится к настоящему (to + V1), в B — к прошлому в пассиве (to have been + V3).</span></div>
+        </div>
+
+        <!-- Pair 2 -->
+        <div class="exercise-item" data-task-id="t1-2">
+            <div class="ru-prompt">2. Word Order with «enough»: Noun vs. Adjective <span class="grammar-tag">enough · electrical · maintenance</span></div>
+            <div class="contrast-pair">
+                <div class="pair-row">
+                    <div class="pair-ru">A) У нас недостаточно технического обслуживания для этой системы.</div>
+                    <div class="pair-en">We don't have <input type="text" class="inline-input" oninput="liveCheckPair(this, ['enough maintenance'])" placeholder="Type phrase..."> for this system.</div>
+                </div>
+                <div class="pair-row">
+                    <div class="pair-ru">B) Оборудование недостаточно электрически безопасно без проверки.</div>
+                    <div class="pair-en">The equipment is not <input type="text" class="inline-input" style="width: 260px;" oninput="liveCheckPair(this, ['electrically safe enough', 'safe enough electrically'])" placeholder="Type phrase..."> without inspection.</div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">A) enough maintenance &nbsp;|&nbsp; B) electrically safe enough</span><span class="ans-note">«enough» ставится ПЕРЕД существительным (enough maintenance), но ПОСЛЕ прилагательного/наречия (safe enough).</span></div>
+        </div>
+
+        <!-- Pair 3 -->
+        <div class="exercise-item" data-task-id="t1-3">
+            <div class="ru-prompt">3. Phrasal Verbs & Inversion: «go up» vs. «go down» <span class="grammar-tag">go up · go down · reduction</span></div>
+            <div class="contrast-pair">
+                <div class="pair-row">
+                    <div class="pair-ru">A) Никогда ещё цены не росли так быстро, как в этом году.</div>
+                    <div class="pair-en">Never before <input type="text" class="inline-input" oninput="liveCheckPair(this, ['have prices gone up'])" placeholder="Type clause..."> as fast as this year.</div>
+                </div>
+                <div class="pair-row">
+                    <div class="pair-ru">B) Редко расходы снижаются без серьёзного сокращения бюджета.</div>
+                    <div class="pair-en">Seldom <input type="text" class="inline-input" oninput="liveCheckPair(this, ['do costs go down', 'do expenses go down'])" placeholder="Type clause..."> without a serious budget reduction.</div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">A) have prices gone up &nbsp;|&nbsp; B) do costs / expenses go down</span><span class="ans-note">Инверсия после Never before (have + S + V3) и Seldom (do + S + V1).</span></div>
+        </div>
+
+        <!-- Pair 4 -->
+        <div class="exercise-item" data-task-id="t1-4">
+            <div class="ru-prompt">4. Participle Clauses: «silent» (adj) vs. «silence» (noun) <span class="grammar-tag">silent · silence</span></div>
+            <div class="contrast-pair">
+                <div class="pair-row">
+                    <div class="pair-ru">A) Окружённый полной тишиной, он наконец смог сосредоточиться.</div>
+                    <div class="pair-en"><input type="text" class="inline-input" style="width: 260px;" oninput="liveCheckPair(this, ['Surrounded by complete silence', 'Surrounded by total silence'])" placeholder="Type clause...">, he was finally able to focus.</div>
+                </div>
+                <div class="pair-row">
+                    <div class="pair-ru">B) Оставаясь молчаливым во время спора, он избежал конфликта.</div>
+                    <div class="pair-en"><input type="text" class="inline-input" style="width: 240px;" oninput="liveCheckPair(this, ['Remaining silent', 'Staying silent', 'Keeping silent'])" placeholder="Type clause..."> during the argument, he avoided a conflict.</div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">A) Surrounded by complete silence &nbsp;|&nbsp; B) Remaining / Staying silent</span><span class="ans-note">«silence» — существительное (тишина), «silent» — прилагательное (молчаливый).</span></div>
+        </div>
+
+        <!-- Pair 5 -->
+        <div class="exercise-item" data-task-id="t1-5">
+            <div class="ru-prompt">5. Lexical Precision: «solution» vs. «decision» vs. «resolution» <span class="grammar-tag">solution · decision · resolution</span></div>
+            <div class="contrast-pair">
+                <div class="pair-row">
+                    <div class="pair-ru">A) Нам лучше найти простое решение этой проблемы до завтра.</div>
+                    <div class="pair-en">We had better find a simple <input type="text" class="inline-input" oninput="liveCheckPair(this, ['solution to this problem', 'solution for this problem'])" placeholder="Type phrase..."> before tomorrow.</div>
+                </div>
+                <div class="pair-row">
+                    <div class="pair-ru">B) Приняв смелое решение, совет добился мирного урегулирования спора.</div>
+                    <div class="pair-en">Having made a bold <input type="text" class="inline-input" style="width: 280px;" oninput="liveCheckPair(this, ['decision, the council achieved a peaceful resolution', 'decision the council achieved a peaceful resolution'])" placeholder="Type clause..."> of the dispute.</div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">A) solution to this problem &nbsp;|&nbsp; B) decision, the council achieved a peaceful resolution</span><span class="ans-note">«solution to a problem» (решение задачи/проблемы), «make a decision» (принять решение/выбор), «resolution of a dispute» (урегулирование конфликта / резолюция).</span></div>
+        </div>
+
+        <!-- Pair 6 -->
+        <div class="exercise-item" data-task-id="t1-6">
+            <div class="ru-prompt">6. Demonstratives & Participles: «this» vs. «these» + Active/Passive <span class="grammar-tag">this</span></div>
+            <div class="contrast-pair">
+                <div class="pair-row">
+                    <div class="pair-ru">A) Написав это письмо, она почувствовала облегчение.</div>
+                    <div class="pair-en"><input type="text" class="inline-input" oninput="liveCheckPair(this, ['Having written this letter'])" placeholder="Type clause...">, she felt relieved.</div>
+                </div>
+                <div class="pair-row">
+                    <div class="pair-ru">B) Написанное в спешке, это письмо содержало несколько ошибок.</div>
+                    <div class="pair-en"><input type="text" class="inline-input" style="width: 260px;" oninput="liveCheckPair(this, ['Written in a hurry, this letter', 'Written in haste, this letter'])" placeholder="Type clause..."> contained several mistakes.</div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">A) Having written this letter &nbsp;|&nbsp; B) Written in a hurry, this letter</span><span class="ans-note">С «this» используется существительное в ед. ч. (this letter). В A подлежащее «she» выполнило действие само (Having written), в B письмо было написано (Written).</span></div>
+        </div>
+
+        <!-- Pair 7 -->
+        <div class="exercise-item" data-task-id="t1-7">
+            <div class="ru-prompt">7. Medical Context: «to treat» (лечить) vs. «sick» (больной / тошнит) <span class="grammar-tag">to treat · sick</span></div>
+            <div class="contrast-pair">
+                <div class="pair-row">
+                    <div class="pair-ru">A) Ему стало плохо после ужина, и он лёг пораньше.</div>
+                    <div class="pair-en">He <input type="text" class="inline-input" oninput="liveCheckPair(this, ['felt sick', 'got sick'])" placeholder="Type verb phrase..."> after dinner and went to bed early.</div>
+                </div>
+                <div class="pair-row">
+                    <div class="pair-ru">B) Ожидается, что этого пациента будут лечить лучшие специалисты.</div>
+                    <div class="pair-en">This patient <input type="text" class="inline-input" style="width: 240px;" oninput="liveCheckPair(this, ['is expected to be treated'])" placeholder="Type clause..."> by the best specialists.</div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">A) felt / got sick &nbsp;|&nbsp; B) is expected to be treated</span><span class="ans-note">Impersonal Passive + Passive Infinitive (to be + V3): пациента будут лечить.</span></div>
+        </div>
+
+        <!-- Pair 8 -->
+        <div class="exercise-item" data-task-id="t1-8">
+            <div class="ru-prompt">8. Word Forms: «medicine» (лекарство/медицина) vs. «medical» (медицинский) <span class="grammar-tag">medicine · medical</span></div>
+            <div class="contrast-pair">
+                <div class="pair-row">
+                    <div class="pair-ru">A) Я привыкаю принимать это горькое лекарство каждое утро.</div>
+                    <div class="pair-en">I am getting used to <input type="text" class="inline-input" style="width: 240px;" oninput="liveCheckPair(this, ['taking this bitter medicine'])" placeholder="Type phrase..."> every morning.</div>
+                </div>
+                <div class="pair-row">
+                    <div class="pair-ru">B) Без надлежащей медицинской помощи ситуация могла бы ухудшиться.</div>
+                    <div class="pair-en">Without proper <input type="text" class="inline-input" oninput="liveCheckPair(this, ['medical help', 'medical care', 'medical assistance'])" placeholder="Type phrase...">, the situation could have worsened.</div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">A) taking this bitter medicine &nbsp;|&nbsp; B) medical help / care</span><span class="ans-note">«be/get used to + V-ing» + существительное «medicine» vs прилагательное «medical».</span></div>
+        </div>
+
+        <!-- Pair 9 -->
+        <div class="exercise-item" data-task-id="t1-9">
+            <div class="ru-prompt">9. Two Meanings of «content»: содержание [ˈkɒntent] vs. довольный [kənˈtent] <span class="grammar-tag">content</span></div>
+            <div class="contrast-pair">
+                <div class="pair-row">
+                    <div class="pair-ru">A) Содержание этой статьи было настолько сложным, что никто его не понял.</div>
+                    <div class="pair-en"><input type="text" class="inline-input" style="width: 230px;" oninput="liveCheckPair(this, ['The content of this article'])" placeholder="Type noun phrase..."> was so complex that nobody understood it.</div>
+                </div>
+                <div class="pair-row">
+                    <div class="pair-ru">B) Вполне довольная результатами, она закрыла ноутбук.</div>
+                    <div class="pair-en"><input type="text" class="inline-input" style="width: 240px;" oninput="liveCheckPair(this, ['Quite content with the results', 'Content with the results'])" placeholder="Type clause...">, she closed her laptop.</div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">A) The content of this article &nbsp;|&nbsp; B) (Quite) content with the results</span><span class="ans-note">Сущ. «content» = содержание/контент; прил. «content with smth» = довольный чем-то.</span></div>
+        </div>
+
+        <!-- Pair 10 -->
+        <div class="exercise-item" data-task-id="t1-10">
+            <div class="ru-prompt">10. Verb vs. Noun: «to combine» vs. «combination» <span class="grammar-tag">to combine · combination</span></div>
+            <div class="contrast-pair">
+                <div class="pair-row">
+                    <div class="pair-ru">A) Он был первым, кто объединил эти два метода в одном курсе.</div>
+                    <div class="pair-en">He was <input type="text" class="inline-input" style="width: 240px;" oninput="liveCheckPair(this, ['the first to combine', 'the first person to combine'])" placeholder="Type clause..."> these two methods in one course.</div>
+                </div>
+                <div class="pair-row">
+                    <div class="pair-ru">B) Только благодаря сочетанию опыта и терпения мы добились успеха.</div>
+                    <div class="pair-en">Only through <input type="text" class="inline-input" style="width: 310px;" oninput="liveCheckPair(this, ['a combination of experience and patience did we', 'the combination of experience and patience did we'])" placeholder="Type clause..."> succeed.</div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">A) the first (person) to combine &nbsp;|&nbsp; B) a/the combination of experience and patience did we</span><span class="ans-note">Infinitive Clause «the first to V1» + Inversion после «Only through...» в начале предложения.</span></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- EXERCISE 2: TILE-ASSEMBLY TRANSLATION (RU -> EN)          -->
+    <!-- ========================================================= -->
+    <div id="ex2" class="tabcontent">
+        <h2>Format 2: Tile-Assembly Translation (RU → EN)</h2>
+        <div class="instruction">💡 Click the word tiles in the correct order to build an accurate English translation. Watch out — each bank contains <strong>1–2 distractor tiles</strong>!</div>
+
+        <!-- Tile 1 -->
+        <div class="exercise-item" data-task-id="t2-1">
+            <div class="ru-prompt">1. Это разрушительное решение не только способствовало кризису, но и вызвало панику. <span class="grammar-tag">Inversion · destructive · decision · contribute to</span></div>
+            <div class="tile-builder" data-target="Not only did this destructive decision contribute to the crisis, but it also caused panic.">
+                <div class="tile-dropzone" onclick="removeTile(event)"></div>
+                <div class="tile-bank" onclick="addTile(event)">
+                    <span class="tile-chip">contribute to</span>
+                    <span class="tile-chip">did</span>
+                    <span class="tile-chip">Not only</span>
+                    <span class="tile-chip">this destructive decision</span>
+                    <span class="tile-chip">the crisis,</span>
+                    <span class="tile-chip">was</span>
+                    <span class="tile-chip">but it also</span>
+                    <span class="tile-chip">caused panic.</span>
+                    <span class="tile-chip">contributed to</span>
+                </div>
+                <div class="tile-controls">
+                    <button class="btn-secondary" onclick="resetTiles(this)">Reset</button>
+                    <button class="btn-action" onclick="showAns(this)">Answer</button>
+                </div>
+            </div>
+            <div class="ans-block"><span class="ans-main">Not only did this destructive decision contribute to the crisis, but it also caused panic.</span><span class="ans-note">Инверсия после Not only: did + подлежащее + начальная форма глагола (contribute to).</span></div>
+        </div>
+
+        <!-- Tile 2 -->
+        <div class="exercise-item" data-task-id="t2-2">
+            <div class="ru-prompt">2. Полагают, что уровень преступности снизился благодаря сокращению безработицы. <span class="grammar-tag">Impersonal Passive · go down · reduction</span></div>
+            <div class="tile-builder" data-target="The crime rate is believed to have gone down due to the reduction in unemployment.">
+                <div class="tile-dropzone" onclick="removeTile(event)"></div>
+                <div class="tile-bank" onclick="addTile(event)">
+                    <span class="tile-chip">is believed</span>
+                    <span class="tile-chip">The crime rate</span>
+                    <span class="tile-chip">to have gone down</span>
+                    <span class="tile-chip">due to</span>
+                    <span class="tile-chip">the reduction</span>
+                    <span class="tile-chip">in unemployment.</span>
+                    <span class="tile-chip">to go down</span>
+                    <span class="tile-chip">believing</span>
+                </div>
+                <div class="tile-controls">
+                    <button class="btn-secondary" onclick="resetTiles(this)">Reset</button>
+                    <button class="btn-action" onclick="showAns(this)">Answer</button>
+                </div>
+            </div>
+            <div class="ans-block"><span class="ans-main">The crime rate is believed to have gone down due to the reduction in unemployment.</span><span class="ans-note">Impersonal Passive + Perfect Infinitive (to have gone down) для завершённого действия в прошлом.</span></div>
+        </div>
+
+        <!-- Tile 3 -->
+        <div class="exercise-item" data-task-id="t2-3">
+            <div class="ru-prompt">3. Если бы мы перешли на солнечную энергию раньше, мы бы сейчас экономили тысячи. <span class="grammar-tag">Inversion Mixed Conditional · switch to</span></div>
+            <div class="tile-builder" data-target="Had we switched to solar energy earlier, we would be saving thousands now.">
+                <div class="tile-dropzone" onclick="removeTile(event)"></div>
+                <div class="tile-bank" onclick="addTile(event)">
+                    <span class="tile-chip">switched to</span>
+                    <span class="tile-chip">Had</span>
+                    <span class="tile-chip">solar energy</span>
+                    <span class="tile-chip">we</span>
+                    <span class="tile-chip">earlier,</span>
+                    <span class="tile-chip">we would be saving</span>
+                    <span class="tile-chip">thousands now.</span>
+                    <span class="tile-chip">If had</span>
+                    <span class="tile-chip">would have saved</span>
+                </div>
+                <div class="tile-controls">
+                    <button class="btn-secondary" onclick="resetTiles(this)">Reset</button>
+                    <button class="btn-action" onclick="showAns(this)">Answer</button>
+                </div>
+            </div>
+            <div class="ans-block"><span class="ans-main">Had we switched to solar energy earlier, we would be saving thousands now.</span><span class="ans-note">Инверсия в Mixed Conditional (прошлое условие → результат сейчас): Had + S + V3, S + would be + V-ing.</span></div>
+        </div>
+
+        <!-- Tile 4 -->
+        <div class="exercise-item" data-task-id="t2-4">
+            <div class="ru-prompt">4. Ни при каких обстоятельствах нельзя оправдывать это возмутительное исключение. <span class="grammar-tag">Inversion · outrageous · exclusion</span></div>
+            <div class="tile-builder" data-target="Under no circumstances should this outrageous exclusion be justified.">
+                <div class="tile-dropzone" onclick="removeTile(event)"></div>
+                <div class="tile-bank" onclick="addTile(event)">
+                    <span class="tile-chip">should</span>
+                    <span class="tile-chip">Under no circumstances</span>
+                    <span class="tile-chip">this outrageous exclusion</span>
+                    <span class="tile-chip">be justified.</span>
+                    <span class="tile-chip">this outrageous exclusion should</span>
+                    <span class="tile-chip">justify.</span>
+                </div>
+                <div class="tile-controls">
+                    <button class="btn-secondary" onclick="resetTiles(this)">Reset</button>
+                    <button class="btn-action" onclick="showAns(this)">Answer</button>
+                </div>
+            </div>
+            <div class="ans-block"><span class="ans-main">Under no circumstances should this outrageous exclusion be justified.</span><span class="ans-note">Инверсия с модальным глаголом в пассиве: Under no circumstances + should + S + be + V3.</span></div>
+        </div>
+
+        <!-- Tile 5 -->
+        <div class="exercise-item" data-task-id="t2-5">
+            <div class="ru-prompt">5. Придя на распродажу поздно, она обнаружила, что почти всё уже распродано. <span class="grammar-tag">Participle Clause · sale · almost everything</span></div>
+            <div class="tile-builder" data-target="Having arrived at the sale late, she found that almost everything had sold out.">
+                <div class="tile-dropzone" onclick="removeTile(event)"></div>
+                <div class="tile-bank" onclick="addTile(event)">
+                    <span class="tile-chip">Having arrived</span>
+                    <span class="tile-chip">at the sale late,</span>
+                    <span class="tile-chip">she found that</span>
+                    <span class="tile-chip">almost everything</span>
+                    <span class="tile-chip">had sold out.</span>
+                    <span class="tile-chip">Arrived</span>
+                    <span class="tile-chip">has sold out.</span>
+                </div>
+                <div class="tile-controls">
+                    <button class="btn-secondary" onclick="resetTiles(this)">Reset</button>
+                    <button class="btn-action" onclick="showAns(this)">Answer</button>
+                </div>
+            </div>
+            <div class="ans-block"><span class="ans-main">Having arrived at the sale late, she found that almost everything had sold out.</span><span class="ans-note">Perfect Participle Clause (Having arrived) + фразовый глагол «sell out» в Past Perfect.</span></div>
+        </div>
+
+        <!-- Tile 6 -->
+        <div class="exercise-item" data-task-id="t2-6">
+            <div class="ru-prompt">6. Она была единственным человеком, сумевшим объединить скорость и глубокое понимание. <span class="grammar-tag">Infinitive Clause · combine · comprehension</span></div>
+            <div class="tile-builder" data-target="She was the only person to combine speed and deep comprehension.">
+                <div class="tile-dropzone" onclick="removeTile(event)"></div>
+                <div class="tile-bank" onclick="addTile(event)">
+                    <span class="tile-chip">the only person</span>
+                    <span class="tile-chip">She was</span>
+                    <span class="tile-chip">to combine</span>
+                    <span class="tile-chip">speed and</span>
+                    <span class="tile-chip">deep comprehension.</span>
+                    <span class="tile-chip">combining</span>
+                    <span class="tile-chip">combined</span>
+                </div>
+                <div class="tile-controls">
+                    <button class="btn-secondary" onclick="resetTiles(this)">Reset</button>
+                    <button class="btn-action" onclick="showAns(this)">Answer</button>
+                </div>
+            </div>
+            <div class="ans-block"><span class="ans-main">She was the only person to combine speed and deep comprehension.</span><span class="ans-note">Infinitive Clause после «the only (person) + to + V1».</span></div>
+        </div>
+
+        <!-- Tile 7 -->
+        <div class="exercise-item" data-task-id="t2-7">
+            <div class="ru-prompt">7. Едва он отложил визит в стоматологическую клинику, как зуб снова разболелся. <span class="grammar-tag">Inversion · put off · dental clinic</span></div>
+            <div class="tile-builder" data-target="No sooner had he put off his visit to the dental clinic than his tooth started aching again.">
+                <div class="tile-dropzone" onclick="removeTile(event)"></div>
+                <div class="tile-bank" onclick="addTile(event)">
+                    <span class="tile-chip">had he put off</span>
+                    <span class="tile-chip">No sooner</span>
+                    <span class="tile-chip">his visit to</span>
+                    <span class="tile-chip">the dental clinic</span>
+                    <span class="tile-chip">than</span>
+                    <span class="tile-chip">his tooth started aching again.</span>
+                    <span class="tile-chip">when</span>
+                    <span class="tile-chip">he had put off</span>
+                </div>
+                <div class="tile-controls">
+                    <button class="btn-secondary" onclick="resetTiles(this)">Reset</button>
+                    <button class="btn-action" onclick="showAns(this)">Answer</button>
+                </div>
+            </div>
+            <div class="ans-block"><span class="ans-main">No sooner had he put off his visit to the dental clinic than his tooth started aching again.</span><span class="ans-note">Инверсия: «No sooner had + S + V3 ... than» (после No sooner всегда используется than!).</span></div>
+        </div>
+
+        <!-- Tile 8 -->
+        <div class="exercise-item" data-task-id="t2-8">
+            <div class="ru-prompt">8. Сообщают, что этот сбой вызвал необъяснимую задержку во всей системе. <span class="grammar-tag">Impersonal Passive · cause · inexplicable</span></div>
+            <div class="tile-builder" data-target="This failure is reported to have caused an inexplicable delay across the whole system.">
+                <div class="tile-dropzone" onclick="removeTile(event)"></div>
+                <div class="tile-bank" onclick="addTile(event)">
+                    <span class="tile-chip">is reported</span>
+                    <span class="tile-chip">This failure</span>
+                    <span class="tile-chip">to have caused</span>
+                    <span class="tile-chip">an inexplicable delay</span>
+                    <span class="tile-chip">across the whole system.</span>
+                    <span class="tile-chip">to cause</span>
+                    <span class="tile-chip">is reporting</span>
+                </div>
+                <div class="tile-controls">
+                    <button class="btn-secondary" onclick="resetTiles(this)">Reset</button>
+                    <button class="btn-action" onclick="showAns(this)">Answer</button>
+                </div>
+            </div>
+            <div class="ans-block"><span class="ans-main">This failure is reported to have caused an inexplicable delay across the whole system.</span><span class="ans-note">Impersonal Passive + Perfect Infinitive (to have caused).</span></div>
+        </div>
+
+        <!-- Tile 9 -->
+        <div class="exercise-item" data-task-id="t2-9">
+            <div class="ru-prompt">9. Мало кто из делегатов осознавал, насколько хрупкой была эта резолюция. <span class="grammar-tag">Inversion · resolution</span></div>
+            <div class="tile-builder" data-target="Little did the delegates realise how fragile that resolution was.">
+                <div class="tile-dropzone" onclick="removeTile(event)"></div>
+                <div class="tile-bank" onclick="addTile(event)">
+                    <span class="tile-chip">did the delegates</span>
+                    <span class="tile-chip">Little</span>
+                    <span class="tile-chip">realise</span>
+                    <span class="tile-chip">how fragile</span>
+                    <span class="tile-chip">that resolution was.</span>
+                    <span class="tile-chip">the delegates did</span>
+                    <span class="tile-chip">realised</span>
+                </div>
+                <div class="tile-controls">
+                    <button class="btn-secondary" onclick="resetTiles(this)">Reset</button>
+                    <button class="btn-action" onclick="showAns(this)">Answer</button>
+                </div>
+            </div>
+            <div class="ans-block"><span class="ans-main">Little did the delegates realise how fragile that resolution was.</span><span class="ans-note">Инверсия: Little + did + subject + V1.</span></div>
+        </div>
+
+        <!-- Tile 10 -->
+        <div class="exercise-item" data-task-id="t2-10">
+            <div class="ru-prompt">10. Достигнув такой высоты впервые, альпинисты были на грани слёз. <span class="grammar-tag">Participle Clause · height · for the first time</span></div>
+            <div class="tile-builder" data-target="Having reached such a height for the first time, the climbers were on the verge of tears.">
+                <div class="tile-dropzone" onclick="removeTile(event)"></div>
+                <div class="tile-bank" onclick="addTile(event)">
+                    <span class="tile-chip">such a height</span>
+                    <span class="tile-chip">Having reached</span>
+                    <span class="tile-chip">for the first time,</span>
+                    <span class="tile-chip">the climbers were</span>
+                    <span class="tile-chip">on the verge of tears.</span>
+                    <span class="tile-chip">Reached</span>
+                    <span class="tile-chip">on the verge to cry.</span>
+                </div>
+                <div class="tile-controls">
+                    <button class="btn-secondary" onclick="resetTiles(this)">Reset</button>
+                    <button class="btn-action" onclick="showAns(this)">Answer</button>
+                </div>
+            </div>
+            <div class="ans-block"><span class="ans-main">Having reached such a height for the first time, the climbers were on the verge of tears.</span><span class="ans-note">Perfect Participle Clause + конструкция «on the verge of + noun / V-ing».</span></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- EXERCISE 3: MINI-DIALOGUES IN CONTEXT (RU -> EN)          -->
+    <!-- ========================================================= -->
+    <div id="ex3" class="tabcontent">
+        <h2>Format 3: Mini-Dialogues in Context (RU → EN)</h2>
+        <div class="instruction">💡 Read the short exchange and translate Speaker B's missing part into natural, grammatically accurate English.</div>
+
+        <!-- Dialogue 1 -->
+        <div class="exercise-item" data-task-id="t3-1">
+            <div class="ru-prompt">1. Контекст: Вместо того чтобы спорить, лучше перейти на новый формат. <span class="grammar-tag">would rather · instead of · switch to</span></div>
+            <div class="dialogue-box">
+                <div class="dlg-line"><span class="speaker">A:</span> Are we still arguing about the old software?</div>
+                <div class="dlg-line"><span class="speaker">B:</span> Я бы предпочёл перейти на новую платформу вместо того, чтобы тратить время впустую. → <input type="text" class="inline-input" style="width: 420px;" oninput="liveCheck(this, ['I would rather switch to a new platform instead of wasting time', 'I would rather switch to the new platform instead of wasting time', 'Id rather switch to a new platform instead of wasting time'])" placeholder="Type translation..."></div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">I would rather switch to a/the new platform instead of wasting time.</span><span class="ans-note">«would rather + V1» (без to) + «instead of + V-ing».</span></div>
+        </div>
+
+        <!-- Dialogue 2 -->
+        <div class="exercise-item" data-task-id="t3-2">
+            <div class="ru-prompt">2. Контекст: Скоро вырастут цены после распродажи. <span class="grammar-tag">be about to · go up · sale</span></div>
+            <div class="dialogue-box">
+                <div class="dlg-line"><span class="speaker">A:</span> Should I buy this jacket today or wait until Monday?</div>
+                <div class="dlg-line"><span class="speaker">B:</span> Покупай сегодня! Цены вот-вот вырастут, как только закончится распродажа. → Buy it today! <input type="text" class="inline-input" style="width: 410px;" oninput="liveCheck(this, ['Prices are about to go up as soon as the sale ends', 'The prices are about to go up as soon as the sale ends', 'Prices are about to go up once the sale ends'])" placeholder="Type translation..."></div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">Prices are about to go up as soon as the sale ends.</span><span class="ans-note">«be about to + V1» (вот-вот произойдёт) + Present Simple в придаточном времени после «as soon as».</span></div>
+        </div>
+
+        <!-- Dialogue 3 -->
+        <div class="exercise-item" data-task-id="t3-3">
+            <div class="ru-prompt">3. Контекст: Предложение подвезти заболевшего коллегу. <span class="grammar-tag">give smb a lift · sick · put off</span></div>
+            <div class="dialogue-box">
+                <div class="dlg-line"><span class="speaker">A:</span> You look terrible! Are you still going to stay for the evening shift?</div>
+                <div class="dlg-line"><span class="speaker">B:</span> Раз уж меня тошнит (я заболел), мне лучше отложить эту задачу и попросить кого-нибудь подвезти меня домой. → Since I feel sick, <input type="text" class="inline-input" style="width: 430px;" oninput="liveCheck(this, ['I had better put off this task and ask someone to give me a lift home', 'Id better put off this task and ask someone to give me a lift home', 'I had better put off this task and ask somebody to give me a lift home'])" placeholder="Type translation..."></div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">I had better put off this task and ask someone to give me a lift home.</span><span class="ans-note">«had better + V1» + фразовый глагол «put off» (отложить) + «give smb a lift» (подвезти).</span></div>
+        </div>
+
+        <!-- Dialogue 4 -->
+        <div class="exercise-item" data-task-id="t3-4">
+            <div class="ru-prompt">4. Контекст: Плановое обслуживание электропроводки по графику. <span class="grammar-tag">be due to · electrical · maintenance</span></div>
+            <div class="dialogue-box">
+                <div class="dlg-line"><span class="speaker">A:</span> Why are the engineers checking the main cables right now?</div>
+                <div class="dlg-line"><span class="speaker">B:</span> Ожидается, что плановое электрическое обслуживание начнётся в полдень. → <input type="text" class="inline-input" style="width: 410px;" oninput="liveCheck(this, ['Scheduled electrical maintenance is due to start at noon', 'The scheduled electrical maintenance is due to start at noon', 'Electrical maintenance is due to start at noon', 'Scheduled electrical maintenance is due to begin at noon'])" placeholder="Type translation..."></div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">(Scheduled) electrical maintenance is due to start / begin at noon.</span><span class="ans-note">«be due to + V1» — ожидается по расписанию/графику.</span></div>
+        </div>
+
+        <!-- Dialogue 5 -->
+        <div class="exercise-item" data-task-id="t3-5">
+            <div class="ru-prompt">5. Контекст: Условие на грани расторжения контракта. <span class="grammar-tag">on the verge of · technically</span></div>
+            <div class="dialogue-box">
+                <div class="dlg-line"><span class="speaker">A:</span> Did they manage to save the partnership?</div>
+                <div class="dlg-line"><span class="speaker">B:</span> Формально (технически) соглашение всё ещё действует, но стороны на грани его отмены. → <input type="text" class="inline-input" style="width: 450px;" oninput="liveCheck(this, ['Technically the agreement is still valid but the parties are on the verge of cancelling it', 'Technically the agreement is still active but the sides are on the verge of cancelling it', 'Technically the deal is still valid but the sides are on the verge of cancelling it'])" placeholder="Type translation..."></div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">Technically, the agreement is still valid, but the parties/sides are on the verge of cancelling it.</span><span class="ans-note">«technically» (формально/технически) + «be on the verge of + V-ing».</span></div>
+        </div>
+
+        <!-- Dialogue 6 -->
+        <div class="exercise-item" data-task-id="t3-6">
+            <div class="ru-prompt">6. Контекст: Условие для поиска решения. <span class="grammar-tag">providing that · discuss smth · solution</span></div>
+            <div class="dialogue-box">
+                <div class="dlg-line"><span class="speaker">A:</span> Do you think we will ever settle this budget issue?</div>
+                <div class="dlg-line"><span class="speaker">B:</span> Да, при условии, что мы спокойно обсудим проблему и найдём честное решение. → Yes, <input type="text" class="inline-input" style="width: 440px;" oninput="liveCheck(this, ['providing that we discuss the problem calmly and find a fair solution', 'provided that we discuss the problem calmly and find a fair solution', 'providing that we calmly discuss the problem and find a fair solution'])" placeholder="Type translation..."></div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">providing / provided that we discuss the problem calmly and find a fair solution.</span><span class="ans-note">Глагол «discuss» переходный и употребляется БЕЗ предлога about (discuss the problem).</span></div>
+        </div>
+
+        <!-- Dialogue 7 -->
+        <div class="exercise-item" data-task-id="t3-7">
+            <div class="ru-prompt">7. Контекст: Подтверждение удачного сочетания навыков. <span class="grammar-tag">indeed · combination</span></div>
+            <div class="dialogue-box">
+                <div class="dlg-line"><span class="speaker">A:</span> Her background in both law and IT makes her uniquely qualified.</div>
+                <div class="dlg-line"><span class="speaker">B:</span> Действительно, такое сочетание редко можно встретить в одной команде. → <input type="text" class="inline-input" style="width: 420px;" oninput="liveCheck(this, ['Indeed such a combination can rarely be seen in one team', 'Indeed such a combination is rarely seen in one team', 'Indeed this combination can rarely be found in one team'])" placeholder="Type translation..."></div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">Indeed, such a combination can rarely be seen / is rarely seen in one team.</span><span class="ans-note">«Indeed» в начале реплики выражает убедительное подтверждение мысли собеседника.</span></div>
+        </div>
+
+        <!-- Dialogue 8 -->
+        <div class="exercise-item" data-task-id="t3-8">
+            <div class="ru-prompt">8. Контекст: Привыкание к новой системе управления. <span class="grammar-tag">get used to · almost everything</span></div>
+            <div class="dialogue-box">
+                <div class="dlg-line"><span class="speaker">A:</span> How are you coping with the new digital dashboard?</div>
+                <div class="dlg-line"><span class="speaker">B:</span> Поначалу было трудно, но я привыкаю контролировать почти всё онлайн. → It was hard at first, <input type="text" class="inline-input" style="width: 420px;" oninput="liveCheck(this, ['but I am getting used to controlling almost everything online', 'but Im getting used to controlling almost everything online', 'but I am getting used to managing almost everything online'])" placeholder="Type translation..."></div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">but I am getting used to controlling / managing almost everything online.</span><span class="ans-note">Процесс привыкания: «get used to + V-ing» (в отличие от «used to + V1» для привычек в прошлом).</span></div>
+        </div>
+
+        <!-- Dialogue 9 -->
+        <div class="exercise-item" data-task-id="t3-9">
+            <div class="ru-prompt">9. Контекст: Сожаление о прошлом из-за задержки. <span class="grammar-tag">If only · because of</span></div>
+            <div class="dialogue-box">
+                <div class="dlg-line"><span class="speaker">A:</span> We missed the opening speech by ten minutes.</div>
+                <div class="dlg-line"><span class="speaker">B:</span> Ах, если бы только мы не опоздали из-за перекрытой дороги! → <input type="text" class="inline-input" style="width: 420px;" oninput="liveCheck(this, ['If only we had not been late because of the closed road', 'If only we hadnt been late because of the closed road', 'If only we had not arrived late because of the blocked road'])" placeholder="Type translation..."></div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">If only we hadn't been late because of the closed / blocked road!</span><span class="ans-note">Сожаление о прошлом: «If only + Past Perfect» + предлог «because of + noun phrase».</span></div>
+        </div>
+
+        <!-- Dialogue 10 -->
+        <div class="exercise-item" data-task-id="t3-10">
+            <div class="ru-prompt">10. Контекст: Уступка несмотря на тишину в зале. <span class="grammar-tag">Although · silence · silent</span></div>
+            <div class="dialogue-box">
+                <div class="dlg-line"><span class="speaker">A:</span> Did anyone object when the new rules were announced?</div>
+                <div class="dlg-line"><span class="speaker">B:</span> Хотя в зале стояла полная тишина, многие были не согласны с этим. → <input type="text" class="inline-input" style="width: 440px;" oninput="liveCheck(this, ['Although there was complete silence in the hall many people disagreed with it', 'Although there was complete silence in the room many people disagreed with it', 'Even though there was complete silence in the hall many disagreed with it'])" placeholder="Type translation..."></div>
+            </div>
+            <button class="btn-action" onclick="showAns(this)">Answer</button>
+            <div class="ans-block"><span class="ans-main">Although there was complete silence in the hall/room, many (people) disagreed with it.</span><span class="ans-note">После «Although» используется полное придаточное предложение (there was complete silence).</span></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- EXERCISE 4: GRAMMAR & LEXICAL AUDIT (RU -> EN)            -->
+    <!-- ========================================================= -->
+    <div id="ex4" class="tabcontent">
+        <h2>Format 4: Grammar & Lexical Audit (RU → EN)</h2>
+        <div class="instruction">💡 Each English draft translation below contains <strong>ONE hidden grammar or lexical mistake</strong> (nothing is underlined!). Spot the trap and type the <strong>corrected word or short phrase</strong> in the box.</div>
+
+        <div class="exercise-item" data-task-id="t4-1">
+            <div class="ru-prompt">1. RU: У нас недостаточно опыта, чтобы справиться с этой задачей в одиночку. <span class="grammar-tag">enough</span></div>
+            <div class="draft-box">EN Draft: We don't have experience enough to handle this task alone.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['enough experience'])" placeholder="Type the corrected phrase...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">enough experience</span><span class="ans-note">«enough» всегда ставится перед существительным (enough experience, enough time).</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t4-2">
+            <div class="ru-prompt">2. RU: Мало того что он подвёз меня до станции, он ещё и помог донести сумки. <span class="grammar-tag">Inversion · give smb a lift</span></div>
+            <div class="draft-box">EN Draft: Not only he gave me a lift to the station, but he also helped carry the bags.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['did he give me a lift', 'did he give'])" placeholder="Type the corrected phrase...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">did he give (me a lift)</span><span class="ans-note">Инверсия после «Not only» в начале предложения: Not only did he give...</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t4-3">
+            <div class="ru-prompt">3. RU: Она отложила лечение зубов в той стоматологической клинике до осени. <span class="grammar-tag">put off · dental clinic · treat</span></div>
+            <div class="draft-box">EN Draft: She put off to treat her teeth at that dental clinic until autumn.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['treating', 'having her teeth treated', 'getting her teeth treated'])" placeholder="Type the corrected verb form...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">treating (or: having her teeth treated)</span><span class="ans-note">После фразового глагола «put off» используется герундий (V-ing), а не инфинитив.</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t4-4">
+            <div class="ru-prompt">4. RU: Вместо того чтобы обсуждать этот план весь день, давай начнём действовать. <span class="grammar-tag">instead · discuss smth</span></div>
+            <div class="draft-box">EN Draft: Instead of discussing about this plan all day, let's start acting.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['discussing this plan', 'discussing'])" placeholder="Type the corrected phrase...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">discussing (this plan)</span><span class="ans-note">После глагола «discuss» не ставится предлог about (discuss smth, но a discussion about smth).</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t4-5">
+            <div class="ru-prompt">5. RU: Утверждают, что это стихотворение вдохновило целое поколение. <span class="grammar-tag">Impersonal Passive · poem</span></div>
+            <div class="draft-box">EN Draft: It is claimed this poem to have inspired a whole generation.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['This poem is claimed', 'that this poem inspired', 'that this poem has inspired'])" placeholder="Type the corrected part...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">This poem is claimed (to have inspired...) / It is claimed that this poem inspired...</span><span class="ans-note">Нельзя смешивать две модели Impersonal Passive: либо «It is claimed that + S + V», либо «Subject + is claimed + to Infinitive».</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t4-6">
+            <div class="ru-prompt">6. RU: Без регулярного медицинского осмотра это лекарство принимать небезопасно. <span class="grammar-tag">medical · medicine</span></div>
+            <div class="draft-box">EN Draft: Without a regular medicine check-up, this medicine is unsafe to take.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['medical', 'medical check-up', 'medical checkup'])" placeholder="Type the corrected word...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">medical (check-up)</span><span class="ans-note">«medical» — прилагательное (медицинский), «medicine» — существительное (лекарство/медицина).</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t4-7">
+            <div class="ru-prompt">7. RU: Шокированные таким возмутительным исключением, участники покинули зал. <span class="grammar-tag">Participle Clause · outrageous · exclusion</span></div>
+            <div class="draft-box">EN Draft: Shocking by such an outrageous exclusion, the participants left the hall.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['Shocked'])" placeholder="Type the corrected word...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">Shocked</span><span class="ans-note">Participle Clause: участники испытали шок (пассивное значение → Shocked), а не шокировали кого-то.</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t4-8">
+            <div class="ru-prompt">8. RU: Матч отменили из-за сильного ливня. <span class="grammar-tag">because of</span></div>
+            <div class="draft-box">EN Draft: The match was called off because the heavy rain.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['because of'])" placeholder="Type the corrected phrase...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">because of</span><span class="ans-note">Перед существительным (the heavy rain) требуется составной предлог «because of», а не союз «because».</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t4-9">
+            <div class="ru-prompt">9. RU: Если бы его понимание инструкций было точнее, ошибки не произошло бы. <span class="grammar-tag">Inversion · comprehension</span></div>
+            <div class="draft-box">EN Draft: Was his comprehension of the instructions more accurate, the error wouldn't have happened.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['Were', 'Were his comprehension'])" placeholder="Type the corrected word...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">Were (his comprehension...)</span><span class="ans-note">В инверсии условного наклонения 2-го типа всегда используется форма «Were» (а не Was) для любого подлежащего.</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t4-10">
+            <div class="ru-prompt">10. RU: Тебе лучше не смотреть вниз с такой большой высоты. <span class="grammar-tag">had better · height</span></div>
+            <div class="draft-box">EN Draft: You had better not to look down from such a great height.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['not look down', 'not look'])" placeholder="Type the corrected phrase...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">not look (down)</span><span class="ans-note">Отрицательная форма «had better not + V1» строится без частицы to.</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- EXERCISE 5: NUANCES OF TRANSLATION (EN <-> RU CHOICE)     -->
+    <!-- ========================================================= -->
+    <div id="ex5" class="tabcontent">
+        <h2>Format 5: Nuances of Translation (EN ↔ RU Multiple Choice)</h2>
+        <div class="instruction">💡 Choose the one translation that accurately captures the exact grammatical and lexical nuance (items 1–5 are <strong>EN → RU</strong>, items 6–10 are <strong>RU → EN</strong>).</div>
+
+        <div class="exercise-item" data-task-id="t5-1">
+            <div class="ru-prompt"><span class="dir-badge">EN → RU</span> 1. Careless maintenance <u>must have contributed to</u> the destructive fire.</div>
+            <div class="quiz-options-grid">
+                <button class="quiz-option" onclick="checkQuizOption(this, true)">A) Небрежное обслуживание, должно быть, способствовало разрушительному пожару.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">B) Небрежное обслуживание должно способствовать разрушительному пожару.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">C) Небрежному обслуживанию следовало способствовать разрушительному пожару.</button>
+            </div>
+            <div class="ans-block"><span class="ans-main">Correct: A</span><span class="ans-note">«must have + V3» выражает высокую степень уверенности/логический вывод о прошлом («должно быть, способствовало»).</span></div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t5-2">
+            <div class="ru-prompt"><span class="dir-badge">EN → RU</span> 2. Sales <u>are reported to be going down</u> steadily this quarter.</div>
+            <div class="quiz-options-grid">
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">A) Сообщают, что продажи уже снизились в прошлом квартале.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, true)">B) Сообщают, что продажи сейчас неуклонно снижаются в этом квартале.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">C) Продажам приказали снижаться в этом квартале.</button>
+            </div>
+            <div class="ans-block"><span class="ans-main">Correct: B</span><span class="ans-note">Impersonal Passive + Continuous Infinitive («to be going down») обозначает процесс, происходящий в настоящий период времени.</span></div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t5-3">
+            <div class="ru-prompt"><span class="dir-badge">EN → RU</span> 3. <u>Having reviewed the content</u>, the editor approved the article.</div>
+            <div class="quiz-options-grid">
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">A) Будучи довольным статьёй, редактор решил её переписать.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">B) Проверенное редактором содержание статьи было одобрено.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, true)">C) Изучив содержание, редактор одобрил статью.</button>
+            </div>
+            <div class="ans-block"><span class="ans-main">Correct: C</span><span class="ans-note">Perfect Participle Clause («Having + V3») показывает действие, завершившееся до основного действия подлежащего.</span></div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t5-4">
+            <div class="ru-prompt"><span class="dir-badge">EN → RU</span> 4. We checked every wire, <u>only to discover</u> an inexplicable fault.</div>
+            <div class="quiz-options-grid">
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">A) Мы проверили каждый провод только для того, чтобы создать необъяснимую поломку.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, true)">B) Мы проверили каждый провод, но лишь для того, чтобы обнаружить необъяснимую неисправность.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">C) Единственное, что мы обнаружили, — это необъяснимый провод.</button>
+            </div>
+            <div class="ans-block"><span class="ans-main">Correct: B</span><span class="ans-note">Инфинитивный оборот «only to + V1» в конце предложения передаёт неожиданный или разочаровывающий результат.</span></div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t5-5">
+            <div class="ru-prompt"><span class="dir-badge">EN → RU</span> 5. <u>Had it not been for</u> prompt medical care, he wouldn't have recovered so fast.</div>
+            <div class="quiz-options-grid">
+                <button class="quiz-option" onclick="checkQuizOption(this, true)">A) Если бы не своевременная медицинская помощь, он бы не поправился так быстро.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">B) Хотя медицинская помощь не была оказана, он поправился быстро.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">C) Своевременная медицинская помощь не помогла ему поправиться быстро.</button>
+            </div>
+            <div class="ans-block"><span class="ans-main">Correct: A</span><span class="ans-note">Устойчивая инверсия 3-го типа «Had it not been for + noun» = «Если бы не... (в прошлом)».</span></div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t5-6">
+            <div class="ru-prompt"><span class="dir-badge">RU → EN</span> 6. Действительно, редко можно увидеть такое слаженное сотрудничество.</div>
+            <div class="quiz-options-grid">
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">A) Indeed, rarely you can see such smooth cooperation.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, true)">B) Indeed, rarely can you see such smooth cooperation.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">C) Instead, rarely can you see such smooth cooperation.</button>
+            </div>
+            <div class="ans-block"><span class="ans-main">Correct: B</span><span class="ans-note">«Indeed» (действительно) + инверсия после наречия частоты «rarely» (can + you + see).</span></div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t5-7">
+            <div class="ru-prompt"><span class="dir-badge">RU → EN</span> 7. Эта резолюция, как ожидается, принесёт долгосрочное решение конфликта.</div>
+            <div class="quiz-options-grid">
+                <button class="quiz-option" onclick="checkQuizOption(this, true)">A) This resolution is expected to bring a long-term solution to the conflict.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">B) This resolution is expecting to bring a long-term solution to the conflict.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">C) This resolution expects to be brought a long-term solution to the conflict.</button>
+            </div>
+            <div class="ans-block"><span class="ans-main">Correct: A</span><span class="ans-note">Impersonal Passive: Subject + is expected + to + V1.</span></div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t5-8">
+            <div class="ru-prompt"><span class="dir-badge">RU → EN</span> 8. Он стал первым художником, объединившим эти два стиля впервые в истории.</div>
+            <div class="quiz-options-grid">
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">A) He became the first artist combining these two styles for the first time in history.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">B) He became the first artist to be combined these two styles for the first time in history.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, true)">C) He became the first artist to combine these two styles for the first time in history.</button>
+            </div>
+            <div class="ans-block"><span class="ans-main">Correct: C</span><span class="ans-note">После «the first / the second / the last + noun» в английском языке используется Infinitive Clause (to combine).</span></div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t5-9">
+            <div class="ru-prompt"><span class="dir-badge">RU → EN</span> 9. Требования были слишком возмутительными, чтобы их можно было принять без обсуждения.</div>
+            <div class="quiz-options-grid">
+                <button class="quiz-option" onclick="checkQuizOption(this, true)">A) The demands were too outrageous to be accepted without discussion.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">B) The demands were too outrageous for accepting without discussion.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">C) The demands were enough outrageous to be accepted without discussion.</button>
+            </div>
+            <div class="ans-block"><span class="ans-main">Correct: A</span><span class="ans-note">Infinitive Clause «too + adj + to be + V3» (пассивный инфинитив, т.к. требования принимаются).</span></div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t5-10">
+            <div class="ru-prompt"><span class="dir-badge">RU → EN</span> 10. Формально говоря, отчёт уже готов, хотя некоторые цифры требуют проверки.</div>
+            <div class="quiz-options-grid">
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">A) Technically speaking, the report is already ready, despite some figures need checking.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, true)">B) Technically speaking, the report is already ready, although some figures need checking.</button>
+                <button class="quiz-option" onclick="checkQuizOption(this, false)">C) Technically spoken, the report is already ready, although some figures need checking.</button>
+            </div>
+            <div class="ans-block"><span class="ans-main">Correct: B</span><span class="ans-note">Вводный причастный оборот «Technically speaking» + союз «although» перед полным придаточным предложением.</span></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- EXERCISE 6: FULL TRANSLATION SYNTHESIS                    -->
+    <!-- ========================================================= -->
+    <div id="ex6" class="tabcontent">
+        <h2>Format 6: Full Translation Synthesis (RU → EN & EN → RU)</h2>
+        <div class="instruction">💡 Final synthesis challenge! Translate sentences 1–7 into English and sentences 8–10 into Russian, combining the lesson vocabulary with advanced structures.</div>
+
+        <div class="exercise-item" data-task-id="t6-1">
+            <div class="ru-prompt">1. Никогда прежде содержание этого стихотворения не казалось мне таким глубоким. <span class="grammar-tag">Inversion · content · this · poem</span></div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['Never before has the content of this poem seemed so deep to me', 'Never before has the content of this poem seemed so profound to me', 'Never has the content of this poem seemed so deep to me'])" placeholder="Type full English translation...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">Never before has the content of this poem seemed so deep / profound to me.</span><span class="ans-note">Инверсия с Present Perfect: Never before + has + S + V3.</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t6-2">
+            <div class="ru-prompt">2. Ограждение было недостаточно высоким (не имело достаточной высоты), чтобы остановить нарушителей. <span class="grammar-tag">Infinitive Clause · enough · height</span></div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['The fence was not high enough to stop the intruders', 'The fence wasnt high enough to stop the intruders', 'The fence did not have enough height to stop the intruders'])" placeholder="Type full English translation...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">The fence wasn't high enough to stop the intruders (or: didn't have enough height to stop...).</span><span class="ans-note">Infinitive Clause «adj + enough + to V1» или «enough + noun + to V1».</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t6-3">
+            <div class="ru-prompt">3. Сообщают, что расходы на обслуживание электросети выросли после перехода на новое оборудование. <span class="grammar-tag">Impersonal Passive · electrical · maintenance · go up · switch to</span></div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['Electrical maintenance costs are reported to have gone up after switching to the new equipment', 'Electrical maintenance costs are reported to have gone up after switching to new equipment', 'The costs of electrical maintenance are reported to have gone up after switching to new equipment'])" placeholder="Type full English translation...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">Electrical maintenance costs are reported to have gone up after switching to (the) new equipment.</span><span class="ans-note">Impersonal Passive + Perfect Infinitive + Participle/Gerund Clause «after switching to».</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t6-4">
+            <div class="ru-prompt">4. Подвезя нас до вокзала, он помог загрузить почти всё в поезд из-за нехватки времени. <span class="grammar-tag">Participle Clause · give smb a lift · almost everything · because of</span></div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['Having given us a lift to the station he helped load almost everything onto the train because of a lack of time', 'Having given us a lift to the station he helped to load almost everything onto the train because of lack of time', 'Having given us a lift to the station he helped load almost everything into the train because of a lack of time'])" placeholder="Type full English translation...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">Having given us a lift to the station, he helped (to) load almost everything onto the train because of a lack of time.</span><span class="ans-note">Perfect Participle Clause (Having given) + «help (to) V1» + «because of».</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t6-5">
+            <div class="ru-prompt">5. Вместо того чтобы принимать это лекарство, тебе следовало обратиться в стоматологическую клинику, когда заболел зуб. <span class="grammar-tag">Past Modal · instead · medicine · dental clinic · sick</span></div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['Instead of taking this medicine you should have gone to the dental clinic when you felt sick', 'Instead of taking this medicine you should have gone to a dental clinic when your tooth started aching', 'Instead of taking this medicine you should have visited the dental clinic when you felt sick'])" placeholder="Type full English translation...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">Instead of taking this medicine, you should have gone to the dental clinic when you felt sick (or: when your tooth started aching).</span><span class="ans-note">«Instead of + V-ing» + Past Modal «should have + V3».</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t6-6">
+            <div class="ru-prompt">6. Ожидается, что это необъяснимое явление вызовет бурные споры и потребует глубокого осмысления. <span class="grammar-tag">Impersonal Passive · inexplicable · cause · comprehension</span></div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['This inexplicable phenomenon is expected to cause heated debates and require deep comprehension', 'This inexplicable phenomenon is expected to cause fierce debates and require deep comprehension'])" placeholder="Type full English translation...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">This inexplicable phenomenon is expected to cause heated debates and require deep comprehension.</span><span class="ans-note">Impersonal Passive (is expected to + V1 and V1).</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t6-7">
+            <div class="ru-prompt">7. Редко одно разрушительное решение приводило к такому несправедливому исключению. <span class="grammar-tag">Inversion · destructive · decision · exclusion</span></div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['Rarely has a single destructive decision led to such an unfair exclusion', 'Rarely has one destructive decision led to such an unfair exclusion', 'Seldom has one destructive decision led to such an unfair exclusion'])" placeholder="Type full English translation...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">Rarely / Seldom has a single (one) destructive decision led to such an unfair exclusion.</span><span class="ans-note">Инверсия с Present Perfect: Rarely + has + S + V3.</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t6-8">
+            <div class="ru-prompt">8. <span class="dir-badge">EN → RU</span> Indeed, it is this rare combination of empathy and logic that makes her a great leader.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['Действительно именно это редкое сочетание эмпатии и логики делает ее отличным лидером', 'Действительно именно это редкое сочетание эмпатии и логики делает ее прекрасным лидером', 'Действительно именно эта редкая комбинация эмпатии и логики делает ее отличным лидером', 'Действительно это редкое сочетание эмпатии и логики делает ее отличным лидером'])" placeholder="Напишите перевод на русском...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">Действительно, именно это редкое сочетание эмпатии и логики делает её отличным лидером.</span><span class="ans-note">Усилительная конструкция Cleft Sentence («it is ... that ...») + «indeed» + «combination».</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t6-9">
+            <div class="ru-prompt">9. <span class="dir-badge">EN → RU</span> Having discussed the budget in detail, the board agreed on a reduction that would contribute to stability.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['Подробно обсудив бюджет совет директоров согласился на сокращение которое поспособствовало бы стабильности', 'Детально обсудив бюджет совет согласился на сокращение которое поспособствовало бы стабильности', 'Подробно обсудив бюджет правление согласилось на сокращение которое способствовало бы стабильности', 'Детально обсудив бюджет совет директоров договорился о сокращении которое способствовало бы стабильности'])" placeholder="Напишите перевод на русском...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">Подробно (детально) обсудив бюджет, совет директоров согласился на сокращение, которое способствовало бы стабильности.</span><span class="ans-note">Perfect Participle Clause («Having discussed») + «reduction» + «contribute to».</span></div>
+            </div>
+        </div>
+
+        <div class="exercise-item" data-task-id="t6-10">
+            <div class="ru-prompt">10. <span class="dir-badge">EN → RU</span> Not only did the audience remain silent during the performance, but the silence also lasted for a full minute afterwards.</div>
+            <div class="interactive-row">
+                <input type="text" class="text-input" oninput="liveCheck(this, ['Зрители не только оставались молчаливыми во время выступления но и тишина длилась целую минуту после него', 'Публика не только сохраняла молчание во время выступления но и тишина длилась целую минуту после него', 'Аудитория не только молчала во время выступления но и тишина длилась целую минуту после', 'Зрители не только молчали во время выступления но и тишина продолжалась целую минуту после него'])" placeholder="Напишите перевод на русском...">
+                <button class="btn-action" onclick="showAns(this)">Answer</button>
+                <div class="ans-block"><span class="ans-main">Зрители (публика) не только сохраняли молчание во время выступления, но и тишина длилась целую минуту после него.</span><span class="ans-note">Инверсия «Not only did...» + контраст прилагательного «silent» и существительного «silence».</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const solvedTasks = new Set();
+    const TOTAL_TASKS = 60;
+
+    function updateProgress() {
+        const count = solvedTasks.size;
+        document.getElementById('score-text').textContent = count + ' / ' + TOTAL_TASKS + ' solved';
+        document.getElementById('progress-fill').style.width = Math.round((count / TOTAL_TASKS) * 100) + '%';
+    }
+
+    function markItemSolved(el, solved) {
+        const item = el.closest('.exercise-item');
+        if (!item) return;
+        const id = item.getAttribute('data-task-id');
+        if (!id) return;
+        if (solved) {
+            solvedTasks.add(id);
+            item.classList.add('solved-item');
+        } else {
+            solvedTasks.delete(id);
+            item.classList.remove('solved-item');
+        }
+        updateProgress();
+    }
+
+    function openTab(evt, tabName) {
+        const tabcontent = document.getElementsByClassName('tabcontent');
+        for (let i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = 'none';
+        }
+        const tablinks = document.getElementsByClassName('tablinks');
+        for (let i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(' active', '');
+        }
+        document.getElementById(tabName).style.display = 'block';
+        evt.currentTarget.classList.add('active');
+    }
+
+    function normalizeText(str) {
+        return str
+            .trim()
+            .toLowerCase()
+            .replace(/ё/g, 'е')
+            .replace(/realize/g, 'realise')
+            .replace(/canceling/g, 'cancelling')
+            .replace(/checkup/g, 'check up')
+            .replace(/['’`]/g, '')
+            .replace(/would not/g, 'wouldnt')
+            .replace(/had not/g, 'hadnt')
+            .replace(/should not/g, 'shouldnt')
+            .replace(/could not/g, 'couldnt')
+            .replace(/did not/g, 'didnt')
+            .replace(/do not/g, 'dont')
+            .replace(/does not/g, 'doesnt')
+            .replace(/will not/g, 'wont')
+            .replace(/cannot/g, 'cant')
+            .replace(/is not/g, 'isnt')
+            .replace(/are not/g, 'arent')
+            .replace(/was not/g, 'wasnt')
+            .replace(/were not/g, 'werent')
+            .replace(/have not/g, 'havent')
+            .replace(/has not/g, 'hasnt')
+            .replace(/i would/g, 'id')
+            .replace(/i had/g, 'id')
+            .replace(/i am/g, 'im')
+            .replace(/he is/g, 'hes')
+            .replace(/she is/g, 'shes')
+            .replace(/it is/g, 'its')
+            .replace(/[\.\?!,;:\-—()«»"]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function matchesAny(rawValue, acceptedArray) {
+        const userAns = normalizeText(rawValue);
+        for (let i = 0; i < acceptedArray.length; i++) {
+            if (userAns === normalizeText(acceptedArray[i])) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function liveCheck(inputElement, correctAnswersArray) {
+        const isCorrect = matchesAny(inputElement.value, correctAnswersArray);
+        if (isCorrect) {
+            inputElement.classList.add('correct-input');
+            markItemSolved(inputElement, true);
+        } else {
+            inputElement.classList.remove('correct-input');
+            markItemSolved(inputElement, false);
+        }
+    }
+
+    function liveCheckPair(inputElement, correctAnswersArray) {
+        const isCorrect = matchesAny(inputElement.value, correctAnswersArray);
+        if (isCorrect) {
+            inputElement.classList.add('correct-input');
+        } else {
+            inputElement.classList.remove('correct-input');
+        }
+        const item = inputElement.closest('.exercise-item');
+        const allInputs = item.querySelectorAll('.inline-input');
+        const allRight = Array.from(allInputs).every(inp => inp.classList.contains('correct-input'));
+        markItemSolved(inputElement, allRight);
+    }
+
+    /* Tile Assembly Logic */
+    function addTile(e) {
+        if (!e.target.classList.contains('tile-chip')) return;
+        const builder = e.target.closest('.tile-builder');
+        const zone = builder.querySelector('.tile-dropzone');
+        zone.appendChild(e.target);
+        checkTileOrder(builder);
+    }
+
+    function removeTile(e) {
+        if (!e.target.classList.contains('tile-chip')) return;
+        const builder = e.target.closest('.tile-builder');
+        const bank = builder.querySelector('.tile-bank');
+        bank.appendChild(e.target);
+        checkTileOrder(builder);
+    }
+
+    function resetTiles(btn) {
+        const builder = btn.closest('.tile-builder');
+        const zone = builder.querySelector('.tile-dropzone');
+        const bank = builder.querySelector('.tile-bank');
+        Array.from(zone.querySelectorAll('.tile-chip')).forEach(chip => bank.appendChild(chip));
+        zone.classList.remove('correct-zone');
+        markItemSolved(btn, false);
+    }
+
+    function checkTileOrder(builder) {
+        const zone = builder.querySelector('.tile-dropzone');
+        const chips = zone.querySelectorAll('.tile-chip');
+        const built = Array.from(chips).map(c => c.textContent.trim()).join(' ');
+        const target = builder.getAttribute('data-target').trim();
+
+        if (normalizeText(built) === normalizeText(target)) {
+            zone.classList.add('correct-zone');
+            markItemSolved(builder, true);
+        } else {
+            zone.classList.remove('correct-zone');
+            markItemSolved(builder, false);
+        }
+    }
+
+    /* Multiple Choice Logic */
+    function checkQuizOption(btn, isCorrect) {
+        const item = btn.closest('.exercise-item');
+        const siblings = btn.parentNode.querySelectorAll('.quiz-option');
+        siblings.forEach(b => b.classList.remove('correct', 'incorrect'));
+        const ansBlock = item.querySelector('.ans-block');
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            if (ansBlock) ansBlock.style.display = 'block';
+            markItemSolved(btn, true);
+        } else {
+            btn.classList.add('incorrect');
+            markItemSolved(btn, false);
+        }
+    }
+
+    function showAns(btnElement) {
+        const container = btnElement.closest('.exercise-item');
+        if (!container) return;
+        const ansBlock = container.querySelector('.ans-block');
+        if (ansBlock) {
+            ansBlock.style.display = (ansBlock.style.display === 'block') ? 'none' : 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
