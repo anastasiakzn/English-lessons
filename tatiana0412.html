@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Tatiana · Lesson 3 · 4 December 2026</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet"/><style>
+
+:root{
+  --paper:#F2F4F8; --sheet:#FFFFFF; --ink:#1E2B3A; --soft:#5B6878;
+  --blue:#2F5FAF; --mark:#F3D35B; --ok:#2E7D5B; --okbg:#E3F1EA;
+  --bad:#B33A3A; --badbg:#F7E4E4; --line:#D3D9E3;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", "Segoe UI", Arial, sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6}
+header{max-width:860px;margin:0 auto;padding:28px 20px 8px}
+header h1{font-weight:700;font-size:2.2rem;line-height:1.15;margin:0}
+header p{margin:6px 0 0;color:var(--soft);font-family:var(--sans);font-size:.95rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs{max-width:860px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 20px 0}
+.tab{font-family:var(--sans);font-weight:600;font-size:.92rem;border:0;background:none;color:var(--soft);padding:9px 12px 11px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
+section{display:none}
+section.active{display:block}
+h2{font-size:1.55rem;margin:0 0 12px}
+h3{font-size:1.15rem;margin:0 0 6px}
+.task{font-family:var(--sans);font-size:.95rem;color:var(--soft);margin:0 0 14px;max-width:68ch}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:14px}
+button{font-family:var(--sans)}
+.btn{font-weight:600;font-size:.82rem;border:1px solid var(--line);background:var(--sheet);color:var(--blue);border-radius:4px;padding:4px 10px;cursor:pointer;margin:2px 4px 2px 0}
+.btn:hover{border-color:var(--blue)}
+.btn.solid{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hidden{display:none !important}
+.en{color:var(--blue);font-style:italic}
+.ru{color:var(--soft);font-family:var(--sans);font-size:.9rem}
+.qlist{margin:0;padding-left:1.3em}
+.qlist li{margin:8px 0}
+
+/* parts inside a tab */
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.sub{font-family:var(--sans);font-weight:600;font-size:.85rem;border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:5px 14px;cursor:pointer}
+.sub[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.part{display:none}
+.part.active{display:block}
+
+/* quote */
+.quote{font-size:1.6rem;line-height:1.35;font-style:italic;margin:4px 0 6px;max-width:30ch}
+.src{font-family:var(--sans);font-size:.85rem;color:var(--soft);margin:0 0 16px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;padding:12px 14px}
+.card .w{font-weight:700;font-size:1.08rem;line-height:1.3}
+.card .tr{font-family:var(--sans);font-size:.85rem;color:var(--soft);margin:2px 0 6px}
+.card .pronrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 8px}
+.card .pronrow .tr{margin:0}
+.card .pronounce{font-size:.77rem;margin:0;padding:3px 8px;min-height:29px}
+.card .pronounce.speaking{background:var(--blue);border-color:var(--blue);color:white}
+#vocabVoiceStatus:empty{display:none}
+.card .def{font-size:.95rem;margin:0 0 6px}
+.card .ex2{font-size:.92rem;color:var(--soft);font-style:italic;margin:0 0 6px}
+
+/* rows */
+.dl{padding:12px 0;border-bottom:1px solid var(--line)}
+.dl:last-of-type{border-bottom:0}
+.dl p{margin:0}
+.fb{font-size:.95rem}
+.fb .ex{margin:4px 0}
+.fb.okc{color:var(--ok)}
+.fb.badc{color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.opt{text-align:left;font-family:var(--serif);font-size:1rem;border:1px solid var(--line);background:#FBFCFA;border-radius:4px;padding:5px 12px;cursor:pointer;color:var(--ink)}
+.opts.col{flex-direction:column}
+.opt.okc{background:var(--okbg);border-color:var(--ok)}
+.opt.badc{background:var(--badbg);border-color:var(--bad)}
+input.gap{font-family:var(--serif);font-size:1rem;padding:2px 8px;border:1px solid var(--line);border-bottom:2px solid var(--soft);border-radius:4px;background:#FBFCFA;color:var(--ink);width:11em;max-width:100%}
+input.gap.okc{border-color:var(--ok);background:var(--okbg)}
+input.gap.badc{border-color:var(--bad);background:var(--badbg)}
+.hint{font-family:var(--sans);font-size:.85rem;color:var(--soft)}
+.bank{font-family:var(--sans);font-size:.9rem;background:#F4F6F2;border-radius:4px;padding:8px 12px;margin:0 0 12px}
+.copyrow{margin-top:14px;display:flex;align-items:center;gap:10px}
+.copied{font-family:var(--sans);font-size:.85rem;color:var(--ok)}
+.score{font-family:var(--sans);font-weight:700;font-size:.95rem;margin:10px 0 0}
+
+/* error clinic */
+.item{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.num{font-family:var(--sans);font-weight:700;color:var(--soft);font-size:.9rem;padding-top:4px}
+.chips{margin:0;line-height:2.1}
+.chip{font-family:var(--serif);font-size:1.02rem;color:var(--ink);background:none;border:0;border-bottom:1px dashed #A9B3A8;padding:0 2px;margin:0 2px;cursor:pointer;border-radius:2px}
+.chip:hover{background:#F4F6F2}
+.chip.wrong{background:var(--badbg);border-bottom-color:var(--bad);animation:nudge .25s}
+.chip.hit{background:linear-gradient(transparent 55%, var(--mark) 55%);text-decoration:line-through;text-decoration-color:var(--bad);border-bottom-color:transparent;cursor:default}
+.fix{font-family:var(--sans);font-weight:700;color:var(--ok);margin-left:4px}
+.item .fb,.item .actions{grid-column:2}
+.fixbox{margin-right:6px}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.chip.wrong{animation:none}}
+
+/* drill table */
+.tablewrap{overflow-x:auto}
+table.drill{border-collapse:collapse;width:100%;min-width:560px;font-size:.98rem}
+.drill th{font-family:var(--sans);font-size:.82rem;color:var(--soft);text-align:left;font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
+.drill td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.drill td.t{font-weight:600;white-space:nowrap}
+.drill td.m{color:var(--soft);font-style:italic}
+.drill tr.grp td{background:#F4F6F2;font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--blue);padding:4px 8px}
+.base{font-size:1.35rem;font-weight:600;margin:0 0 4px}
+
+/* listening + speaking */
+.player{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cue{border:2px solid var(--blue);border-radius:6px;padding:16px 20px;background:var(--sheet);margin-bottom:14px}
+.cue .topic{font-size:1.3rem;font-weight:700;line-height:1.3;margin:0 0 8px}
+.cue ul{margin:6px 0 0;padding-left:1.2em}
+.clock{font-family:var(--sans);font-weight:700;font-size:2rem;color:var(--blue);margin:10px 0 2px}
+.phase{font-family:var(--sans);font-size:.9rem;color:var(--soft)}
+.ttext{font-size:1.08rem;line-height:1.9}
+.ttext .enout{display:block;margin:2px 0 8px;padding-left:12px;border-left:3px solid var(--blue)}
+@media (max-width:560px){body{font-size:17px}header h1{font-size:1.8rem}.quote{font-size:1.3rem}}
+
+.stat{border-left:4px solid var(--mark);background:#FBF8E8;padding:10px 14px;margin:0 0 16px;font-size:1rem}
+.stat b{font-size:1.5rem;font-family:var(--sans);color:var(--ink)}
+.new{font-family:var(--sans);font-size:.7rem;font-weight:700;color:#fff;background:var(--ok);border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+select.pick{font-family:var(--serif);font-size:1rem;padding:2px 6px;border:1px solid var(--line);border-radius:4px;background:#FBFCFA;color:var(--ink);max-width:100%}
+select.pick.okc{border-color:var(--ok);background:var(--okbg)}
+select.pick.badc{border-color:var(--bad);background:var(--badbg)}
+.endings{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px}
+.endings li{font-size:.98rem}
+.endings b{font-family:var(--sans);color:var(--blue);margin-right:6px}
+.verdict{display:inline-flex;gap:6px;margin:6px 0}
+
+.tiles,.built{display:flex;flex-wrap:wrap;gap:6px;min-height:38px;margin:6px 0}
+.built{border-bottom:2px dashed var(--line);padding-bottom:6px}
+.tile{font-family:var(--serif);font-size:1rem;border:1px solid var(--line);background:#F7F9FC;border-radius:4px;padding:3px 10px;cursor:pointer;color:var(--ink)}
+.tile:hover{border-color:var(--blue)}
+.built.okc{border-bottom-color:var(--ok)}
+.built.badc{border-bottom-color:var(--bad)}
+.cloze{font-size:1.08rem;line-height:2.2}
+.mini{font-size:.75rem;padding:1px 6px}
+.para{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;margin:0 0 12px}
+.para .pl{font-family:var(--sans);font-weight:700;color:var(--blue)}
+.para p{margin:0}
+.dilemma{font-size:1.25rem;font-weight:600;line-height:1.35;margin:0 0 4px}
+.or{font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--blue);letter-spacing:.08em}
+
+.check{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1rem;border:1px solid var(--line);background:#F7F9FC;border-radius:4px;padding:5px 10px;cursor:pointer}
+.check input{width:16px;height:16px;accent-color:var(--blue)}
+.check.okc{background:var(--okbg);border-color:var(--ok)}
+.check.badc{background:var(--badbg);border-color:var(--bad)}
+.check.miss{border-style:dashed;border-color:var(--ok)}
+.truth{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.truth .opt{font-size:1.05rem;padding:9px 14px}
+.starter{font-size:1.1rem;margin:0 0 4px}
+.starter b{font-family:var(--sans);color:var(--soft);margin-right:6px}
+.given{font-weight:600}
+.evt{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.evt:last-of-type{border-bottom:0}
+
+.wheelbox{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.wheelwrap{position:relative;width:260px;height:260px}
+.wheel{width:260px;height:260px;border-radius:50%;border:6px solid var(--sheet);box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(30,43,58,.12);
+ background:conic-gradient(#2F5FAF 0 60deg,#C9822B 60deg 120deg,#2E7D5B 120deg 180deg,#2F5FAF 180deg 240deg,#C9822B 240deg 300deg,#2E7D5B 300deg 360deg);
+ transition:transform 3.2s cubic-bezier(.17,.67,.2,1);position:relative}
+.wheel span{position:absolute;left:50%;top:50%;width:0;height:0;font-family:var(--sans);font-weight:700;font-size:1.5rem;color:#fff}
+.wheel span b{position:absolute;transform:translate(-50%,-50%)}
+.pointer{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:24px solid var(--ink);z-index:2}
+.hub{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;background:var(--sheet);border:3px solid var(--line)}
+.wq{font-size:1.35rem;line-height:1.35;font-style:italic;min-height:3em;margin:10px 0 0}
+.wq .n{font-family:var(--sans);font-style:normal;font-weight:700;color:var(--blue);font-size:.9rem;display:block;margin-bottom:4px}
+@media (max-width:640px){.wheelbox{grid-template-columns:1fr;justify-items:center;text-align:center}}
+@media (prefers-reduced-motion:reduce){.wheel{transition:none}}
+.dice{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.die{background:var(--sheet);border:2px solid var(--blue);border-radius:10px;padding:12px 10px;text-align:center;min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.die:nth-child(2){border-color:#C9822B}.die:nth-child(3){border-color:#2E7D5B}
+.die .dl2{font-family:var(--sans);font-size:.75rem;font-weight:700;color:var(--soft)}
+.die b{font-size:1.1rem;line-height:1.3}
+.die.roll b{animation:shake .5s}
+@keyframes shake{0%,100%{transform:none}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.die.roll b{animation:none}}
+@media (max-width:560px){.dice{grid-template-columns:1fr}}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.pcol{display:flex;flex-direction:column;gap:8px}
+.pc{text-align:left;font-family:var(--serif);font-size:1rem;border:1px solid var(--line);background:#F7F9FC;border-radius:6px;padding:8px 12px;cursor:pointer;color:var(--ink);line-height:1.4}
+.pc:hover{border-color:var(--blue)}
+.pc.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.pc.okc{background:var(--okbg);border-color:var(--ok);cursor:default}
+.pc.badc{background:var(--badbg);border-color:var(--bad)}
+.pcol.left .pc{font-weight:600}
+@media (max-width:560px){.pairs{grid-template-columns:1fr}}
+.line{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line:last-of-type{border-bottom:0}
+.line .ctl,.line .fb{grid-column:2}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+.stance{border:1px solid var(--line);border-radius:10px;background:var(--sheet);padding:22px 20px}
+.stance .lab{display:inline-block;font-family:var(--sans);font-size:.75rem;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:3px 11px;margin-bottom:12px}
+.stance .stmt{font-size:1.45rem;line-height:1.35;font-weight:600;margin:0 0 20px;max-width:34ch}
+.scale input[type=range]{width:100%;accent-color:var(--blue);height:28px;cursor:pointer}
+.scale .ends{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin:0 -6%;font-family:var(--sans);font-size:.82rem;color:var(--soft)}
+.scale .now{font-family:var(--sans);font-weight:700;font-size:1.05rem;margin:8px 0 0;min-height:1.4em}
+.navrow{display:flex;gap:8px;align-items:center;margin-top:14px}
+.navrow .cnt{font-family:var(--sans);font-size:.85rem;color:var(--soft);margin-left:auto}
+.scr{font-family:var(--sans);font-weight:700;letter-spacing:.18em;color:var(--blue);background:#EAF0FA;border-radius:4px;padding:1px 7px}
+.sitgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sit{position:relative;min-height:150px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);padding:14px;display:flex;flex-direction:column;gap:8px}
+.sit.closed{background:linear-gradient(145deg,#2F5FAF,#24498A);color:#fff;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:2rem;border-color:transparent}
+.sit.closed:hover{filter:brightness(1.08)}
+.sit .st{font-size:.98rem;line-height:1.4}
+.sit .str{font-family:var(--sans);font-weight:700;font-size:.85rem;color:#B5701C}
+.sit .exb{margin-top:auto;align-self:flex-start}
+.sit .exs{font-size:.92rem}
+@media (max-width:760px){.sitgrid{grid-template-columns:repeat(2,1fr)}}
+.speaker{font-family:var(--sans);font-weight:700;color:var(--blue)}
+.seg{font-family:var(--serif);font-size:1.05rem;border:0;border-bottom:2px dotted var(--blue);background:none;padding:0 2px;cursor:pointer;color:var(--ink);border-radius:2px}
+.seg.on{background:#FBF0D9;border-bottom-color:#C9822B}
+.seg.okc{background:var(--okbg);border-bottom:2px solid var(--ok)}
+.seg.badc{background:var(--badbg);border-bottom:2px solid var(--bad)}
+.seg.miss{background:var(--badbg);border-bottom:2px dashed var(--bad)}
+.summary{font-size:1.08rem;line-height:2.1}
+.seg2{font:inherit;color:inherit;background:none;border:0;padding:0 1px;margin:0;cursor:pointer;border-radius:3px}
+.seg2:hover{background:#EAF0FA}
+.seg2.on{background:#FBF0D9;box-shadow:0 0 0 1px #C9822B}
+.seg2.okc{background:var(--okbg);box-shadow:0 0 0 1px var(--ok)}
+.seg2.badc{background:var(--badbg);box-shadow:0 0 0 1px var(--bad)}
+.seg2.miss{background:var(--badbg);text-decoration:underline dashed var(--bad)}
+.fixw{font-family:var(--sans);font-weight:700;color:var(--ok);font-size:.88rem;margin-left:3px}
+
+.deal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;perspective:900px}
+.dc{position:relative;height:150px}
+.dc .in{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d}
+.dc.open .in{transform:rotateY(180deg)}
+.dc .f,.dc .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.dc .f{background:repeating-linear-gradient(45deg,#2F5FAF 0 10px,#2A569F 10px 20px);color:#fff;font-family:var(--sans);font-weight:700;font-size:1rem;letter-spacing:.06em}
+.dc .b{background:var(--sheet);border:2px solid var(--blue);transform:rotateY(180deg)}
+.dc:nth-child(2) .b{border-color:#C9822B}.dc:nth-child(3) .b{border-color:#2E7D5B}
+.dc .k{font-family:var(--sans);font-size:.75rem;font-weight:700;color:var(--soft);margin-bottom:6px}
+.dc .v{font-size:1.15rem;font-weight:600;line-height:1.3}
+@media (max-width:600px){.deal{grid-template-columns:1fr}.dc{height:110px}}
+@media (prefers-reduced-motion:reduce){.dc .in{transition:none}}
+.rem{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rem .box{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:6px;padding:14px 16px}
+.rem .box:nth-child(2){border-top-color:#C9822B}
+.rem table{border-collapse:collapse;width:100%;font-size:.95rem}
+.rem td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.rem td:first-child{font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--soft);white-space:nowrap}
+@media (max-width:700px){.rem{grid-template-columns:1fr}}
+.chat{display:flex;flex-direction:column;gap:10px;max-width:560px}
+.bub{align-self:flex-start;background:#EAF0FA;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:1.05rem;line-height:1.4}
+.bub .from{display:block;font-family:var(--sans);font-size:.75rem;font-weight:700;color:var(--blue);margin-bottom:2px}
+.bub .vb{font-family:var(--sans);font-size:.8rem;font-weight:700;color:#B5701C;display:block;margin-top:4px}
+.bub.me{align-self:flex-end;background:var(--okbg);border-radius:16px 16px 4px 16px;font-style:italic}
+.ich{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle;margin:0 2px}
+.ich .opt{font-size:.92rem;padding:2px 8px}
+.article{font-size:1.06rem;line-height:2.1}
+.article h4{font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;color:var(--soft);margin:0 0 4px}
+.pl2{font-family:var(--sans);font-weight:700;color:var(--blue);margin-right:6px}
+
+.pretitle{color:var(--blue);font:700 .77rem var(--sans);letter-spacing:.09em;text-transform:uppercase}
+.case{padding:16px 18px;background:var(--sheet);border:1px solid var(--line);margin-bottom:12px;border-radius:6px}
+.case strong{display:block;font-size:1.2rem;line-height:1.4;margin:6px 0 10px}
+.pill{font:700 .85rem var(--sans);padding:7px 12px;border:1px solid var(--line);border-radius:5px;background:#f5f7fc;color:var(--ink);cursor:pointer;margin:3px 4px 3px 0}
+.pill.selected{background:#eaf0fa;color:var(--blue);border-color:var(--blue)}
+.case-note{border-left:3px solid var(--mark);padding:7px 12px;margin-top:10px;font-size:.96rem}
+.tag{font:700 .64rem var(--sans);padding:2px 6px;background:#eaf0fa;color:var(--blue);border-radius:3px;margin-left:5px}
+.tag.newtag{background:var(--okbg);color:var(--ok)}
+.prompt{background:#f7f9fc;padding:12px 14px;border-left:4px solid var(--blue);border-radius:3px;margin-bottom:10px}
+.feedback{font-size:.92rem;color:var(--soft);margin:8px 0;min-height:1em}.feedback.good{color:var(--ok)}.feedback.bad{color:var(--bad)}
+.answers{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.answers button{font:400 1rem var(--serif);padding:6px 10px;background:#f7f9fc;border:1px solid var(--line);border-radius:5px;color:var(--ink);cursor:pointer;text-align:left}
+.answers button.hit{border-color:var(--ok);background:var(--okbg)}.answers button.miss{border-color:var(--bad);background:var(--badbg)}
+.score{font:700 .87rem var(--sans);color:var(--blue);margin:9px 0}
+.corrector{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.corrector input{font:1rem var(--serif);padding:7px 9px;border-radius:4px;border:1px solid var(--line);border-bottom:2px solid var(--soft);flex:1;min-width:160px}
+.wrongword{font-weight:700;text-decoration:underline dotted #ba7b1d;text-underline-offset:4px}
+.brief{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:20px}
+.brief .big{font-size:1.3rem;line-height:1.42;font-weight:600;margin:8px 0}
+.sample{font-style:italic;color:var(--ok);border-left:3px solid var(--ok);padding:5px 12px;margin:10px 0}
+.builder{background:#f7f9fc;border:1px dashed var(--line);padding:6px;border-radius:5px;min-height:45px;margin:9px 0}
+.tiles{min-height:34px;display:flex;gap:6px;flex-wrap:wrap}.tiles button{font:1rem var(--serif);padding:5px 10px;background:white;border:1px solid var(--line);border-radius:4px;cursor:pointer;color:var(--ink)}
+.builder .tiles button{background:#eaf0fa;border-color:var(--blue)}
+.audio-box{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--blue);padding:16px 20px;border-radius:6px;margin-bottom:15px}
+.audio-box audio{width:100%;display:block;margin:12px 0}
+.audio-box a{color:var(--blue)}.audio-credit{font:.8rem/1.5 var(--sans);color:var(--soft);margin:9px 0 0}
+.dl p{margin:0 0 6px}.answerline{padding:8px 0;border-bottom:1px solid var(--line)}
+@media print{nav,.btn,.answers,.pill,.audio-box audio{display:none!important}section,.part{display:block!important}body{background:#fff}}
+
+.voice-controls{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 5px}
+.voice-controls .btn{padding:8px 12px;font-size:.86rem}
+.audio-alt{border-top:1px solid var(--line);margin:13px 0 8px;padding-top:9px}
+.audio-alt summary{font:600 .85rem var(--sans);color:var(--blue);cursor:pointer}
+.audio-alt p{margin:8px 0}
+.transcript{margin:12px 0 0!important;font-size:.96rem;line-height:1.6}
+.transcript p{margin:0 0 9px}
+
+/* Tatiana's lesson uses the same Anna visual system. */
+.wouldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wouldcard{background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;padding:15px 16px}
+.wouldcard .pretitle{margin-bottom:8px}
+.wouldcard .wcq{font-weight:700;font-size:1.1rem;line-height:1.4;margin:0 0 10px}
+.wouldoptions{display:flex;flex-wrap:wrap;gap:7px}
+.wouldoptions .opt{flex:1;min-width:135px}
+.wouldoptions .opt.sel{background:#EAF0FA;border-color:var(--blue);color:var(--blue);font-weight:700}
+.dice.grid5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.dice.grid5 .die{grid-column:span 2;min-height:92px}
+.dice.grid5 .die:nth-child(4),.dice.grid5 .die:nth-child(5){grid-column:span 3}
+.die .dl2{font-size:.72rem;letter-spacing:.03em;text-transform:uppercase}
+.die b{font-size:1.12rem;overflow-wrap:anywhere}
+.die:nth-child(4){border-color:#C9822B}.die:nth-child(5){border-color:#2E7D5B}
+.dicehint{font-family:var(--sans);font-size:.85rem;color:var(--soft);margin-top:8px}
+.mcitem{border-bottom:1px solid var(--line);padding:12px 0}
+.mcitem:last-of-type{border-bottom:0}
+.mcitem .question{margin:0 0 5px;font-size:1.07rem}
+.mcitem .qn{font-family:var(--sans);font-size:.82rem;font-weight:700;color:var(--blue);margin-right:8px}
+.mcitem .opt.chosen{border-color:var(--blue);background:#EAF0FA}
+textarea.fixinput{width:100%;resize:vertical;min-height:54px;background:#FBFCFA;border:1px solid var(--line);border-radius:4px;padding:8px 10px;font:1rem var(--serif);color:var(--ink)}
+.gapselect{font:1rem var(--serif);max-width:100%;width:240px;border:1px solid var(--line);border-radius:4px;padding:5px 8px;background:#FBFCFA;color:var(--ink)}
+.gapselect.okc{border-color:var(--ok);background:var(--okbg)}
+.gapselect.badc{border-color:var(--bad);background:var(--badbg)}
+.gaplabel{font-weight:600}
+.widecopy{white-space:pre-wrap}
+.rureveal{display:inline-block;margin-left:6px;vertical-align:middle}
+.card .partofspeech{font-family:var(--sans);font-size:.75rem;color:var(--soft);font-weight:600;margin-left:5px}
+.card .def{font-size:.95rem}
+.card .ex2{font-size:.92rem}
+.reader{font-size:1.07rem;line-height:1.85}
+.reader p{margin:0 0 14px}
+.questionlist>div{padding:12px 0;border-bottom:1px solid var(--line)}
+.questionlist>div:last-child{border-bottom:0}
+.questionlist strong{font-family:var(--sans);color:var(--blue);font-size:.85rem;margin-right:8px}
+.smallwords{color:var(--soft);font-size:.85rem;font-family:var(--sans)}
+@media(max-width:640px){.wouldgrid{grid-template-columns:1fr}.dice.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.dice.grid5 .die,.dice.grid5 .die:nth-child(4),.dice.grid5 .die:nth-child(5){grid-column:span 1}}
+@media(max-width:420px){.dice.grid5{grid-template-columns:1fr}.dice.grid5 .die,.dice.grid5 .die:nth-child(4),.dice.grid5 .die:nth-child(5){grid-column:span 1}}
+
+/* Lesson 2 extensions, matched to Anna's navy + warm-paper design */
+.warmchoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.warmtile{display:flex;align-items:center;text-align:left;gap:12px;font-family:var(--serif);font-size:1.08rem;background:var(--sheet);padding:17px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:5px;cursor:pointer;min-height:85px;color:var(--ink)}
+.warmtile .rank{display:grid;place-items:center;flex:0 0 34px;height:34px;font:700 15px var(--sans);background:#eaf0f9;color:var(--blue);border-radius:50%}
+.warmtile.selected{border-color:var(--ok);border-left-color:var(--ok);background:var(--okbg)}
+.warmtile.selected .rank{background:var(--ok);color:white}
+.rulegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px;margin:0 0 16px}
+.rulecard{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--blue);padding:15px 18px;border-radius:5px}
+.rulecard h3{margin-bottom:7px}
+.rulecard p{margin:5px 0;font-size:.95rem}
+.rulecard .model{color:var(--blue);font-weight:bold}
+.rulecard .tip{font:500 .84rem/1.55 var(--sans);color:var(--soft)}
+.rulebox{background:#eaf0fa;border-radius:5px;border:1px solid #c8d9ef;padding:12px 16px;margin-top:10px}
+.rulebox .formula{font-family:var(--sans);font-weight:700;color:var(--blue);font-size:.91rem}
+.rule-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0}
+.rule-table th,.rule-table td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.rule-table th{font-family:var(--sans);font-size:.78rem;color:var(--soft)}
+.promptgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 14px}
+.promptbtn{font:600 .94rem/1.45 var(--sans);color:var(--blue);background:var(--sheet);padding:16px;border:1px solid var(--line);border-radius:5px;cursor:pointer;text-align:left}
+.promptbtn.selected{background:#e9f0fc;border-color:var(--blue)}
+.promptcontent{background:var(--sheet);padding:18px;border-left:4px solid var(--blue);border-radius:5px}
+.promptcontent p{margin:8px 0}
+.promptcontent .mainq{font-size:1.23rem;font-weight:bold;line-height:1.45}
+.gapanswer{font:inherit;width:min(490px,100%);border:1px solid var(--line);border-bottom:2px solid var(--blue);border-radius:4px;padding:9px 10px;background:white;color:var(--ink);margin:6px 0}
+.gapanswer.okc{border-color:var(--ok);background:var(--okbg)}
+.gapanswer.badc{border-color:var(--bad);background:var(--badbg)}
+.response{font:.9rem/1.5 var(--sans);margin:5px 0;color:var(--soft)}
+.response.okc{color:var(--ok)} .response.badc{color:var(--bad)}
+.explain{background:#f4f6fa;border-left:3px solid var(--blue);padding:9px 12px;margin:8px 0;font-size:.94rem}
+.rpara{margin:0 0 13px}
+.rpara:last-child{margin-bottom:0}
+.rtag{font:700 .8rem var(--sans);color:var(--blue);display:inline-block;margin-right:7px}
+.headingrow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.bigscore{font:700 .9rem var(--sans);color:var(--blue);margin:14px 0}
+@media(max-width:520px){.rulegrid{grid-template-columns:1fr}.warmchoices{grid-template-columns:1fr}.promptgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.promptbtn{font-size:.85rem;padding:10px}}
+
+/* The three theory cards reproduce the structure and compact styling in Mikhail's 30.10 lesson. */
+.theory-mikhail{font-family:"Manrope",sans-serif;font-size:15.5px;line-height:1.55;}
+.theory-mikhail .card{display:block;border:1px solid #E2DDD7;border-left:none;border-radius:14px;background:#FFFFFF;padding:18px;margin-bottom:16px;color:#22201E;}
+.theory-mikhail .card h3{font-family:"Manrope",sans-serif;font-size:13px;letter-spacing:.10em;text-transform:uppercase;color:#8A6A55;margin:0 0 12px;font-weight:800;}
+.theory-mikhail .use{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+.theory-mikhail .use li{background:#EFEAE4;border-radius:11px;padding:12px 15px;}
+.theory-mikhail .use .name{font-weight:800;color:#B9531C;}
+.theory-mikhail .use .ind{display:block;font-size:13.5px;color:#625C56;margin-top:3px;}
+.theory-mikhail .use .eg{display:block;font-family:"Newsreader",Georgia,serif;font-size:16.5px;margin-top:4px;}
+.theory-mikhail .sc{display:flex;flex-direction:column;gap:15px;}
+.theory-mikhail .scg{border-left:3px solid #8A6A55;padding-left:13px;}
+.theory-mikhail .scg .sign{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8A6A55;font-weight:800;margin-bottom:6px;}
+.theory-mikhail .scg .row{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;padding:5px 0;border-bottom:1px dashed #E2DDD7;}
+.theory-mikhail .scg .row:last-child{border-bottom:none;}
+.theory-mikhail .scg .form{min-width:min(250px,100%);font-weight:800;color:#B9531C;font-size:15.5px;}
+.theory-mikhail .scg .eg{font-family:"Newsreader",Georgia,serif;font-size:16px;}
+.theory-mikhail .note{margin-top:13px;background:#EFEAE4;border-radius:10px;padding:11px 14px;font-size:14.5px;color:#625C56;}
+.theory-mikhail .note b{color:#B9531C;}
+.theory-mikhail .spell{width:100%;border-collapse:collapse;font-size:15px;}
+.theory-mikhail .spell td,.theory-mikhail .spell th{padding:8px 10px;border-bottom:1px solid #E2DDD7;text-align:left;vertical-align:top;}
+.theory-mikhail .spell th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8A6A55;}
+.theory-mikhail .spell td:last-child{font-family:"Newsreader",Georgia,serif;font-size:16px;}
+.theory-mikhail .tscroll{overflow-x:auto;}
+.listenfull{width:min(610px,100%);font:inherit;border:1px solid var(--line);border-bottom:2px solid var(--blue);padding:10px;border-radius:4px;color:var(--ink);}
+.listenfull.okc{border-color:var(--ok);background:var(--okbg)}
+.listenfull.badc{border-color:var(--bad);background:var(--badbg)}
+.transcript{background:#f4f6fa;border:1px solid var(--line);margin:12px 0 2px;padding:12px 16px;border-radius:5px;}
+.transcript p{margin:0 0 8px;font-size:.95rem;line-height:1.55;}
+.transcript strong{color:var(--blue);font-family:var(--sans);}
+@media(max-width:560px){.theory-mikhail .scg .form{min-width:0;}}
+
+/* Tatiana lesson 3 — small additions to the existing Anna-based visual system */
+.pitch-question{font-size:1.28rem;font-weight:700;margin:4px 0 8px}
+.pitch-object{font:700 1rem var(--sans);color:var(--blue)}
+.times-comparison{font-family:var(--sans);color:var(--soft);font-size:.82rem;margin-top:8px}
+.theory-mikhail .use .casepast{display:block;color:#33557A;font-weight:800;margin-top:10px;font-size:14px}
+.theory-mikhail .use .casepresent{display:block;color:#B9531C;font-weight:800;margin-top:7px;font-size:14px}
+.theory-mikhail .use .past-example{font-family:"Newsreader",Georgia,serif;font-size:16.5px;display:block;margin-top:2px}
+.theory-mikhail .use .psnote{font-family:var(--sans);font-size:13px;display:block;color:#625C56;margin-top:4px}
+.reading-story{font-size:1.065rem;line-height:1.77}
+.reading-story p{margin:0 0 13px}
+.reading-story p:last-child{margin-bottom:0}
+.choicebox{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.choicebox .opt{white-space:normal}
+.questiontext{font-size:1.05rem;margin-bottom:8px!important}
+.card .ru.hidden{display:none}
+/* Warm-up facts: keep Anna-inspired navy/warm paper layout. */
+#warmquestion{font-family:var(--serif);font-size:1.18rem;line-height:1.48;color:var(--ink)}
+#warmprompt{font-size:1rem;font-weight:600;color:var(--blue);margin:10px 0 0}
+</style><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap" rel="stylesheet"/></head><body><header><h1>Tatiana, lesson 3</h1><p>4 December 2026</p></header>
+<nav><div aria-label="Lesson sections" class="tabs" id="tabs" role="tablist"></div></nav>
+<main>
+<section data-title="Warm-up">
+<h2>Did you know? How children learn</h2>
+<p class="task">Choose a card, read the fact, and answer the question.</p>
+<div class="warmchoices" id="warmup"></div>
+<div class="sheet" style="margin-top:14px" aria-live="polite"><p class="pitch-question" id="warmquestion"></p><p class="task" id="warmprompt"></p></div>
+</section>
+<section data-title="Homework check">
+<h2>Homework check</h2><p class="task">Translation from 27 November. Translate the story into English. Press EN to compare sentence by sentence.</p>
+<div class="sheet ttext" id="homeworkTranslation"></div>
+</section>
+<section data-title="Grammar">
+<h2>Present Perfect Simple vs Past Simple</h2>
+<div class="subnav" role="tablist"><button class="sub">Reminder</button><button class="sub">Speaking practice</button><button class="sub">Exercise 1</button><button class="sub">Exercise 2</button></div>
+<div class="part theory-mikhail">
+<div class="card"><h3>When do we use the Present Perfect Simple and Past Simple?</h3>
+<ul class="use">
+<li><span class="name">1. A result by now — and the result can still change</span>
+<span class="casepresent">Present Perfect Simple — result matters now</span><span class="eg">I've lost my keys. (I still can't find them.)</span>
+<span class="casepast">Past Simple — a finished past situation</span><span class="past-example">I lost my keys yesterday, but I found them later.</span>
+<span class="psnote">If the past situation is finished and the earlier result has changed, we use Past Simple to tell that story.</span></li>
+<li><span class="name">2. Experience by now — and your experience can still change</span>
+<span class="casepresent">Present Perfect Simple — experience in an unfinished period</span><span class="eg">I've given three presentations this year. (The year isn't over.)</span>
+<span class="casepast">Past Simple — the period is finished; the total cannot change</span><span class="past-example">I gave three presentations when I worked at my previous company.</span>
+<span class="psnote">If the period of experience is over and that experience cannot change within it, we use Past Simple.</span></li>
+<li><span class="name">3. News and new information</span>
+<span class="casepresent">Present Perfect Simple — announce the news</span><span class="eg">Our choir has won a competition!</span>
+<span class="casepast">Past Simple — discuss the details</span><span class="past-example">They won it on Saturday. The conductor thanked everyone afterwards.</span>
+<span class="psnote">After announcing the news, we often use Past Simple to say when, where or how it happened.</span></li>
+<li><span class="name">4. Connection with now</span>
+<span class="casepresent">Present Perfect Simple — the result is relevant now</span><span class="eg">We've already sent the invitations, so everyone has the details.</span>
+<span class="casepast">Past Simple — focus on a finished time in the past</span><span class="past-example">We sent the invitations last Tuesday and called the guests afterwards.</span>
+<span class="psnote">If we focus on the completed event at a definite past time rather than its present result, we use Past Simple.</span></li>
+</ul>
+<div class="note"><b>Remember:</b> Present Perfect Simple connects a past event with <b>now</b>. Past Simple usually places the event in a <b>finished past time</b>. A past event may still affect the present; what matters is the speaker's focus.</div>
+</div>
+<div class="card"><h3>Time expressions</h3>
+<div class="tscroll"><table class="spell"><tr><th>Present Perfect Simple</th><th>Past Simple</th></tr>
+<tr><td><b>just, already, yet</b><br/>I've just finished the report.<br/>She hasn't replied yet.</td><td><b>yesterday, last week / month / year</b><br/>I finished it yesterday.</td></tr>
+<tr><td><b>ever, never</b><br/>Have you ever visited Edinburgh?</td><td><b>in 2022, two days ago, on Monday</b><br/>We met on Monday.</td></tr>
+<tr><td><b>so far, this week / year</b> (unfinished period)<br/>We've completed two tasks so far.</td><td><b>when I was a student, during my last job</b><br/>I studied Spanish when I was at university.</td></tr>
+<tr><td><b>recently</b> (often with a current result)<br/>I've recently started a course.</td><td><b>recently</b> can also be used with Past Simple<br/>I recently attended a workshop.</td></tr>
+</table></div>
+<div class="note"><b>When?</b> To ask for details of a completed event, use Past Simple: <b>When did you start?</b> — not “When have you started?”</div>
+</div></div>
+<div class="part"><p class="task">Share the news with Present Perfect Simple. Then answer the follow-up questions about the past using Past Simple.</p>
+<div class="promptgrid" id="prompts"></div><div class="promptcontent" id="promptcontent">Choose a card to begin.</div></div>
+<div class="part sheet"><h3>Exercise 1. Complete the sentences</h3><p class="task">Write the correct form: Present Perfect Simple or Past Simple. Check each answer separately.</p><div id="g1"></div><div class="bigscore" id="g1score"></div></div>
+<div class="part sheet"><h3>Exercise 2. Choose the sentence</h3><p class="task">Read the situation and choose the sentence that matches it. Answers are checked immediately.</p><div id="g2"></div><div class="bigscore" id="g2score"></div></div>
+</section>
+<section data-title="Vocabulary"><h2>Vocabulary</h2>
+<div class="subnav" role="tablist"><button class="sub">Words</button><button class="sub">Exercise 1</button><button class="sub">Exercise 2</button><button class="sub">Discussion</button></div>
+<div class="part"><p class="task">Read the meaning and example. Listen to the pronunciation and reveal the Russian translation if needed.</p><p aria-live="polite" class="hint" id="voiceStatus"></p><div class="cards" id="vwords"></div></div>
+<div class="part sheet"><h3>Exercise 1. Complete the sentences</h3><p class="task">Choose a suitable expression from the word bank. Each answer is checked immediately. Press Answer if you get stuck.</p><div class="bank" id="vbank"></div><div id="v1"></div><div class="bigscore" id="v1score"></div></div>
+<div class="part sheet"><h3>Exercise 2. Expressions in context</h3><p class="task">Choose the most natural phrase in each situation. Each answer is checked immediately.</p><div id="v2"></div><div class="bigscore" id="v2score"></div></div>
+<div class="part sheet"><h3>Discussion</h3><p class="task">Use the expressions from today's cards. Answer in 2–3 sentences.</p><ol class="qlist" id="vdiscussion"></ol></div>
+</section>
+<section data-title="Reading"><h2>Reading</h2>
+<div class="sheet"><h3>A community centre's new approach</h3><div class="reading-story" id="readingText"></div></div>
+<div class="subnav" role="tablist"><button class="sub">Exercise 1</button><button class="sub">Exercise 2</button></div>
+<div class="part sheet"><h3>Exercise 1. Answer two questions</h3><p class="task">Read the text and answer the questions in your own words. Use Show answer if needed.</p><div id="readingQuestions"></div></div>
+<div class="part sheet"><h3>Exercise 2. True / False / Not Given</h3><p class="task">Choose True if the statement agrees with the text, False if it contradicts it, or Not Given if the text does not say.</p><div id="readingEx2"></div><div class="bigscore" id="readingScore"></div></div>
+</section>
+<section data-title="Speaking"><h2>Speaking</h2><div class="cue"><p class="topic">Describe a project or new activity you have tried recently.</p>
+<p style="margin:0">You should say:</p><ul><li>what the project or activity is</li><li>when and why you started it</li><li>what you have achieved so far</li><li>what challenges you faced</li></ul>
+<p style="margin:8px 0 0">and explain whether it has been worth the effort.</p></div>
+<div class="sheet"><button class="btn solid" id="prep">Preparation 1 min</button><button class="btn solid" id="speech">Speech 2 min</button><button class="btn" id="resetTalk">Reset</button><div class="clock" id="clock">0:00</div><div class="phase" id="phase"></div></div>
+<div class="sheet"><h3>Questions for discussion</h3><ol class="qlist"><li>What did you learn while working on it?</li><li>Have you tried anything similar before?</li><li>Which part was the most challenging?</li></ol></div></section>
+<section data-title="Translation"><h2>Translation</h2><p class="task">Translate the connected story into English. Use today's grammar and vocabulary. Press EN to compare each sentence.</p><div class="sheet ttext" id="translation"></div></section>
+</main><script id="data" type="application/json">{"warm":[["Speak with your hands 👋","Gestures can help children remember new words in a foreign language.","How would you show the English word ‘elephant’ without speaking?"],["Little and often 🎲","Short reviews on different days often help children remember better than one long revision session.","Which sounds more fun to you: a five-minute word game every day or one long review?"],["A curious brain 💡","Children may remember information better when they are curious about the answer.","Which topic would make a child more curious: animals, space, or music?"],["Sleep helps memory 🌙","Sleep helps the brain strengthen memories of newly learned words.","Do you think a short bedtime story in English would be fun for children? Why?"]],"prompts":[["Something new","Tell me about something new you have tried recently.","When did you first try it? What happened?"],["An achievement","Tell me about something useful you have achieved this year.","When did you start working on it? Who helped you?"],["A place","Have you ever been to a place that surprised you?","When did you visit it? What surprised you?"],["At work","Has your team recently come up with a useful idea?","Who suggested it? What did you do next?"],["A challenge","Have you ever had a steep learning curve in a new role?","When was it? What did you find difficult?"],["A good memory","Have you ever performed in front of a large audience?","Where did it happen? How did you feel?"]],"grammar1":[["Our team ____ (already / finish) the presentation, so you can read it now.","has already finished",[]],["I ____ (meet) our new designer last Monday.","met",[]],["____ (you / ever / teach) a group of children?","Have you ever taught",[]],["We ____ (launch) the new campaign in September.","launched",[]],["She ____ (not / send) the updated schedule yet.","hasn't sent",["has not sent"]],["When I worked at my previous company, I ____ (lead) three major projects.","led",[]],["This is the most useful course I ____ (ever / take).","have ever taken",[]],["____ (you / discuss) the results with your manager yesterday?","Did you discuss",[]]],"grammar2":[["The marketing team is still preparing its annual report. This is the progress up to now:","We finished four sections in 2024.","We has finished four sections so far.","We have finished four sections so far.","“So far” describes progress up to the present.",2],["The story happened at a definite time in the past:","I met the director at the conference last Friday.","I have met the director last Friday.","I have meet the director last Friday.","“Last Friday” is a finished past time.",0],["You want to ask about someone’s life experience, without mentioning a date:","Did you ever gave a presentation in English?","Have you ever given a presentation in English?","Have you ever gave a presentation in English?","Use Present Perfect for open life experience: have + V3.",1],["You have just heard some good news. Now you want details about the event:","When have they announced the results?","When have they announce the results?","When did they announce the results?","Ask for the time of a completed event with Past Simple.",2],["The exhibition ended two years ago. You are describing it:","The organisers have invited over 100 artists in 2024.","The organisers invited over 100 artists.","The organisers has invited over 100 artists.","We are talking about a finished event in a finished period.",1],["You are still waiting for a reply:","The client hasn't replied yet.","The client didn't reply yet yesterday.","The client hasn't reply yet.","Use Present Perfect to say the expected result has not happened by now.",0],["Your colleague asks whether your group has completed the task by now:","Yes, we divided the tasks yesterday, not now.","Yes, we has already divided the tasks into groups.","Yes, we have already divided the tasks into groups.","“Already” highlights the completed result by now.",2],["You are telling the story of what happened during the meeting:","First, we have discussed the idea last Tuesday.","First, we discussed the idea and then we made a decision.","First, we discuss the idea and then made a decision.","Use Past Simple to narrate the sequence of events in the past.",1]],"vocab":[{"word":"clearly","answer":"clearly","pos":"adverb","ipa":"ˈklɪəli","def":"In a way that is easy to understand.","example":"The trainer explained the instructions clearly.","ru":"ясно; понятно; чётко"},{"word":"recently","answer":"recently","pos":"adverb","ipa":"ˈriːsəntli","def":"Not long ago; at a time close to the present.","example":"I have recently joined a new professional course.","ru":"недавно"},{"word":"confidence","answer":"confidence","pos":"noun","ipa":"ˈkɒnfɪdəns","def":"The feeling that you can do something well or deal with a situation.","example":"Practising in small groups has helped her gain confidence.","ru":"уверенность"},{"word":"to divide into","answer":"divide the class into","pos":"verb phrase","ipa":"dɪˈvaɪd ˈɪntu","def":"Separate something into several smaller parts or groups.","example":"We divided the participants into three groups.","ru":"разделять на (группы, части)"},{"word":"to come up with","answer":"come up with","pos":"phrasal verb","ipa":"kʌm ˈʌp wɪð","def":"Think of a new idea, plan or solution.","example":"The team came up with a simple idea for the event.","ru":"придумать; предложить идею"},{"word":"to keep someone in the loop","answer":"keep everyone in the loop","pos":"idiom","ipa":"kiːp ˈsʌmwʌn ɪn ðə luːp","def":"Make sure someone receives important information and updates.","example":"Please keep me in the loop if the schedule changes.","ru":"держать кого-либо в курсе"},{"word":"to follow up on a request","answer":"follow up on the request","pos":"verb phrase","ipa":"ˈfɒləʊ ʌp ɒn ə rɪˈkwest","def":"Contact someone again or take another step after making a request.","example":"I followed up on my request with a short email.","ru":"повторно уточнить статус запроса"},{"word":"a steep learning curve","answer":"a steep learning curve","pos":"noun phrase","ipa":"ə stiːp ˈlɜːnɪŋ kɜːv","def":"A situation in which you must learn many new, difficult things quickly.","example":"My first week in the new job was a steep learning curve.","ru":"необходимость быстро осваивать много нового"},{"word":"a sense of achievement","answer":"a sense of achievement","pos":"noun phrase","ipa":"ə sens əv əˈtʃiːvmənt","def":"A satisfying feeling after successfully completing something.","example":"Finishing the project gave us a sense of achievement.","ru":"чувство удовлетворения от достигнутого"},{"word":"worth the effort","answer":"worth the effort","pos":"adjective phrase","ipa":"wɜːθ ði ˈefət","def":"Good or important enough to justify the work involved.","example":"The rehearsals were long, but the concert was worth the effort.","ru":"стоящий затраченных усилий"}],"vocab1":[["The new members looked confused, so I explained the rules ____ using two simple examples.",0],["The software has changed completely, and we must learn it in just three days. It has been ____.",7],["We sent our application last week, but nobody has replied. Today we should ____ and ask for an update.",6],["Before the activity starts, please ____ three groups of four students.",3],["She finally gave a successful presentation after weeks of practice. It gave her ____.",8],["We spent months improving the course, but the students loved it. It was ____.",9],["The event schedule changes every day. Please ____ with a short update whenever something changes.",5]],"vocab2":[["After practising regularly, she speaks to large groups with much more…",["confidence","a steep learning curve","recently"],0,"Confidence is the feeling of being able to do something well."],["Our company has ___ opened a small studio, so the team is still organising the space.",["clearly","recently","confidence"],1,"Recently = not long ago."],["We had no ideas at first, but then we managed to ___ a practical solution.",["follow up on","come up with","keep everyone in the loop"],1,"Come up with = think of an idea or solution."],["People could not understand the task until the organiser explained it…",["worth the effort","recently","clearly"],2,"Clearly = in an understandable way."],["The director has asked for small groups, so we need to ___ two teams.",["divide the class into","follow up on the request","gain confidence"],0,"Divide into = separate into groups or parts."],["When the arrangements changed, the coordinator sent everyone an update to…",["come up with","keep everyone in the loop","be worth the effort"],1,"Keep someone in the loop = share updates."],["After several months of rehearsals, the final performance gave the choir…",["a sense of achievement","a steep learning curve","confidence in a request"],0,"A sense of achievement = satisfaction after success."],["The team did not receive an answer to its first email. It should…",["divide it into","follow up on the request","be worth the effort"],1,"Follow up on a request = contact someone again."]],"discussion":["What has helped you gain confidence when speaking English?","Have you recently come up with an idea that was worth the effort? What was it?"],"reading":["Last spring, a community centre in Manchester noticed that fewer families were attending its weekend activities. Staff interviewed local parents in April and found that the timetable was inconvenient. They moved the workshops to Saturday mornings and replaced long advertisements with short, clear messages.","Since then, the centre has introduced four new workshops. It has already attracted more than 80 new visitors, and volunteers have received positive comments about the clearer information. They have also divided the activities into age groups, so parents can choose more easily.","One workshop nearly failed, however. In May, the teacher arrived late, and the materials were missing. The organisers came up with a simple solution: they borrowed paper and pencils from a nearby library. The workshop started twenty minutes late, but the children enjoyed it.","The team has not decided whether to expand the project yet. But the director says it has been worth the effort. “We learned a lot from the first month,” she explains. “And we have now built a stronger relationship with local families.”"],"readingq":[["What did the team discover when it interviewed parents in April, and what did it change?","Parents found the timetable inconvenient. The team moved workshops to Saturday mornings and simplified its advertisements."],["What positive results has the centre achieved since the changes?","It has introduced four workshops, attracted more than 80 visitors and received positive feedback."]],"readex2":[["The centre changed the workshop times after speaking with parents.","True","It interviewed parents and then moved the workshops to Saturday mornings."],["The centre has already attracted more than 80 new visitors.","True","Paragraph 2 says more than 80 new visitors have come."],["The centre hired a professional advertising agency.","Not Given","The text does not say who created the advertisements."],["The organisers cancelled the workshop because the materials were missing.","False","They borrowed materials; the workshop started twenty minutes late."],["Parents are now able to choose activities for different age groups.","True","The activities have been divided into age groups."],["The centre plans to open a second building next year.","Not Given","No plans for a second building are mentioned."]],"homeworkTranslation":[["За последние несколько месяцев наша команда придумала несколько идей и уже воплотила одну из них в жизнь.","Over the past few months, our team has come up with several ideas and has already put one of them into practice."],["Мы учли отзывы клиентов, но ещё не обсудили все детали.","We have taken customer feedback into account, but we haven’t discussed all the details yet."],["Вчера я рассказала коллегам о последних изменениях, чтобы они были в курсе.","Yesterday, I told my colleagues about the latest changes to keep them in the loop."],["Работа над новым проектом стала для меня настоящим испытанием: пришлось очень быстро многому учиться.","Working on the new project has been a steep learning curve for me."],["Тем не менее этот проект уже дал мне чувство удовлетворения от достигнутого, и я думаю, что усилия того стоили.","Nevertheless, this project has already given me a sense of achievement, and I think it has been worth the effort."]],"translation":[["Недавно наша команда придумала новый формат коротких встреч с клиентами.","Our team has recently come up with a new format for short meetings with clients."],["В понедельник мы разделили участников на три группы и чётко объяснили им задачу.","On Monday, we divided the participants into three groups and explained the task clearly."],["После первой встречи я почувствовала себя увереннее, хотя сначала всё было непросто.","After the first meeting, I gained more confidence, although things were difficult at first."],["Мы уже повторно уточнили статус нашего запроса, но ещё не получили ответ.","We have already followed up on our request, but we haven't received a reply yet."],["Этот опыт дал мне чувство удовлетворения от достигнутого, и я считаю, что все усилия того стоили.","This experience has given me a sense of achievement, and I think it has been worth the effort."]]}</script><script>
+(function(){
+'use strict';
+const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const D=JSON.parse($('#data').textContent); const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const norm=s=>String(s).toLowerCase().replace(/[‘’]/g,"'").replace(/[.!?,;:]/g,'').replace(/\s+/g,' ').trim();
+function toggle(btn,target,onLabel,offLabel){btn.addEventListener('click',()=>{target.classList.toggle('hidden');btn.textContent=target.classList.contains('hidden')?onLabel:offLabel;});}
+function feed(el,good,msg){el.className='response '+(good?'okc':'badc');el.textContent=msg;}
+function score(obj,all,el){const vals=Object.values(obj),good=vals.filter(Boolean).length;el.textContent='Correct on first try: '+good+' / '+all+' · '+(all-vals.length)+' left';}
+// Main tabs and individual exercise tabs.
+const sections=$$('main > section'); sections.forEach((section,i)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=section.dataset.title;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0?'true':'false');$('#tabs').appendChild(b);b.addEventListener('click',()=>{sections.forEach(s=>s.classList.remove('active'));section.classList.add('active');$$('#tabs .tab').forEach(t=>t.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');window.scrollTo({top:0,behavior:'auto'});});section.classList.toggle('active',i===0);});
+sections.forEach(sec=>{const tabs=$$('.sub',sec),parts=$$('.part',sec);tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===0?'true':'false');b.addEventListener('click',()=>{parts.forEach((p,j)=>p.classList.toggle('active',i===j));tabs.forEach(x=>x.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');});});if(parts.length)parts[0].classList.add('active');});
+// Warm-up: four evidence-based, light conversation facts about child learning.
+$('#warmup').innerHTML=D.warm.map((p,i)=>`<button class="warmtile" type="button" data-warm="${i}" aria-pressed="false"><span class="rank">${i+1}</span><span>${esc(p[0])}</span></button>`).join('');
+$$('[data-warm]').forEach(b=>b.onclick=()=>{$$('[data-warm]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});const item=D.warm[Number(b.dataset.warm)];$('#warmquestion').textContent=item[1];$('#warmprompt').textContent=item[2];});
+const firstWarm=$('[data-warm="0"]'); if(firstWarm)firstWarm.click();
+// Grammar speaking cards: present perfect news followed by past simple details.
+$('#prompts').innerHTML=D.prompts.map((p,i)=>`<button class="promptbtn" type="button" data-prompt="${i}">${esc(p[0])}</button>`).join('');
+$$('[data-prompt]').forEach(b=>b.onclick=()=>{$$('[data-prompt]').forEach(x=>x.classList.toggle('selected',x===b));const p=D.prompts[Number(b.dataset.prompt)];$('#promptcontent').innerHTML=`<div class="mainq">${esc(p[1])}</div><button class="btn" id="followButton" type="button">Past Simple follow-up</button><p class="explain hidden" id="followText">${esc(p[2])}</p>`;toggle($('#followButton'),$('#followText'),'Past Simple follow-up','Hide follow-up');});
+// Grammar Exercise 1: a short written gap; feedback immediately per item.
+const g1tries={};D.grammar1.forEach((g,i)=>{const row=document.createElement('div');row.className='dl';row.innerHTML=`<p class="questiontext"><b>${i+1}.</b> ${esc(g[0])}</p><input class="gapanswer" type="text" spellcheck="false" placeholder="Write the missing words" aria-label="Grammar Exercise 1, sentence ${i+1}"><div class="headingrow"><button class="btn checkbtn" type="button">Check</button><button class="btn answerbtn" type="button">Answer</button></div><div class="response" aria-live="polite"></div><div class="sample hidden">${esc(g[1])}</div>`;$('#g1').appendChild(row);const inp=$('input',row),f=$('.response',row),buttons=$$('.headingrow button',row);buttons[0].onclick=()=>{const v=norm(inp.value);if(!v){f.textContent='Write an answer first.';return;}const good=[g[1],...g[2]].some(a=>norm(a)===v);if(!(i in g1tries))g1tries[i]=good;inp.classList.toggle('okc',good);inp.classList.toggle('badc',!good);feed(f,good,good?'Correct!':'Not quite. Check the time expression and verb form.');score(g1tries,D.grammar1.length,$('#g1score'));};toggle(buttons[1],$('.sample',row),'Answer','Hide answer');inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();buttons[0].click();}};});score(g1tries,D.grammar1.length,$('#g1score'));
+// Generic immediate multiple-choice without revealing correct answers until chosen.
+function mc(target,q,options,correct,explain,i,store,scoreId){const row=document.createElement('div');row.className='mcitem';row.innerHTML=`<p class="questiontext"><span class="qn">${i+1}.</span> ${esc(q)}</p><div class="opts"></div><div class="response" aria-live="polite"></div>`;target.appendChild(row);const optsBox=$('.opts',row),f=$('.response',row);options.forEach((o,j)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;optsBox.appendChild(b);b.onclick=()=>{const good=j===correct;if(!(i in store))store[i]=good;$$('.opt',row).forEach(n=>n.classList.remove('okc','badc'));b.classList.add(good?'okc':'badc');feed(f,good,good?'Correct! '+(explain||''):'Not quite. Try another option.');score(store,target.dataset.total,$('#'+scoreId));};});}
+const g2tries={};$('#g2').dataset.total=D.grammar2.length;D.grammar2.forEach((g,i)=>mc($('#g2'),g[0],[g[1],g[2],g[3]],g[5],g[4],i,g2tries,'g2score'));
+score(g2tries,D.grammar2.length,$('#g2score'));
+// Vocabulary: meaning and example always visible; Russian appears only on request.
+$('#vwords').innerHTML=D.vocab.map((v,i)=>`<div class="card"><div class="w">${esc(v.word)} <span class="partofspeech">${esc(v.pos)}</span></div><div class="pronrow"><span class="tr">/${esc(v.ipa)}/</span><button class="btn pronounce" type="button" data-say="${i}">🔊 Listen</button></div><p class="def">${esc(v.def)}</p><p class="ex2">${esc(v.example)}</p><button class="btn rusbtn" type="button">Tap Russian</button><p class="ru hidden">${esc(v.ru)}</p></div>`).join('');
+$$('.rusbtn').forEach(b=>toggle(b,$('.ru',b.parentNode),'Tap Russian','Hide Russian'));
+$$('[data-say]').forEach(b=>b.onclick=()=>{if(!('speechSynthesis' in window)){ $('#voiceStatus').textContent='Pronunciation is not available in this browser.';return;}try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(D.vocab[Number(b.dataset.say)].word);u.lang='en-GB';u.rate=.88;const voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(voices.length)u.voice=voices.find(v=>/en-GB/i.test(v.lang))||voices[0];$('#voiceStatus').textContent='Playing: '+u.text;u.onend=()=>$('#voiceStatus').textContent='';speechSynthesis.speak(u);}catch(err){$('#voiceStatus').textContent='Pronunciation is not available.';}});
+// Vocabulary exercise 1: immediate checking and individual Answer controls.
+$('#vbank').textContent=D.vocab.map(v=>v.answer).join(' · ');
+const v1tries={};D.vocab1.forEach((v,i)=>{const answer=D.vocab[v[1]].answer,row=document.createElement('div');row.className='dl';row.innerHTML=`<p class="questiontext"><b>${i+1}.</b> ${esc(v[0])}</p><select class="gapselect" aria-label="Vocabulary exercise 1 question ${i+1}"><option value="">Choose an expression…</option>${D.vocab.map((w,j)=>`<option value="${j}">${esc(w.answer)}</option>`).join('')}</select> <button class="btn reveal" type="button">Answer</button><div class="sample hidden">${esc(answer)}</div><div class="response" aria-live="polite"></div>`;$('#v1').appendChild(row);const s=$('select',row),f=$('.response',row);s.onchange=()=>{if(s.value===''){f.textContent='';s.classList.remove('okc','badc');return;}const good=Number(s.value)===v[1];if(!(i in v1tries))v1tries[i]=good;s.classList.toggle('okc',good);s.classList.toggle('badc',!good);feed(f,good,good?'Correct!':'Not quite. Try another expression.');score(v1tries,D.vocab1.length,$('#v1score'));};toggle($('.reveal',row),$('.sample',row),'Answer','Hide answer');});score(v1tries,D.vocab1.length,$('#v1score'));
+const v2tries={};$('#v2').dataset.total=D.vocab2.length;D.vocab2.forEach((v,i)=>mc($('#v2'),v[0],v[1],v[2],v[3],i,v2tries,'v2score'));score(v2tries,D.vocab2.length,$('#v2score'));
+$('#vdiscussion').innerHTML=D.discussion.map(x=>`<li>${esc(x)}</li>`).join('');
+// Reading: natural paragraphs, open questions, then TRUE/FALSE/NOT GIVEN.
+$('#readingText').innerHTML=D.reading.map(p=>`<p>${esc(p)}</p>`).join('');
+$('#readingQuestions').innerHTML=D.readingq.map((q,i)=>`<div class="dl"><p class="questiontext"><b>${i+1}.</b> ${esc(q[0])}</p><textarea class="listenfull" rows="2" aria-label="Reading question ${i+1}" placeholder="Your answer"></textarea><div><button class="btn revealAnswer" type="button">Show answer</button><p class="sample hidden explain">${esc(q[1])}</p></div></div>`).join('');
+$$('.revealAnswer').forEach(b=>toggle(b,$('.sample',b.parentElement),'Show answer','Hide answer'));
+const readTries={};$('#readingEx2').dataset.total=D.readex2.length;D.readex2.forEach((r,i)=>mc($('#readingEx2'),r[0],['True','False','Not Given'],['True','False','Not Given'].indexOf(r[1]),r[2],i,readTries,'readingScore'));score(readTries,D.readex2.length,$('#readingScore'));
+// Homework and new translation both remain a single connected text with EN reveal buttons.
+function translation(target,items){target.innerHTML=items.map(([ru,en])=>`<span>${esc(ru)}</span> <button class="btn enBtn" type="button">EN</button><span class="en enout hidden">${esc(en)}</span> `).join('');$$('.enBtn',target).forEach(b=>toggle(b,b.nextElementSibling,'EN','Hide EN'));}
+translation($('#homeworkTranslation'),D.homeworkTranslation);translation($('#translation'),D.translation);
+// Speaking card timers.
+let timer=null,remaining=0;function view(){const m=Math.floor(remaining/60),s=remaining%60;$('#clock').textContent=m+':'+String(s).padStart(2,'0');}
+function stop(){if(timer){clearInterval(timer);timer=null;}}
+function run(n,label){stop();remaining=n;view();$('#phase').textContent=label;timer=setInterval(()=>{remaining--;view();if(remaining<=0){stop();$('#phase').textContent=label==='Preparation'?'Time to speak!':'Finished.';}},1000);}
+$('#prep').onclick=()=>run(60,'Preparation');$('#speech').onclick=()=>run(120,'Speaking');$('#resetTalk').onclick=()=>{stop();remaining=0;view();$('#phase').textContent='';};
+})();
+</script></body></html>
