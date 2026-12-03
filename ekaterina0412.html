@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ekaterina: exam prep, vocabulary and grammar (04.12)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Onest:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEEF2; --paper:#FFFFFF; --ink:#1D2230; --muted:#5E6677; --line:#D6DAE1;
+  --v:#0E6B5C; --v-soft:#E0EFEB; --g:#3A4AA6; --g-soft:#E6E9F7;
+  --ok:#1F8A4C; --ok-soft:#E2F3E8; --bad:#B3261E; --bad-soft:#FBE8E6; --key:#FFF0B3;
+}
+body[data-block="v"]{--acc:var(--v);--acc-soft:var(--v-soft)}
+body[data-block="g"]{--acc:var(--g);--acc-soft:var(--g-soft)}
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+.top{max-width:1000px;margin:0 auto;padding:28px 20px 14px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top h1{font-family:'Literata',Georgia,serif;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.12;margin:0}
+.top p{margin:6px 0 0;color:var(--muted)}
+.blocks{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.blocks button{border:0;background:none;padding:8px 18px;border-radius:10px;text-align:left;font-weight:600;color:var(--muted)}
+.blocks button small{display:block;font-weight:400;font-size:.78rem}
+.blocks button[aria-pressed="true"]{background:var(--acc);color:#fff}
+
+.tabs{max-width:1000px;margin:0 auto;padding:4px 20px 2px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px 6px 6px;font-size:.92rem}
+.tab .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-size:.8rem;font-weight:700;margin-right:8px}
+.tab[aria-selected="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}
+
+.ex{max-width:1000px;margin:14px auto 48px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 30px}
+.ex-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ex-head h2{font-family:'Literata',Georgia,serif;font-weight:600;font-size:1.65rem;margin:0}
+.time{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.instr{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:10px 14px;margin-top:12px}
+.instr p{margin:0;flex:1}
+
+.parts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 0}
+.part{min-width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:.9rem;padding:0 8px}
+.part.done{border-color:var(--acc);color:var(--acc)}
+.part[aria-current="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.set-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
+.set-title{font-family:'Literata',Georgia,serif;font-size:1.25rem;font-weight:600;margin:0}
+.score{font-size:.9rem;color:var(--muted)}
+.score b{color:var(--ink)}
+.linkbtn{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:.85rem;padding:0 0 0 10px}
+
+.box{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;border:1.5px dashed var(--acc);border-radius:12px;margin:12px 0 4px}
+.chip{font-size:.9rem;padding:2px 10px;background:var(--acc-soft);border-radius:999px}
+
+ol.items{list-style:none;counter-reset:q;padding:0;margin:8px 0 0}
+ol.items li{counter-increment:q;display:grid;grid-template-columns:2.1em 1fr auto;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+ol.items li:first-child{border-top:0}
+ol.items li::before{content:counter(q);color:var(--muted);font-variant-numeric:tabular-nums;padding-top:5px;font-size:.9rem}
+.txt{font-family:'Literata',Georgia,serif;font-size:1.06rem;line-height:1.75}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:96px;padding-top:2px}
+.reveal{grid-column:2 / -1;font-size:.93rem}
+.reveal:empty{display:none}
+
+select,input[type="text"]{font-family:'Onest',system-ui,sans-serif;font-size:.95rem;color:var(--ink);border:0;border-bottom:2px solid var(--acc);background:var(--acc-soft);padding:2px 6px;border-radius:5px 5px 0 0;max-width:100%}
+select{padding-right:2px}
+.ok{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.key{background:var(--key);padding:1px 7px;border-radius:5px;font-family:'Onest',system-ui,sans-serif;font-size:.9rem;line-height:1.5;display:inline-block}
+.tick{color:var(--ok);font-weight:700}
+.cross{color:var(--bad);font-weight:700}
+.ans{font-size:.84rem;font-weight:600;border:1px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:8px;padding:4px 12px}
+.ans:hover{background:var(--acc-soft)}
+.opts{display:block;font-family:'Onest',system-ui,sans-serif}
+.opt{font-size:.92rem;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:3px 12px;margin:6px 6px 0 0}
+.opt.chosen{border-color:var(--acc);background:var(--acc-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+.blank{display:inline-block;width:3.6em;border-bottom:2px solid var(--ink);margin:0 3px;vertical-align:-3px}
+.def{color:var(--ink)}
+.orig{display:block}
+.kw{display:inline-block;font-family:'Onest',system-ui,sans-serif;font-weight:700;letter-spacing:.05em;font-size:.8rem;background:var(--ink);color:#fff;padding:1px 9px;border-radius:5px;margin:6px 0 2px}
+.stem{display:block}
+.fixrow{display:block;margin-top:8px;font-family:'Onest',system-ui,sans-serif;font-size:.95rem;color:var(--muted)}
+.jumble{display:block;font-style:italic;color:var(--muted)}
+input.wide{width:100%;margin-top:8px;font-family:'Onest',system-ui,sans-serif}
+.why{display:block;margin-top:6px;padding:6px 10px;border-left:3px solid var(--bad);background:#FAFAFB;border-radius:0 6px 6px 0;line-height:1.5}
+.why.ok-why{border-left-color:var(--ok)}
+.reveal .key + .why{margin-top:6px}
+
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.nav button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 16px;font-weight:600}
+.nav button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav button[disabled]{opacity:.35;cursor:default}
+
+@media (max-width:640px){
+  .top{padding:20px 14px 10px}
+  .tabs{padding:4px 14px 2px}
+  .ex{padding:18px 16px;border-radius:14px;margin:10px 8px 40px}
+  ol.items li{grid-template-columns:1.8em 1fr}
+  .side{grid-column:2;flex-direction:row-reverse;justify-content:flex-end;align-items:center;min-width:0}
+}
+@media (prefers-reduced-motion:no-preference){.opt,.ans,.part,.tab{transition:background-color .12s,border-color .12s}}
+</style>
+</head>
+<body data-block="v">
+
+<header class="top">
+  <div>
+    <h1>Exam prep: vocabulary and grammar</h1>
+    <p>Ekaterina · Friday, 04.12</p>
+  </div>
+  <nav class="blocks" aria-label="Blocks">
+    <button data-block="v" aria-pressed="true">Vocabulary<small id="tv"></small></button>
+    <button data-block="g" aria-pressed="false">Grammar<small id="tg"></small></button>
+  </nav>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Exercises"></nav>
+<main id="panel"></main>
+
+<script id="data">
+const DATA = [
+{block:`v`, id:`v1`, type:`mc`, min:5, title:`Idioms & fixed expressions`,
+ en:`Choose the expression that best completes each sentence.`, sets:[{t:`Personality & everyday life`, items:`
+My sister gets up at six every morning, even at weekends. She's ___. | *an early bird / a night owl / a worrywart | an early bird — жаворонок; a night owl — сова; a worrywart — человек, который постоянно тревожится.
+He's friendly and practical, and he never shows off. He's very ___. | high-and-mighty / *down-to-earth / on edge | down-to-earth — простой, практичный, без высокомерия; high-and-mighty — высокомерный; on edge — на взводе.
+I have so much work to finish by Friday. I'm completely ___. | at ease / on the move / *snowed under | snowed under — завален работой; at ease — непринуждённо, спокойно; on the move — в движении, в разъездах.
+I always order dessert, even when I'm full. I ___. | *have a sweet tooth / have nerves of steel / have a poker face | have a sweet tooth — быть сладкоежкой; have nerves of steel — иметь железные нервы; have a poker face — иметь невозмутимое лицо.
+She applied for five jobs in one day. She's a real ___. | wet blanket / *go-getter / know-it-all | go-getter — энергичный, целеустремлённый человек; wet blanket — тот, кто портит всем настроение; know-it-all — всезнайка.
+You don't need to tell me the whole story. Just ___. | keep me posted / get your wires crossed / *get to the point | get to the point — перейти к сути; keep someone posted — держать в курсе; get your wires crossed — неправильно понять друг друга.
+I'm going to tell you what happened. Are you listening? — Of course! I'm ___. | *all ears / at odds / stuck in a rut | be all ears — внимательно слушать; at odds — в разногласиях; stuck in a rut — погрязнуть в рутине.
+We couldn't agree on where to spend our holiday. We were ___ over the destination. | at fault / *at odds / at ease | at odds — в разногласиях; at fault — виноватый; at ease — спокойный.`}]},
+{block:`v`, id:`v2`, type:`gap`, mode:`select`, min:5, title:`Phrasal verbs in action`, en:`Complete each sentence with a phrasal verb from the box.`, sets:[{t:`Work, rest & communication`, items:`
+I usually read a book before bed to help me ___. | wind down | wind down — постепенно расслабляться.
+We need to ___ a new idea for our class project. | come up with | come up with — придумать, предложить.
+Please don't ___ your emotions. You can talk to me. | bottle up | bottle up — подавлять, держать в себе.
+The meeting was cancelled, so I can finally ___ my emails. | catch up on | catch up on — наверстать, сделать то, что накопилось.
+She decided to ___ the competition before it started. | back out of | back out (of) — отказаться от участия.
+A good teacher can ___ the best in their students. | bring out | bring out — раскрывать, выявлять.
+This app could ___ when we travel abroad. | come in handy | come in handy — пригодиться.
+It took him a few weeks to ___ the disappointment. | get over | get over — пережить, оправиться от.`}]},
+{block:`v`, id:`v3`, type:`gap`, mode:`type`, min:5, title:`Word formation`, en:`Use the word in capitals to form a word that fits the gap.`, sets:[{t:``,items:`
+After a long day, I felt a lot of ___. (TIRED) | tiredness | tired → tiredness — усталость; после a lot of здесь требуется существительное.
+She's a very ___ person who enjoys making things. (CREATE) | creative | create → creative — творческий; прилагательное перед person.
+He spoke ___ during the interview. (CONFIDENT) | confidently | confident → confidently — уверенно; наречие описывает spoke.
+We were impressed by her ___ to learn a new language. (ABLE) | ability | able → ability — способность; существительное после her.
+The job is difficult, but it's also very ___. (REWARD) | rewarding | reward → rewarding — приносящий удовлетворение; прилагательное после is.
+The school encourages ___ between students from different countries. (COMMUNICATE) | communication | communicate → communication — общение; существительное после encourages.`}]},
+{block:`v`, id:`v4`, type:`fix`, mode:`type`, label:`Correct preposition:`, min:5, title:`Prepositions: spot the mistake`, en:`Each sentence has ONE wrong preposition. Type ONLY the correct preposition.`, sets:[{t:``,items:`
+She's keen in learning new languages. | on | be keen on doing something — увлекаться чем-либо.
+I'm grateful with your help. | for | be grateful for something — быть благодарным за что-либо.
+He's capable to solving this problem on his own. | of | be capable of doing something — быть способным что-либо сделать.
+Many people are anxious of their exam results. | about | be anxious about something — тревожиться о чём-либо.
+I try not to miss out at interesting opportunities. | on | miss out on something — упускать возможность.
+She's very sensitive at criticism. | to | be sensitive to something — быть чувствительным к чему-либо.`}]},
+{block:`v`, id:`v5`, type:`def`, mode:`select`, min:5, title:`Match the definition`, en:`Select the word or phrase from the box that matches each definition.`, sets:[{t:``,items:`
+A person who saw an accident or a crime happen. | eyewitness | eyewitness — очевидец.
+A feeling of comfort after a problem or worry has ended. | relief | relief — облегчение.
+A strong desire for a particular kind of food. | craving | craving — сильное желание, тяга.
+The final result of an action or event. | outcome | outcome — результат, исход.
+A difficult situation that makes progress harder. | obstacle | obstacle — препятствие.
+A feeling of respect for yourself and your abilities. | self-esteem | self-esteem — самооценка, самоуважение.
+A person who tricks others in order to get their money. | scammer | scammer — мошенник.
+The ability to continue trying even when something is difficult. | perseverance | perseverance — упорство, настойчивость.`}]},
+{block:`v`, id:`v6`, type:`gap`, mode:`select`, min:5, title:`Vocabulary in context: article`, en:`Complete the short article with the target words from the box.`, sets:[{t:`Finding a healthier routine`,items:`
+When life gets ___, even simple daily tasks can feel difficult. | hectic | hectic — суетливый, напряжённый.
+Instead of doing everything at once, try to ___ your most important tasks. | prioritise | prioritise (prioritize) — расставлять приоритеты.
+It can be helpful to ___ short breaks into your working day. | incorporate | incorporate — включать, внедрять.
+You don't need to be ___ all the time; rest matters too. | efficient | efficient — эффективный.
+A walk without your phone can help you ___ on what matters to you. | reflect | reflect on — размышлять о чём-либо.
+Small changes like these can support your ___ in everyday life. | well-being | well-being — благополучие.`}]},
+{block:`g`, id:`g1`, type:`kw`, min:7, title:`Tenses: key word transformations`, en:`Complete the second sentence so that it has a similar meaning to the first, using the word given. Do not change the word given.`, sets:[{t:`Present, past & future tenses`,items:`
+I started learning Spanish two years ago and I'm still learning it. | BEEN | I ___ Spanish for two years. | have been learning;'ve been learning | Present Perfect Continuous: началось в прошлом и продолжается сейчас.
+This is the first time I have tried meditation. | NEVER | I ___ meditation before. | have never tried;'ve never tried | Present Perfect Simple: жизненный опыт до настоящего момента.
+The meeting started before I arrived. | ALREADY | When I arrived, the meeting ___. | had already started | Past Perfect: действие произошло раньше другого действия в прошлом.
+I was walking home when I saw an old friend. | WHILE | I saw an old friend ___ home. | while I was walking;while walking | Past Continuous: длительное действие, на фоне которого произошло другое.
+We have arranged to meet our new teacher tomorrow. | MEETING | We ___ our new teacher tomorrow. | are meeting;'re meeting | Present Continuous: личная договорённость на будущее.
+I will finish the report before Friday. | HAVE | By Friday, I ___ the report. | will have finished;'ll have finished | Future Perfect: действие завершится к определённому моменту в будущем.`}]},
+{block:`g`, id:`g2`, type:`mc`, min:5, title:`Infinitive & gerund`, en:`Choose the correct form to complete each sentence.`, sets:[{t:`Verb patterns`,items:`
+She enjoys ___ new people when she travels. | to meet / *meeting / meet | enjoy + V-ing: She enjoys meeting new people.
+We've decided ___ a new language course. | taking / take / *to take | decide + to-infinitive: решить что-либо сделать.
+My teacher suggested ___ a little every day. | *practising / to practise / practise | suggest + V-ing: предложить что-либо делать.
+Please remember ___ the door before you leave. | locking / *to lock / lock | remember to do — не забыть сделать; remember doing — помнить совершённое действие.
+He avoided ___ about his mistake. | to talk / talk / *talking | avoid + V-ing: избегать какого-либо действия.
+They agreed ___ us with the project. | *to help / helping / help | agree + to-infinitive: согласиться что-либо сделать.`}]},
+{block:`g`, id:`g3`, type:`fix`, mode:`type`, label:`Corrected words:`, min:6, title:`Modals, habits & emphasis: spot the error`, en:`Each sentence has ONE grammatical error. Type ONLY the corrected word or phrase.`, sets:[{t:``,items:`
+You should to take a break if you're tired. | should take;take | После should используется инфинитив без to.
+I used to living in a small town when I was a child. | used to live;live;to live | used to + V1 — привычка или состояние в прошлом.
+She's used to get up early now. | used to getting up;getting up;to getting up | be used to + V-ing — быть привыкшим к чему-либо.
+He must have forget about our meeting yesterday. | must have forgotten;forgotten;have forgotten | must have + V3 — предположение о прошлом с высокой степенью уверенности.
+You had better to check the address before you leave. | had better check;better check;check | had better + V1 без to.
+I do likes this idea, even if you don't. | do like;like | do + V1 — усиление в Present Simple; окончание -s не используется.`}]},
+{block:`g`, id:`g4`, type:`kw`, min:7, title:`Conditionals & wishes`, en:`Complete the second sentence so that it means the same as the first, using the word given. Do not change the word given.`, sets:[{t:``,items:`
+You need to hurry or you'll miss the train. | IF | You'll miss the train ___ hurry. | if you don't;if you do not | First Conditional: if + Present Simple, will + V1.
+I don't have enough time, so I can't join the course. | HAD | If I ___ enough time, I would join the course. | had | Second Conditional: нереальная ситуация в настоящем, if + Past Simple.
+I didn't set an alarm, so I missed the bus. | SET | If I ___ an alarm, I wouldn't have missed the bus. | had set;'d set | Third Conditional: if + Past Perfect, would have + V3.
+I regret telling him my secret. | WISH | I ___ him my secret. | wish I hadn't told;wish I had not told | wish + Past Perfect — сожаление о прошлом.
+I can't speak Italian, but I'd love to. | WISH | I ___ speak Italian. | wish I could | wish + could — желание иметь способность, которой сейчас нет.
+I didn't take the job, so I'm not living abroad now. | TAKEN | If I ___ the job, I would be living abroad now. | had taken;'d taken | Mixed Conditional: прошлое условие, результат в настоящем.`}]},
+{block:`g`, id:`g5`, type:`order`, mode:`type`, min:6, title:`Sentence building: word order`, en:`Put ALL the words in the correct order to make a grammatically accurate sentence.`, sets:[{t:`Passive voice, causatives & reported speech`,items:`
+was / the / yesterday / report / finished | The report was finished yesterday.;Yesterday the report was finished. | Past Simple Passive: was/were + V3.
+been / have / tickets / already / the / booked | The tickets have already been booked.;The tickets have been booked already.;Already the tickets have been booked. | Present Perfect Passive: have/has + been + V3.
+had / repaired / my / I / laptop / yesterday | I had my laptop repaired yesterday.;Yesterday I had my laptop repaired. | have + object + V3 — поручить кому-то выполнить действие.
+get / to / my / need / hair / cut / I | I need to get my hair cut. | get + object + V3 — организовать выполнение действия другим человеком.
+said / she / tired / was / she | She said she was tired. | Reported speech: said + subject + verb; Present Simple обычно сдвигается в Past Simple.
+asked / me / to / he / wait / outside | He asked me to wait outside. | Reported request: ask + somebody + to-infinitive.`}]},
+{block:`g`, id:`g6`, type:`gap`, mode:`type`, min:6, title:`Open cloze: grammar in context`, en:`Read the short text and write ONE word in each gap.`, sets:[{t:`A new way to work`,items:`
+Emma works for a company ___ allows its employees to work from home. | that;which | Relative clause: that/which для неодушевлённого существительного.
+She used ___ spend two hours a day travelling to the office. | to | used to + V1 — привычка в прошлом.
+Now she has much ___ free time than before. | more | much more + неисчисляемое существительное; сравнительная степень.
+She doesn't have ___ many meetings as she did before. | as;so | not as/so ... as — не так много, как раньше.
+___ the advantages of working from home, she sometimes misses her colleagues. | despite | Despite + noun — несмотря на; уступка.
+She is considering joining a local coworking space so ___ she can meet new people. | that | so that + clause — выражение цели.`}]}
+];
+
+</script>
+
+<script>
+const tabsEl = document.getElementById('tabs');
+const panel = document.getElementById('panel');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const alts = a => a.split(';').map(x => x.trim()).filter(Boolean);
+const norm = s => String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?,\s]+$/, '').trim();
+const loose = s => norm(s).replace(/[.,!?;:"]/g, '').replace(/\s+/g, ' ').trim();
+const sortKey = s => s.toLowerCase().replace(/^(a|an|the|to)\s+/, '');
+
+DATA.forEach(ex => ex.sets.forEach(s => {
+  s.p = s.items.trim().split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split(/\s+\|\s+/));
+  if (ex.mode === 'select') {
+    const seen = new Set(); s.bank = [];
+    s.p.forEach(it => { const w = alts(it[1])[0]; if (!seen.has(w)) { seen.add(w); s.bank.push(w); } });
+    s.bank.sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+  }
+}));
+
+const cur = { block: 'v', ex: 0, set: 0 };
+const state = {};
+const exOf = b => DATA.filter(e => e.block === b);
+const byId = Object.fromEntries(DATA.map(e => [e.id, e]));
+const fmtMin = m => m >= 60 ? `about ${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `about ${m} min`;
+document.getElementById('tv').textContent = fmtMin(exOf('v').reduce((a, e) => a + e.min, 0));
+document.getElementById('tg').textContent = fmtMin(exOf('g').reduce((a, e) => a + e.min, 0));
+
+function control(ex, s, it, k) {
+  if (ex.mode === 'select') {
+    return `<select data-k="${k}" aria-label="Answer"><option value="">choose…</option>${s.bank.map(w => `<option>${esc(w)}</option>`).join('')}</select>`;
+  }
+  const ans = ex.type === 'kw' ? it[3] : it[1];
+  const len = Math.max(...alts(ans).map(a => a.length));
+  return `<input type="text" data-k="${k}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(6, len + 3)}ch">`;
+}
+const fill = (t, ctrl) => t.split('___').map(esc).join(ctrl);
+
+function itemHTML(ex, s, it, k) {
+  let body = '';
+  switch (ex.type) {
+    case 'def': body = `<span class="txt">${control(ex, s, it, k)} <span class="def">${esc(it[0])}</span></span>`; break;
+    case 'gap': body = `<span class="txt">${fill(it[0], control(ex, s, it, k))}</span>`; break;
+    case 'mc': {
+      const opts = it[1].split(' / ');
+      body = `<span class="txt">${fill(it[0], '<span class="blank"></span>')}<span class="opts">${opts.map((o, i) => `<button class="opt" data-k="${k}" data-i="${i}">${esc(o.replace(/^\*/, ''))}</button>`).join('')}</span></span>`;
+      break;
+    }
+    case 'tf': body = `<span class="txt">${esc(it[0])}<span class="opts"><button class="opt" data-k="${k}" data-i="T">${esc(ex.tfT || 'Correct')}</button><button class="opt" data-k="${k}" data-i="F">${esc(ex.tfF || 'Incorrect')}</button></span></span>`; break;
+    case 'kw': body = `<span class="txt"><span class="orig">${esc(it[0])}</span><span class="kw">${esc(it[1])}</span><span class="stem">${fill(it[2], control(ex, s, it, k))}</span></span>`; break;
+    case 'fix': body = `<span class="txt">${esc(it[0])}<span class="fixrow">${esc(ex.label || 'Correct version:')} ${control(ex, s, it, k)}</span></span>`; break;
+    case 'order': body = `<span class="txt"><span class="jumble">${esc(it[0])}</span><input type="text" class="wide" data-k="${k}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false"></span>`; break;
+  }
+  return `<li data-k="${k}">${body}<span class="side"><button class="ans" data-k="${k}">Answer</button><span class="res" aria-live="polite"></span></span><div class="reveal" aria-live="polite"></div></li>`;
+}
+
+function render() {
+  document.body.dataset.block = cur.block;
+  document.querySelectorAll('.blocks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.block === cur.block));
+  const list = exOf(cur.block);
+  tabsEl.innerHTML = list.map((e, i) => `<button class="tab" role="tab" aria-selected="${i === cur.ex}" data-i="${i}"><span class="n">${i + 1}</span>${esc(e.title)}</button>`).join('');
+  const ex = list[cur.ex], s = ex.sets[cur.set], si = cur.set;
+  const keys = s.p.map((_, i) => `${ex.id}-${si}-${i}`);
+  const isLastSet = si === ex.sets.length - 1, isLastEx = cur.ex === list.length - 1;
+  panel.innerHTML = `
+  <section class="ex">
+    <div class="ex-head"><h2>${esc(ex.title)}</h2><span class="time">${fmtMin(ex.min)}</span></div>
+    <div class="instr"><p class="en">${esc(ex.en)}</p></div>
+    ${ex.sets.length > 1 ? `<div class="parts" aria-label="Parts">${ex.sets.map((x, i) => `<button class="part${setDone(ex, i) ? ' done' : ''}" data-i="${i}" aria-current="${i === si}" title="${esc(x.t)}">${i + 1}</button>`).join('')}</div>` : ''}
+    <div class="set-row">${s.t ? `<h3 class="set-title">${esc(s.t)}</h3>` : '<span></span>'}<span class="score" id="score"></span></div>
+    ${s.bank ? `<div class="box">${s.bank.map(w => `<span class="chip">${esc(w)}</span>`).join('')}</div>` : ''}
+    <ol class="items">${s.p.map((it, i) => itemHTML(ex, s, it, keys[i])).join('')}</ol>
+    <div class="nav">
+      <button class="prev" ${si === 0 && cur.ex === 0 ? 'disabled' : ''}>Back</button>
+      <button class="next primary" ${isLastSet && isLastEx ? 'disabled' : ''}>${isLastSet ? 'Next exercise' : 'Next part'}</button>
+    </div>
+  </section>`;
+  keys.forEach(k => {
+    const st = state[k]; if (!st) return;
+    const el = panel.querySelector(`[data-k="${k}"]:is(select,input,textarea)`);
+    if (el && st.v !== undefined) el.value = st.v;
+    if (st.v !== undefined) panel.querySelectorAll(`.opt[data-k="${k}"]`).forEach(b => b.classList.toggle('chosen', b.dataset.i === String(st.v)));
+    if (st.done) check(k);
+  });
+  updateScore();
+}
+
+function setDone(ex, si) {
+  return ex.sets[si].p.every((_, i) => state[`${ex.id}-${si}-${i}`]?.done);
+}
+
+function check(k) {
+  const [id, si, ii] = k.split('-');
+  const ex = byId[id], it = ex.sets[+si].p[+ii];
+  const li = panel.querySelector(`li[data-k="${k}"]`); if (!li) return;
+  const st = state[k] || (state[k] = {}); st.done = true;
+  const res = li.querySelector('.res'), rev = li.querySelector('.reveal');
+  let ok = null;
+  const why = ex.type === 'kw' ? it[4] : it[2];
+  if (ex.type === 'def' || ex.type === 'gap' || ex.type === 'kw' || ex.type === 'fix' || ex.type === 'order') {
+    const ans = alts(ex.type === 'kw' ? it[3] : it[1]);
+    const cmp = ex.type === 'order' ? loose : norm;
+    ok = ans.some(a => cmp(a) === cmp(st.v));
+    const whyHTML = why ? `<span class="why${ok ? ' ok-why' : ''}">${esc(why)}</span>` : '';
+    const inp = li.querySelector('select,input');
+    inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = ok ? whyHTML : `<span class="key">${esc(ans.join('  /  '))}</span>${whyHTML}`;
+  } else if (ex.type === 'mc') {
+    const opts = it[1].split(' / '), right = opts.findIndex(o => o.startsWith('*'));
+    const chosen = st.v === undefined ? -1 : +st.v;
+    ok = chosen === right;
+    const whyHTML = why ? `<span class="why${ok ? ' ok-why' : ''}">${esc(why)}</span>` : '';
+    li.querySelectorAll('.opt').forEach(b => {
+      const i = +b.dataset.i;
+      b.classList.toggle('right', i === right);
+      b.classList.toggle('wrong', i === chosen && !ok);
+    });
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = whyHTML;
+  } else if (ex.type === 'tf') {
+    const right = it[1];
+    ok = st.v === right;
+    const whyHTML = why ? `<span class="why${ok ? ' ok-why' : ''}">${esc(why)}</span>` : '';
+    li.querySelectorAll('.opt').forEach(b => {
+      b.classList.toggle('right', b.dataset.i === right);
+      b.classList.toggle('wrong', b.dataset.i === st.v && !ok);
+    });
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = ok ? '' : whyHTML;
+  }
+  st.ok = ok;
+}
+
+function updateScore() {
+  const list = exOf(cur.block), ex = list[cur.ex], si = cur.set, s = ex.sets[si];
+  const el = document.getElementById('score'); if (!el) return;
+  let c = 0, d = 0;
+  s.p.forEach((_, i) => { const st = state[`${ex.id}-${si}-${i}`]; if (st?.done) { d++; if (st.ok) c++; } });
+  el.innerHTML = `Correct: <b>${c}</b> of ${s.p.length}${d ? `<button class="linkbtn" id="reset">Start this part again</button>` : ''}`;
+  const part = panel.querySelector(`.part[data-i="${si}"]`);
+  if (part) part.classList.toggle('done', setDone(ex, si));
+}
+
+function go(dir) {
+  const list = exOf(cur.block), ex = list[cur.ex];
+  if (dir > 0) {
+    if (cur.set < ex.sets.length - 1) cur.set++;
+    else if (cur.ex < list.length - 1) { cur.ex++; cur.set = 0; }
+  } else {
+    if (cur.set > 0) cur.set--;
+    else if (cur.ex > 0) { cur.ex--; cur.set = list[cur.ex].sets.length - 1; }
+  }
+  render(); window.scrollTo({ top: 0 });
+}
+
+document.querySelector('.blocks').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.block === cur.block) return;
+  cur.block = b.dataset.block; cur.ex = 0; cur.set = 0; render();
+});
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  cur.ex = +b.dataset.i; cur.set = 0; render();
+});
+panel.addEventListener('click', e => {
+  const t = e.target;
+  const part = t.closest('.part'); if (part) { cur.set = +part.dataset.i; render(); return; }
+  if (t.closest('.next')) return go(1);
+  if (t.closest('.prev')) return go(-1);
+  if (t.id === 'reset') {
+    const ex = exOf(cur.block)[cur.ex];
+    ex.sets[cur.set].p.forEach((_, i) => delete state[`${ex.id}-${cur.set}-${i}`]);
+    render(); return;
+  }
+  const opt = t.closest('.opt');
+  if (opt) {
+    const k = opt.dataset.k, st = state[k] || (state[k] = {});
+    st.v = opt.dataset.i;
+    panel.querySelectorAll(`.opt[data-k="${k}"]`).forEach(b => b.classList.toggle('chosen', b === opt));
+    check(k); updateScore();
+    return;
+  }
+  const ans = t.closest('.ans');
+  if (ans) { check(ans.dataset.k); updateScore(); }
+});
+const onInput = e => {
+  const k = e.target.dataset.k; if (!k) return;
+  const st = state[k] || (state[k] = {}); st.v = e.target.value;
+  if (e.target.matches('select')) { if (st.v) { check(k); updateScore(); } else { delete state[k]; render(); } }
+  else if (st.done) { st.done = false; st.ok = false; e.target.classList.remove('ok','bad'); const li=e.target.closest('li'); li.querySelector('.res').textContent=''; li.querySelector('.reveal').textContent=''; updateScore(); }
+};
+panel.addEventListener('input', e => { if (!e.target.matches('select')) onInput(e); });
+panel.addEventListener('change', e => { if (e.target.matches('select')) onInput(e); });
+panel.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('input[data-k]')) { e.preventDefault(); check(e.target.dataset.k); updateScore(); }
+});
+
+render();
+</script>
+</body>
+</html>
