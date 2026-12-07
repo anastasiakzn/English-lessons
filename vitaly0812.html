@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vitaliy: exam prep, vocabulary and grammar (08.12)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Onest:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEEF2; --paper:#FFFFFF; --ink:#1D2230; --muted:#5E6677; --line:#D6DAE1;
+  --v:#0E6B5C; --v-soft:#E0EFEB; --g:#3A4AA6; --g-soft:#E6E9F7;
+  --ok:#1F8A4C; --ok-soft:#E2F3E8; --bad:#B3261E; --bad-soft:#FBE8E6; --key:#FFF0B3;
+}
+body[data-block="v"]{--acc:var(--v);--acc-soft:var(--v-soft)}
+body[data-block="g"]{--acc:var(--g);--acc-soft:var(--g-soft)}
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+.top{max-width:1000px;margin:0 auto;padding:28px 20px 14px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top h1{font-family:'Literata',Georgia,serif;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.12;margin:0}
+.top p{margin:6px 0 0;color:var(--muted)}
+.blocks{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.blocks button{border:0;background:none;padding:8px 18px;border-radius:10px;text-align:left;font-weight:600;color:var(--muted)}
+.blocks button small{display:block;font-weight:400;font-size:.78rem}
+.blocks button[aria-pressed="true"]{background:var(--acc);color:#fff}
+
+.tabs{max-width:1000px;margin:0 auto;padding:4px 20px 2px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px 6px 6px;font-size:.92rem}
+.tab .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-size:.8rem;font-weight:700;margin-right:8px}
+.tab[aria-selected="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}
+
+.ex{max-width:1000px;margin:14px auto 48px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 30px}
+.ex-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ex-head h2{font-family:'Literata',Georgia,serif;font-weight:600;font-size:1.65rem;margin:0}
+.time{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.instr{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:10px 14px;margin-top:12px}
+.instr p{margin:0;flex:1}
+
+.set-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
+.set-title{font-family:'Literata',Georgia,serif;font-size:1.25rem;font-weight:600;margin:0}
+.score{font-size:.9rem;color:var(--muted)}
+.score b{color:var(--ink)}
+.linkbtn{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:.85rem;padding:0 0 0 10px}
+
+.story-box{background:#F9FAFC;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0 18px;font-family:'Literata',Georgia,serif;font-size:1.06rem;line-height:1.9}
+.story-box p{margin:0 0 12px}
+.story-box p:last-child{margin-bottom:0}
+.story-num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-family:'Onest',sans-serif;font-size:.75rem;font-weight:700;vertical-align:1px;margin-right:3px}
+
+ol.items{list-style:none;counter-reset:q;padding:0;margin:8px 0 0}
+ol.items li{counter-increment:q;display:grid;grid-template-columns:2.1em 1fr auto;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+ol.items li:first-child{border-top:0}
+ol.items li::before{content:counter(q);color:var(--muted);font-variant-numeric:tabular-nums;padding-top:5px;font-size:.9rem}
+.txt{font-family:'Literata',Georgia,serif;font-size:1.06rem;line-height:1.75}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:96px;padding-top:2px}
+.reveal{grid-column:2 / -1;font-size:.93rem}
+.reveal:empty{display:none}
+
+select,input[type="text"]{font-family:'Onest',system-ui,sans-serif;font-size:.95rem;color:var(--ink);border:0;border-bottom:2px solid var(--acc);background:var(--acc-soft);padding:2px 6px;border-radius:5px 5px 0 0;max-width:100%}
+select{padding-right:2px}
+.ok{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.key{background:var(--key);padding:2px 8px;border-radius:5px;font-family:'Onest',system-ui,sans-serif;font-size:.9rem;line-height:1.5;display:inline-block}
+.tick{color:var(--ok);font-weight:700}
+.cross{color:var(--bad);font-weight:700}
+.ans{font-size:.84rem;font-weight:600;border:1px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:8px;padding:4px 12px}
+.ans:hover{background:var(--acc-soft)}
+
+/* Options (mc / tf / tick) */
+.opts{display:block;font-family:'Onest',system-ui,sans-serif}
+.opts.stack{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opt{font-size:.92rem;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:4px 12px;margin:6px 6px 0 0;text-align:left}
+.opts.stack .opt{margin:0;display:flex;align-items:flex-start;gap:8px;padding:7px 12px}
+.opt.chosen{border-color:var(--acc);background:var(--acc-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+.chk{display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:4px;font-size:.78rem;flex-shrink:0;margin-top:2px;background:#fff}
+.opt.chosen .chk{border-color:var(--acc);background:var(--acc);color:#fff}
+.opt.right .chk{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.wrong .chk{border-color:var(--bad);background:var(--bad);color:#fff}
+
+/* Pair slots & chips */
+.slot{font-family:'Onest',sans-serif;font-size:.9rem;font-weight:600;border:1.5px dashed var(--acc);background:var(--acc-soft);color:var(--acc);border-radius:6px;padding:1px 10px;margin:0 3px;min-width:64px}
+.slot.filled{border-style:solid;color:var(--ink)}
+.pair-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-family:'Onest',sans-serif}
+.pchip{font-size:.92rem;font-weight:600;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:4px 14px}
+.pchip:hover:not(.used){border-color:var(--acc);background:var(--acc-soft)}
+.pchip.used{opacity:.35;pointer-events:none}
+
+/* Tile builder */
+.tile-zone{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:32px;min-width:140px;padding:3px 8px;border-bottom:2px solid var(--acc);background:var(--acc-soft);border-radius:6px 6px 0 0;vertical-align:middle;margin:0 4px;font-family:'Onest',sans-serif}
+.tile-zone.block-zone{display:flex;width:100%;min-height:42px;margin:8px 0 0;padding:6px 10px;border:1.5px dashed var(--acc);border-radius:10px}
+.tile-zone .placeholder{color:var(--muted);font-size:.85rem;font-style:italic}
+.tile-bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-family:'Onest',sans-serif}
+.tile{font-size:.9rem;font-weight:500;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:3px 11px}
+.tile:hover:not(.used){border-color:var(--acc);background:var(--acc-soft)}
+.tile.used{opacity:.3;pointer-events:none}
+.ztile{font-size:.9rem;font-weight:600;border:1px solid var(--acc);background:#fff;color:var(--ink);border-radius:6px;padding:2px 9px}
+.ztile:hover{background:var(--bad-soft);border-color:var(--bad)}
+
+/* Spot the error chunks */
+.chunks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.chunk{font-family:'Literata',Georgia,serif;font-size:1.04rem;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:3px 10px}
+.chunk:hover{border-color:var(--acc);background:var(--acc-soft)}
+.chunk.picked{border-color:var(--bad);background:var(--bad-soft);font-weight:600}
+.chunk.right-chunk{border-color:var(--ok);background:var(--ok-soft)}
+.spot-box{margin-top:8px;font-family:'Onest',sans-serif;font-size:.94rem;color:var(--muted)}
+
+.orig{display:block}
+.kw{display:inline-block;font-family:'Onest',system-ui,sans-serif;font-weight:700;letter-spacing:.05em;font-size:.8rem;background:var(--ink);color:#fff;padding:1px 9px;border-radius:5px;margin:6px 0 2px}
+.stem{display:block}
+.why{display:block;margin-top:6px;padding:6px 10px;border-left:3px solid var(--bad);background:#FAFAFB;border-radius:0 6px 6px 0;line-height:1.5;font-family:'Onest',sans-serif}
+.why.ok-why{border-left-color:var(--ok)}
+.reveal .key + .why{margin-top:6px}
+
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.nav button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 16px;font-weight:600}
+.nav button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav button[disabled]{opacity:.35;cursor:default}
+
+@media (max-width:640px){
+  .top{padding:20px 14px 10px}
+  .tabs{padding:4px 14px 2px}
+  .ex{padding:18px 16px;border-radius:14px;margin:10px 8px 40px}
+  ol.items li{grid-template-columns:1.8em 1fr}
+  .side{grid-column:2;flex-direction:row-reverse;justify-content:flex-end;align-items:center;min-width:0}
+}
+@media (prefers-reduced-motion:no-preference){.opt,.ans,.tab,.slot,.pchip,.tile,.chunk{transition:background-color .12s,border-color .12s}}
+</style>
+</head>
+<body data-block="v">
+
+<header class="top">
+  <div>
+    <h1>Exam prep: vocabulary and grammar</h1>
+    <p>Vitaliy · Tuesday, 08.12</p>
+  </div>
+  <nav class="blocks" aria-label="Blocks">
+    <button data-block="v" aria-pressed="true">Vocabulary<small id="tv"></small></button>
+    <button data-block="g" aria-pressed="false">Grammar<small id="tg"></small></button>
+  </nav>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Exercises"></nav>
+<main id="panel"></main>
+
+<script id="data">
+const DATA = [
+
+/* ===================== VOCABULARY ===================== */
+
+{block:`v`, id:`v1`, type:`pair`, min:6, title:`Contrastive pairs: two slots`,
+ en:`Click the two word chips below each sentence in the right order to fill Slot 1 and Slot 2. Click a filled slot to clear it.`,
+ sets:[{t:``, items:`
+The two co-founders have ___ skills: one excels at coding, while the other receives ___ feedback from every client. | complementary / complimentary | 0,1 | • complementary — взаимодополняющий; • complimentary — хвалебный (или бесплатный).
+Unlike her overly ___ brother, she is very ___ and handles high-pressure emergencies calmly. | sensible / sensitive | 1,0 | • sensitive — чувствительный, ранимый; • sensible — здравомыслящий, рассудительный.
+Until the final ___ of the merger is announced, our company's future ___ remains uncertain. | income / outcome | 1,0 | • outcome — исход, результат; • income — доход, заработок.
+With the ___ of generative AI, rapid ___ in medical diagnostics suddenly became possible. | advent / advancement | 0,1 | • advent — приход, появление (новой технологии, эпохи); • advancement — прогресс, продвижение вперед.
+From an investor's ___, meeting ___ clients face-to-face builds far more trust than cold emails. | prospective / perspective | 1,0 | • perspective — точка зрения, ракурс (сущ.); • prospective — потенциальный, будущий (прил.).
+In ___, I realise that living abroad gave me invaluable ___ into how global teams operate. | hindsight / insight | 0,1 | • hindsight — понимание задним числом; • insight — глубокое понимание, проникновение в суть.
+The newspaper sued the blogger for trying to ___ its editor, arguing that protecting reputations is not the same as trying to ___ the press. | censor / defame | 1,0 | • defame — порочить репутацию, клеветать; • censor — подвергать цензуре.
+Although the characters in this novel are entirely ___, their emotional struggles feel remarkably ___. | lifelike / fictional | 1,0 | • fictional — вымышленный; • lifelike — реалистичный, как живой.
+A great manager knows how to ___ with exhausted staff rather than merely ___ them with empty praise. | empathise / flatter | 0,1 | • empathise — сопереживать, проявлять эмпатию; • flatter — льстить.
+For many surgeons, medicine is a lifelong ___ rather than a job they forget about during weekend ___. | vocation / recreation | 0,1 | • vocation — призвание; • recreation — отдых, досуг.`}]},
+
+{block:`v`, id:`v2`, type:`tiles`, min:6, title:`Idiom & collocation builder`,
+ en:`Click the word tiles below each sentence to build the exact idiom or collocation in the gap (ignore the extra distractor tiles).`,
+ sets:[{t:``, items:`
+After months of confusion, our new product strategy finally began to ___. | come into focus | focus / blur / into / out / come | • come into focus — проясниться, обрести четкие очертания.
+A little genuine encouragement from a mentor can ___ in boosting a beginner's confidence. | go a long way | way / take / a / go / road / long | • go a long way — очень сильно помочь, сыграть большую роль.
+When you work remotely without a fixed schedule, it is easy to ___ between work and rest. | blur the line | line / cross / blur / edge / the | • blur the line — размыть границу между чем-либо.
+Even when the odds were against her, she refused to give in without ___. | putting up a fight | fight / up / making / putting / war / a | • put up a fight — оказать сопротивление, побороться.
+The aroma of freshly baked garlic bread is always enough to ___. | make your mouth water | water / mouth / melt / make / lips / your | • make one's mouth water — вызывать обильное слюноотделение («слюнки текут»).
+Instead of studying law like her parents, she chose not to ___ and became an illustrator. | follow in their footsteps | footsteps / walk / in / follow / tracks / their | • follow in somebody's footsteps — пойти по чьим-то стопам.
+Even during the tense negotiation, he managed to ___ and reveal nothing. | keep a poker face | face / hold / poker / keep / mask / a | • keep a poker face — сохранять непроницаемое выражение лица.
+Leaving a secure corporate job to launch a startup meant having to ___. | take a leap of faith | faith / of / jump / leap / a / take | • take a leap of faith — решиться на смелый, рискованный шаг.
+Digital copyright law is still ___ where rules are unclear and outdated. | a grey area | area / dark / grey / zone / a | • a grey area — «серая зона» (неоднозначная ситуация без четких правил).
+We have a busy week ahead, so let's ___ on Tuesday morning to review progress. | touch base | base / ground / touch / hit | • touch base — кратко связаться, сверить часы.`}]},
+
+{block:`v`, id:`v3`, type:`odd`, min:6, title:`Odd one out: meaning & collocation`,
+ en:`Click the ONE word that does not fit the group or collocation.`,
+ sets:[{t:``, items:`
+Verbs meaning "improve or develop positively": | enhance / *deteriorate / boost / cultivate | • deteriorate — ухудшаться (лишнее). Остальные: enhance (улучшать), boost (повышать), cultivate (взращивать, развивать).
+Nouns for deception, tricks, or fake claims: | hoax / quackery / *breakthrough / gimmick | • breakthrough — научный или технологический прорыв (лишнее). Остальные: hoax (мистификация), quackery (шарлатанство), gimmick (рекламный трюк).
+Verbs that collocate with "___ a problem / an obstacle": | *eavesdrop / tackle / overcome / resolve | • eavesdrop — подслушивать (лишнее). С проблемой сочетаются tackle, overcome и resolve.
+Adjectives describing anxiety, tension, or strain: | neurotic / on edge / overwhelmed / *grounded | • grounded — уравновешенный, твердо стоящий на ногах (лишнее). Остальные выражают тревогу и перегрузку.
+Verbs meaning "reduce, limit, or soften": | curb / *surpass / water down / go easy on | • surpass — превзойти, опередить (лишнее). Остальные: curb (сдерживать), water down (смягчать), go easy on (ограничить употребление).
+Verbs that collocate with "___ someone's reputation": | defame / tarnish / *empathise / slander | • empathise — сопереживать (лишнее). Порочить репутацию: defame, tarnish, slander.
+Words describing being blocked or unable to move forward: | clogged / stuck in a rut / trapped / *agile | • agile — гибкий, подвижный, быстрый (лишнее). Остальные: clogged (засоренный), stuck in a rut (застрявший в рутине), trapped (в ловушке).
+Verbs meaning "send out or release (gas, light, heat)": | *allot / emit / discharge / give off | • allot — распределять, выделять долю/время (лишнее). Остальные означают «выделять, выбрасывать».
+Adjectives meaning "pleasant, calming, or approachable": | agreeable / *crushing / soothing / down-to-earth | • crushing — сокрушительный, подавляющий (лишнее). Остальные: agreeable (приятный, покладистый), soothing (успокаивающий), down-to-earth (простой в общении).
+Nouns for a sudden spark, boost, or surge: | impetus / kick-starter / *stigma / burst | • stigma — клеймо, социальный предрассудок (лишнее). Остальные: impetus (импульс), kick-starter (катализатор), burst (вспышка, порыв).`}]},
+
+{block:`v`, id:`v4`, type:`clue`, min:6, title:`Paraphrase & word formation`,
+ en:`Replace the bold phrase with ONE word formed from the root in CAPITALS.`,
+ sets:[{t:``, items:`
+The charity campaigns against the **cruel handling** of animals in entertainment. (TREAT) | mistreatment | Treat → mistreatment: жестокое обращение (приставка mis- + суффикс -ment).
+Despite his talent, he showed very little **desire or tendency** to enter politics. (INCLINE) | inclination | Incline → inclination: склонность, желание.
+Her lifelong **strong ambition** was to become a commercial airline pilot. (ASPIRE) | aspiration | Aspire → aspiration: стремление, высокая цель.
+Running an ultramarathon tests the absolute limits of human **stamina**. (ENDURE) | endurance | Endure → endurance: выносливость.
+We hired an external consultant for her deep **specialist knowledge** in AI. (EXPERT) | expertise | Expert → expertise: экспертные знания, компетентность.
+The researchers published their **study results** in a leading medical journal. (FIND) | findings | Find → findings: результаты исследования, выводы.
+His argument was so **convincing** that even the sceptics voted in favour. (PERSUADE) | persuasive | Persuade → persuasive: убедительный.
+Factory assembly work can quickly become monotonous and **overly recurring**. (REPEAT) | repetitive | Repeat → repetitive: однообразный, повторяющийся.
+Realising his mistake, he **quickly and carelessly** deleted the post. (HASTE) | hastily | Haste → hastily: поспешно, второпях (буква e выпадает перед -ily).
+Remote work has **severely and dramatically** reduced our office costs. (DRASTIC) | drastically | Drastic → drastically: радикально, резко (прилагательные на -ic образуют наречие через -ally).`}]},
+
+{block:`v`, id:`v5`, type:`tf`, min:6, title:`Nuance check: accurate or misused?`,
+ en:`Decide whether the word or phrase in bold is used accurately in the context of the sentence.`,
+ sets:[{t:``, items:`
+Rumours of an impending corporate merger were **rife** throughout the financial district. | T | Верно: rife означает «широко распространенный, изобилующий» (обычно о слухах, ошибках или проблемах).
+The new pocket-sized charger is wonderfully **cumbersome**, so it fits easily into any wallet. | F | Ошибка: cumbersome означает «громоздкий, неуклюжий, неповоротливый», что противоречит идее карманного устройства.
+Because of **intermittent** Wi-Fi on the train, our video call kept freezing every few minutes. | T | Верно: intermittent означает «прерывистый, периодический».
+She received a **crushing** promotion that doubled her salary and made her head of department. | F | Ошибка: crushing означает «сокрушительный, подавляющий» и используется для поражений, критики или долгов, а не для радостного повышения.
+Despite winning three international awards, the director remains remarkably **grounded** and approachable. | T | Верно: grounded означает «приземленный, уравновешенный, без звездной болезни».
+After ten hours of **slaving away** at the quarterly audit, the accountants were completely drained. | T | Верно: slave away (at) означает «упорно трудиться, пахать над чем-либо».
+The hotel's **mishmash** service was so flawless and well-organised that every VIP guest praised it. | F | Ошибка: mishmash означает «мешанина, сумбур, беспорядочная смесь» и не сочетается с безупречным сервисом.
+Looking back with **hindsight**, the board admitted they should have invested in renewable energy earlier. | T | Верно: hindsight означает «понимание задним числом, взгляд в прошлое».
+He has a terrible **sweet tooth**, which is why he refuses all desserts and only eats salty snacks. | F | Ошибка: have a sweet tooth означает «быть сладкоежкой, любить сладкое».
+What initially looked like a PR disaster **turned out** to be the best publicity the brand ever had. | T | Верно: turn out означает «оказаться в конечном итоге».`}]},
+
+{block:`v`, id:`v6`, type:`dd_story`, min:6, title:`Vocabulary in context: article`,
+ en:`Read the article and choose the best expression for each numbered gap directly inside the text.`,
+ sets:[{t:`Why Smart People Make Predictable Mistakes`,
+  story:`
+<p>Even highly analytical professionals often fall into subtle cognitive traps. When faced with a complex decision, we tend to rely on our {{0}}, assuming that past patterns will always repeat themselves. While experience is valuable, it can blind us to hidden {{1}} when market conditions suddenly shift.</p>
+<p>To avoid tunnel vision, successful teams actively encourage {{2}}—looking at a problem from an unexpected angle rather than following rigid formulas. They also recognise that data interpretation is rarely neutral; confirmation {{3}} often nudges us to notice evidence that supports our favourite theory while ignoring warning signs. Before committing resources, it pays to {{4}} all pros and cons objectively instead of making an {{5}} leap.</p>
+<p>Without disciplined reflection, even the most well-funded startup doesn't {{6}} in a crowded market. By testing small prototypes early, founders can verify whether they are {{7}} before scaling up. And if a project does stumble, examining the failure without ego—rather than wishing {{8}} that things had been easier—usually produces the most valuable {{9}} for future growth.</p>
+`,
+  items:`
+Gap 1 | creature comforts / *preconceived notions / sweet tooth | • preconceived notions — предвзятые представления, заранее сложившиеся установки.
+Gap 2 | breakthroughs / vocations / *pitfalls | • pitfalls — подводные камни, скрытые ловушки.
+Gap 3 | quackery / *lateral thinking / slander | • lateral thinking — нестандартное, латеральное мышление.
+Gap 4 | awe / stamina / *bias | • bias — предвзятость, когнитивное искажение.
+Gap 5 | water down / *weigh up / lounge around | • weigh up — тщательно взвесить (все «за» и «против»).
+Gap 6 | soothing / lifelike / *impulsive | • impulsive — импульсивный, поспешный.
+Gap 7 | go to pieces / beat around the bush / *stand a chance | • stand a chance — иметь шансы на успех.
+Gap 8 | ill at ease / *on the right track / out of view | • on the right track — на верном пути.
+Gap 9 | on a whim / to no avail / *in hindsight | • in hindsight — задним числом, оглядываясь назад.
+Gap 10 | income / *outcome / hiccup | • outcome — итог, результат.`}]},
+
+/* ===================== GRAMMAR ===================== */
+
+{block:`g`, id:`g1`, type:`tiles`, min:10, title:`Impersonal passive & inversion builder`,
+ en:`Click the shuffled word tiles below each prompt to build the exact transformation (ignore the extra distractor tiles).`,
+ sets:[{t:``, items:`
+People widely believe that chronic stress impairs memory. | It is widely believed that chronic stress impairs memory. | believed / chronic / that / is / memory / widely / stress / it / impairs / believing / which | Безличная пассивная конструкция: It + is + наречие + V3 + that...
+Journalists report that the stolen paintings were smuggled abroad. | The stolen paintings are reported to have been smuggled abroad. | reported / abroad / been / stolen / to / are / smuggled / the / have / paintings / smuggling / has | Прошлое действие в пассиве → Perfect Passive Infinitive: to have been smuggled.
+Everyone knows that the tech giant is developing a lightweight headset. | The tech giant is known to be developing a lightweight headset. | developing / known / giant / be / lightweight / is / to / tech / headset / a / the / develop / been | Действие в процессе сейчас → Continuous Infinitive: to be developing.
+Police allege that the scammer stole over two million pounds. | The scammer is alleged to have stolen over two million pounds. | stolen / alleged / two / scammer / to / million / is / have / pounds / over / the / steal / being | Предшествующее активное действие → Perfect Infinitive: to have stolen.
+We only survived because of your quick thinking. | Had it not been for your quick thinking, we would have failed. | been / quick / would / for / not / your / failed / had / thinking / we / it / have / hadn't / was | Устойчивая инверсия 3-го типа: Had it not been for + noun (слитное Hadn't не ставится!).
+Without modern imaging, scientists would know far less. | Were it not for modern imaging, scientists would know far less. | for / imaging / know / not / scientists / modern / it / less / were / would / far / had / will | Устойчивая инверсия 2-го типа: Were it not for + noun.
+Immediately after we locked the door, the phone rang. | No sooner had we locked the door than the phone rang. | locked / sooner / phone / we / than / door / had / rang / no / the / the / when / did | После No sooner идет инверсия в Past Perfect (had we locked) и союз than.
+Executives seldom admit their strategic mistakes in public. | Rarely do executives admit their strategic mistakes in public. | admit / strategic / do / mistakes / rarely / in / executives / public / their / admits / did | Ограничительное наречие Rarely в начале предложения требует инверсии в Present Simple (do executives admit).
+If you happen to encounter any hiccups, contact our support desk. | Should you encounter any hiccups, contact our support desk. | encounter / support / any / contact / you / desk / hiccups / should / our / if / encountered | Инверсия в 1-м типе условных: Should + subject + V1.
+She spotted the error and also fixed it immediately. | Not only did she spot the error, but she also fixed it. | spot / only / fixed / she / did / error / also / not / but / the / she / it / spotted / had | После Not only в начале предложения используется вопросительный порядок слов: did she spot.`}]},
+
+{block:`g`, id:`g2`, type:`spot`, min:10, title:`Click the error & fix it`,
+ en:`First click the faulty phrase in the sentence, then type the corrected phrase in the box that appears.`,
+ sets:[{t:``, items:`
+I'd rather / *you don't bring up / that sensitive topic / during the client dinner. | you didn't bring up | Когда после would rather меняется подлежащее (you), используется Past Simple (didn't bring up).
+It is / high time / *the management addresses / the issue of employee burnout. | the management addressed | После конструкции It's (high) time + подлежащее требуется Past Simple (addressed).
+*Would you mind to close / the window / before the presentation / starts? | Would you mind closing | После Would you mind всегда используется герундий (V-ing).
+The exhausted climbers / were / *on the verge to give up / when they spotted the refuge. | on the verge of giving up | Устойчивая конструкция: be on the verge OF + V-ing.
+You / *mustn't have booked / a taxi, / because my brother was waiting outside to pick us up. | needn't have booked | Отсутствие необходимости в совершенном прошлом действии передается через needn't have + V3 (mustn't have V3 не существует).
+*Despite of having / zero formal training, / she mastered the software / in a week. | Despite having | После Despite предлог of никогда не ставится (Despite + V-ing / noun).
+Yesterday we met / the local architect, / *which design won / the international award. | whose design won | Притяжательное относительное местоимение («чей проект») — whose.
+She is / the senior researcher / *with who I collaborated / on the clinical trial. | with whom I collaborated | Сразу после предлога (with) для людей используется только whom.
+It took him / nearly four months / *to get used to drive / on the left side of the road. | to get used to driving | Конструкция get used to требует герундия (V-ing).
+This new budgeting app is / *nowhere near as cumbersome than / the legacy system / we used before. | nowhere near as cumbersome as | Сравнительная конструкция: nowhere near as + adj + AS (не than).`}]},
+
+{block:`g`, id:`g3`, type:`tick`, min:10, title:`Precision check: tick ALL correct sentences`,
+ en:`In each group of three sentences, ONE or TWO are completely grammatical and natural. Tick ALL correct options.`,
+ sets:[{t:``, items:`
+Impersonal Passive (past event): | The ancient library is thought to destroy by fire centuries ago. / *It is thought that the ancient library was destroyed by fire. / *The ancient library is thought to have been destroyed by fire. | Второй и третий варианты верны (безличная конструкция с It is thought that и личная с Perfect Passive Infinitive). Первый неверен: нужен пассивный перфектный инфинитив (to have been destroyed).
+Participle Clauses (subject agreement): | *Having finished all the slides, Maria closed her laptop and went to bed. / Having finished all the slides, the laptop was closed and Maria went to bed. / *Exhausted by the long flight, the passengers headed straight to customs. | Первый и третий варианты верны. Во втором — ошибка dangling participle («ноутбук закончил слайды»).
+Relative Clauses & Punctuation: | My brother, that lives in Lisbon, works as a freelance UX designer. / *My brother, who lives in Lisbon, works as a freelance UX designer. / *He turned down the offer, which surprised everyone on the board. | Второй и третий варианты верны. В первом ошибка: после запятой в non-defining clause нельзя использовать that.
+Inverted Conditionals: | *Had they not invested in renewable timber, the firm would be bankrupt today. / Hadn't they invested in renewable timber, the firm would be bankrupt today. / *Were you to ask her today, she would say it was the right call. | Первый и третий варианты верны. Во втором ошибка: при отрицательной инверсии not ставится после подлежащего (Had they not...), а не в слитной форме Hadn't.
+Softening Requests & Suggestions: | Do you happen knowing what time the keynote speech starts? / *I was wondering if you could send me the updated price list today. / *Would it be possible for you to review my proposal before Friday? | Второй и третий варианты верны. В первом ошибка: после Do you happen нужен инфинитив с to (happen to know).
+Modals & Emphatic Auxiliaries: | *He could have passed the exam easily, but he didn't revise the last unit. / She might not speak much in meetings, but she did writes brilliant reports. / *If only my colleague wouldn't interrupt me during client calls! | Первый и третий варианты верны. Во втором ошибка: в настоящем времени для усиления нужно does write.
+Future in the Past: | You were supposed submit the report yesterday morning. / *The conference was due to take place in June, but it was postponed. / *Nobody knew at the time that the tiny startup would become a global giant. | Второй и третий варианты верны. В первом пропущена частица to (supposed to submit).
+Wishes & Preferences: | *I wish I hadn't spoken so hastily during yesterday's board meeting. / *I'd rather cook a healthy meal at home than order greasy takeaway. / I'd rather you don't disclose our supplier's name to anyone. | Первый и второй варианты верны. В третьем после would rather при смене подлежащего нужен Past Simple (didn't disclose).`}]},
+
+{block:`g`, id:`g4`, type:`dd_story`, min:10, title:`Grammar in context: inline story`,
+ en:`Read the narrative and select the correct grammatical structure for each numbered gap.`,
+ sets:[{t:`The Expedition That Defied the Odds`,
+  story:`
+<p>{{0}} over two years preparing for the winter crossing, the three mountaineers finally reached base camp in Patagonia. According to the original itinerary, the ascent {{1}} begin at dawn on Tuesday, yet a sudden drop in barometric pressure forced them to delay.</p>
+<p>Their expedition leader, {{2}} judgement the entire team trusted implicitly, noticed that the storm system {{3}} steadily closer for twelve hours. Moving onto the exposed ridge earlier {{4}} into a fatal mistake. {{5}} facing sub-zero temperatures inside their tents, the crew kept their spirits high and waited for a safe weather window.</p>
+<p>{{6}} the satellite forecast they downloaded at midnight, they might have missed the brief calm spell the next morning. Two days later they stood on the summit, {{7}} felt almost surreal after weeks of uncertainty. As the team later admitted, they {{8}} the climb without meticulous planning—proving that patience is {{9}} pay off in extreme environments.</p>
+`,
+  items:`
+Gap 1 | Spent / *Having spent / Being spent | • Having spent — перфектное активное причастие (сначала потратили два года на подготовку, затем прибыли в лагерь).
+Gap 2 | would have / used to / *was due to | • was due to — действие ожидалось по расписанию в прошлом.
+Gap 3 | whom / *whose / which | • whose — притяжательное относительное местоимение («чьему суждению команда доверяла»).
+Gap 4 | moved / *had been moving / has moved | • had been moving — длительный процесс, продолжавшийся вплоть до момента в прошлом (Past Perfect Continuous).
+Gap 5 | could turn / must have turned / *could have turned | • could have turned — упущенная или избежанная возможность в прошлом (could have + V3).
+Gap 6 | Even though / *Despite / Whereas | • Despite — предлог уступки перед герундием (facing).
+Gap 7 | Had it not been / Should it be / *Were it not for | • Were it not for — устойчивая инверсия («Если бы не...»).
+Gap 8 | that / *which / what | • which — относительное местоимение после запятой ко всей предыдущей мысли.
+Gap 9 | didn't survive / *wouldn't have survived / wouldn't survive | • wouldn't have survived — 3-й тип условных (нереальный результат в прошлом).
+Gap 10 | about to / *bound to / on the verge of | • bound to — неизбежно, наверняка (в отличие от on the verge of + V-ing).`}]},
+
+{block:`g`, id:`g5`, type:`pair`, min:10, title:`Two-slot clause & verb builder`,
+ en:`Click the two chips below each sentence in the right order to complete both clauses.`,
+ sets:[{t:``, items:`
+If he ___ sunscreen at the beach yesterday, his shoulders ___ badly burnt now. | wouldn't be / had worn | 1,0 | Смешанный тип условных: условие в прошлом (had worn), результат в настоящем (wouldn't be).
+If she ___ fluent in Spanish, she ___ for the Madrid office last month. | were / would have been hired | 0,1 | Смешанный тип: постоянное свойство (were), нереальный результат в прошлом (would have been hired).
+___ she ___ strict boundaries at work, stress will spill over into her weekends. | sets / Unless | 1,0 | Unless + утвердительный глагол в Present Simple (= If she doesn't set).
+Take a printed copy of your boarding pass ___ your phone battery ___ at the gate. | in case / dies | 0,1 | In case + Present Simple («на случай, если разрядится»).
+We are going ahead with the outdoor workshop ___ the weather ___ tomorrow. | doesn't improve / even if | 1,0 | Even if + Present Simple («даже если не улучшится»).
+I'll lend you my noise-cancelling headphones ___ you ___ them before Monday. | provided that / return | 0,1 | Provided that + Present Simple («при условии, что вернешь»).
+My grandfather ___ a timber workshop, and every summer we ___ hours helping him. | would spend / used to own | 1,0 | Own — глагол состояния (только used to); spend — повторяющееся действие в прошлом (would).
+She ___ sign the lease when she suddenly ___ a key clause was missing. | was about to / realised | 0,1 | Was about to + V1 — собиралась вот-вот подписать, когда осознала (Past Simple).
+If only we ___ so much time arguing, we ___ the prototype on schedule. | could have finished / hadn't wasted | 1,0 | Сожаление о прошлом (If only + Past Perfect) + упущенная возможность (could have + V3).
+This is ___ the best strategy, and ___ consistently we apply it, the faster we grow. | by far / the more | 0,1 | Превосходная степень с by far + двойное сравнение (the more..., the faster...).`}]},
+
+{block:`g`, id:`g6`, type:`kw`, min:10, title:`Quick-fire key word transformations`,
+ en:`Complete the second sentence using the word given so that it has a similar meaning to the first.`,
+ sets:[{t:``, items:`
+People widely believe that deep sleep consolidates memory. | BELIEVED | It ___ deep sleep consolidates memory. | is widely believed that | Безличная пассивная конструкция: It is widely believed that...
+Economists expect that cashless payments will boost retail growth. | EXPECTED | Cashless payments ___ retail growth. | are expected to boost | Личная пассивная конструкция для будущего действия: are expected + to V1.
+We only survived the crisis because our accountant spotted the error. | FOR | Had ___ our accountant's vigilance, we wouldn't have survived the crisis. | it not been for | Инверсия 3-го типа: Had it not been for + существительное.
+Could you please close the door? | MIND | Would ___ the door? | you mind closing | Вежливая просьба: Would you mind + V-ing.
+We really should overhaul our outdated onboarding process. | TIME | It is high ___ our outdated onboarding process. | time we overhauled | Конструкция It is high time + подлежащее + Past Simple.
+After she had worked in Tokyo for five years, she spoke fluent Japanese. | HAVING | ___ in Tokyo for five years, she spoke fluent Japanese. | Having worked | Перфектное причастие (Having V3) для предшествующего действия.
+That is the senior editor I collaborated with on the anthology. | WHOM | That is the senior editor ___ collaborated on the anthology. | with whom I | Формальное придаточное с предлогом перед whom.
+I prefer working from home to commuting two hours every day. | RATHER | I ___ from home than commute two hours every day. | would rather work;'d rather work | Предпочтение: would rather + V1 ... than + V1.
+Although the weather was humid, the outdoor event went ahead. | DESPITE | ___ weather, the outdoor event went ahead. | Despite the humid | После Despite используется существительное/герундий без придаточного.
+"I wish I hadn't turned down that internship offer," he said. | REGRETTED | He said he ___ that internship offer. | regretted turning down;regretted having turned down | Regret + V-ing / having V3 в косвенной речи.`}]}
+
+];
+</script>
+
+<script>
+const tabsEl = document.getElementById('tabs');
+const panel = document.getElementById('panel');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtBold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const alts = a => a.split(';').map(x => x.trim()).filter(Boolean);
+const norm = s => String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?,\s]+$/, '').trim();
+const loose = s => norm(s).replace(/[.,!?;:"]/g, '').replace(/\s+/g, ' ').trim();
+
+DATA.forEach(ex => ex.sets.forEach(s => {
+  s.p = s.items.trim().split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split(/\s+\|\s+/));
+}));
+
+const cur = { block: 'v', ex: 0, set: 0 };
+const state = {};
+const exOf = b => DATA.filter(e => e.block === b);
+const byId = Object.fromEntries(DATA.map(e => [e.id, e]));
+const fmtMin = m => m >= 60 ? `about ${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `about ${m} min`;
+document.getElementById('tv').textContent = fmtMin(exOf('v').reduce((a, e) => a + e.min, 0));
+document.getElementById('tg').textContent = fmtMin(exOf('g').reduce((a, e) => a + e.min, 0));
+
+function textInput(k, ansStr, extraClass = '') {
+  const len = Math.max(...alts(ansStr).map(a => a.length));
+  return `<input type="text" class="${extraClass}" data-k="${k}" aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(10, len + 4)}ch">`;
+}
+
+function renderPairText(sentence, k, st) {
+  const slots = (st && Array.isArray(st.v)) ? st.v : [null, null];
+  const parts = sentence.split('___');
+  return parts.map((part, idx) => {
+    let html = fmtBold(part);
+    if (idx < 2) {
+      const ci = slots[idx];
+      html += `<button type="button" class="slot${ci !== null && ci !== undefined ? ' filled' : ''}" data-k="${k}" data-slot="${idx}">${idx + 1}: …</button>`;
+    }
+    return html;
+  }).join('');
+}
+
+function itemHTML(ex, s, it, k) {
+  const st = state[k];
+  let body = '';
+  switch (ex.type) {
+    case 'pair': {
+      const chips = it[1].split(' / ');
+      body = `<span class="txt"><span class="pair-sent">${renderPairText(it[0], k, st)}</span><span class="pair-bank">${chips.map((c, i) => `<button type="button" class="pchip" data-k="${k}" data-chip="${i}">${esc(c)}</button>`).join('')}</span></span>`;
+      break;
+    }
+    case 'tiles': {
+      const tiles = it[2].split(' / ');
+      const hasBlank = it[0].includes('___');
+      const zoneHTML = `<span class="tile-zone${hasBlank ? '' : ' block-zone'}" data-k="${k}"><span class="placeholder">click tiles below…</span></span>`;
+      const promptHTML = hasBlank ? it[0].split('___').map(fmtBold).join(zoneHTML) : `${fmtBold(it[0])}${zoneHTML}`;
+      body = `<span class="txt">${promptHTML}<span class="tile-bank">${tiles.map((t, i) => `<button type="button" class="tile" data-k="${k}" data-ti="${i}">${esc(t)}</button>`).join('')}</span></span>`;
+      break;
+    }
+    case 'odd': {
+      const opts = it[1].split(' / ');
+      body = `<span class="txt">${fmtBold(it[0])}<span class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-k="${k}" data-i="${i}">${esc(o.replace(/^\*/, ''))}</button>`).join('')}</span></span>`;
+      break;
+    }
+    case 'clue': {
+      body = `<span class="txt">${fmtBold(it[0])} ${textInput(k, it[1])}</span>`;
+      break;
+    }
+    case 'tf': {
+      body = `<span class="txt">${fmtBold(it[0])}<span class="opts"><button type="button" class="opt" data-k="${k}" data-i="T">Correct usage</button><button type="button" class="opt" data-k="${k}" data-i="F">Incorrect usage</button></span></span>`;
+      break;
+    }
+    case 'dd_story': {
+      body = `<span class="txt"><strong>${esc(it[0])}</strong> — check selected option in the text above</span>`;
+      break;
+    }
+    case 'spot': {
+      const segs = it[0].split(' / ');
+      body = `<span class="txt"><span class="chunks">${segs.map((sg, i) => `<button type="button" class="chunk" data-k="${k}" data-seg="${i}">${esc(sg.replace(/^\*/, ''))}</button>`).join('')}</span><span class="spot-box" data-k="${k}" style="display:none">Correction: ${textInput(k, it[1])}</span></span>`;
+      break;
+    }
+    case 'tick': {
+      const opts = it[1].split(' / ');
+      body = `<span class="txt">${fmtBold(it[0])}<span class="opts stack">${opts.map((o, i) => `<button type="button" class="opt" data-k="${k}" data-i="${i}"><span class="chk">✓</span><span>${esc(o.replace(/^\*/, ''))}</span></button>`).join('')}</span></span>`;
+      break;
+    }
+    case 'kw': {
+      body = `<span class="txt"><span class="orig">${esc(it[0])}</span><span class="kw">${esc(it[1])}</span><span class="stem">${it[2].split('___').map(esc).join(textInput(k, it[3]))}</span></span>`;
+      break;
+    }
+  }
+  return `<li data-k="${k}">${body}<span class="side"><button type="button" class="ans" data-k="${k}">Answer</button><span class="res" aria-live="polite"></span></span><div class="reveal" aria-live="polite"></div></li>`;
+}
+
+function renderStory(ex, s, si) {
+  if (!s.story) return '';
+  const html = s.story.replace(/\{\{(\d+)\}\}/g, (_, idxStr) => {
+    const idx = +idxStr;
+    const it = s.p[idx];
+    const k = `${ex.id}-${si}-${idx}`;
+    const opts = it[1].split(' / ').map(o => o.replace(/^\*/, ''));
+    return `<span class="story-num">${idx + 1}</span><select data-k="${k}" aria-label="Gap ${idx + 1}"><option value="">choose…</option>${opts.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+  });
+  return `<div class="story-box">${html}</div>`;
+}
+
+function syncPairUI(k) {
+  const [id, si, ii] = k.split('-');
+  const it = byId[id].sets[+si].p[+ii];
+  const chips = it[1].split(' / ');
+  const st = state[k] || (state[k] = { v: [null, null] });
+  if (!Array.isArray(st.v)) st.v = [null, null];
+  const li = panel.querySelector(`li[data-k="${k}"]`); if (!li) return;
+  li.querySelectorAll('.slot').forEach((btn, idx) => {
+    const ci = st.v[idx];
+    if (ci !== null && ci !== undefined) {
+      btn.textContent = `${idx + 1}: ${chips[ci]}`;
+      btn.classList.add('filled');
+    } else {
+      btn.textContent = `${idx + 1}: …`;
+      btn.classList.remove('filled');
+    }
+  });
+  li.querySelectorAll('.pchip').forEach((btn, idx) => {
+    btn.classList.toggle('used', st.v.includes(idx));
+  });
+}
+
+function syncTilesUI(k) {
+  const [id, si, ii] = k.split('-');
+  const it = byId[id].sets[+si].p[+ii];
+  const tiles = it[2].split(' / ');
+  const st = state[k] || (state[k] = { v: [] });
+  if (!Array.isArray(st.v)) st.v = [];
+  const li = panel.querySelector(`li[data-k="${k}"]`); if (!li) return;
+  const zone = li.querySelector('.tile-zone');
+  if (st.v.length === 0) {
+    zone.innerHTML = `<span class="placeholder">click tiles below…</span>`;
+  } else {
+    zone.innerHTML = st.v.map((ti, pos) => `<button type="button" class="ztile" data-k="${k}" data-pos="${pos}">${esc(tiles[ti])}</button>`).join('');
+  }
+  li.querySelectorAll('.tile').forEach((btn, idx) => {
+    btn.classList.toggle('used', st.v.includes(idx));
+  });
+}
+
+function syncSpotUI(k) {
+  const st = state[k];
+  const li = panel.querySelector(`li[data-k="${k}"]`); if (!li) return;
+  const seg = st && st.seg !== undefined ? st.seg : -1;
+  li.querySelectorAll('.chunk').forEach(b => {
+    b.classList.toggle('picked', +b.dataset.seg === seg);
+  });
+  const box = li.querySelector('.spot-box');
+  if (box) box.style.display = (seg >= 0 || (st && st.done)) ? 'block' : 'none';
+}
+
+function render() {
+  document.body.dataset.block = cur.block;
+  document.querySelectorAll('.blocks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.block === cur.block));
+  const list = exOf(cur.block);
+  tabsEl.innerHTML = list.map((e, i) => `<button class="tab" role="tab" aria-selected="${i === cur.ex}" data-i="${i}"><span class="n">${i + 1}</span>${esc(e.title)}</button>`).join('');
+  const ex = list[cur.ex], s = ex.sets[cur.set], si = cur.set;
+  const keys = s.p.map((_, i) => `${ex.id}-${si}-${i}`);
+  const isLastEx = cur.ex === list.length - 1;
+  panel.innerHTML = `
+  <section class="ex">
+    <div class="ex-head"><h2>${esc(ex.title)}</h2><span class="time">${fmtMin(ex.min)}</span></div>
+    <div class="instr"><p class="en">${esc(ex.en)}</p></div>
+    <div class="set-row">${s.t ? `<h3 class="set-title">${esc(s.t)}</h3>` : '<span></span>'}<span class="score" id="score"></span></div>
+    ${renderStory(ex, s, si)}
+    <ol class="items">${s.p.map((it, i) => itemHTML(ex, s, it, keys[i])).join('')}</ol>
+    <div class="nav">
+      <button type="button" class="prev" ${cur.ex === 0 ? 'disabled' : ''}>Back</button>
+      <button type="button" class="next primary" ${isLastEx ? 'disabled' : ''}>Next exercise</button>
+    </div>
+  </section>`;
+
+  keys.forEach(k => {
+    const st = state[k];
+    if (ex.type === 'pair') syncPairUI(k);
+    if (ex.type === 'tiles') syncTilesUI(k);
+    if (ex.type === 'spot') syncSpotUI(k);
+    if (!st) return;
+    const el = panel.querySelector(`[data-k="${k}"]:is(select,input)`);
+    if (el && st.v !== undefined && typeof st.v === 'string') el.value = st.v;
+    if (ex.type === 'odd' || ex.type === 'tf') {
+      if (st.v !== undefined) panel.querySelectorAll(`.opt[data-k="${k}"]`).forEach(b => b.classList.toggle('chosen', b.dataset.i === String(st.v)));
+    }
+    if (ex.type === 'tick' && Array.isArray(st.v)) {
+      panel.querySelectorAll(`.opt[data-k="${k}"]`).forEach(b => b.classList.toggle('chosen', st.v.includes(+b.dataset.i)));
+    }
+    if (st.done) check(k);
+  });
+  updateScore();
+}
+
+function check(k) {
+  const [id, si, ii] = k.split('-');
+  const ex = byId[id], it = ex.sets[+si].p[+ii];
+  const li = panel.querySelector(`li[data-k="${k}"]`); if (!li) return;
+  const st = state[k] || (state[k] = {}); st.done = true;
+  const res = li.querySelector('.res'), rev = li.querySelector('.reveal');
+  let ok = false;
+
+  if (ex.type === 'pair') {
+    const chips = it[1].split(' / ');
+    const [r0, r1] = it[2].split(',').map(Number);
+    const v = Array.isArray(st.v) ? st.v : [null, null];
+    ok = v[0] === r0 && v[1] === r1;
+    const slots = li.querySelectorAll('.slot');
+    slots[0].classList.toggle('ok', v[0] === r0);
+    slots[0].classList.toggle('bad', v[0] !== r0);
+    slots[1].classList.toggle('ok', v[1] === r1);
+    slots[1].classList.toggle('bad', v[1] !== r1);
+    const whyHTML = it[3] ? `<span class="why${ok ? ' ok-why' : ''}">${esc(it[3])}</span>` : '';
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = ok ? whyHTML : `<span class="key">1: ${esc(chips[r0])} &nbsp;|&nbsp; 2: ${esc(chips[r1])}</span>${whyHTML}`;
+  } else if (ex.type === 'tiles') {
+    const tiles = it[2].split(' / ');
+    const v = Array.isArray(st.v) ? st.v : [];
+    const built = v.map(idx => tiles[idx]).join(' ');
+    const ans = alts(it[1]);
+    ok = ans.some(a => loose(a) === loose(built));
+    const zone = li.querySelector('.tile-zone');
+    zone.classList.toggle('ok', ok);
+    zone.classList.toggle('bad', !ok);
+    const whyHTML = it[3] ? `<span class="why${ok ? ' ok-why' : ''}">${esc(it[3])}</span>` : '';
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = ok ? (ex.block === 'v' ? whyHTML : '') : `<span class="key">${esc(ans[0])}</span>${whyHTML}`;
+  } else if (ex.type === 'odd' || ex.type === 'tf') {
+    const isOdd = ex.type === 'odd';
+    const right = isOdd ? it[1].split(' / ').findIndex(o => o.startsWith('*')) : it[1];
+    const chosen = st.v === undefined ? (isOdd ? -1 : '') : (isOdd ? +st.v : st.v);
+    ok = chosen === right;
+    li.querySelectorAll('.opt').forEach(b => {
+      const val = isOdd ? +b.dataset.i : b.dataset.i;
+      b.classList.toggle('right', val === right);
+      b.classList.toggle('wrong', val === chosen && !ok);
+    });
+    const whyHTML = it[2] ? `<span class="why${ok ? ' ok-why' : ''}">${esc(it[2])}</span>` : '';
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = (ok && ex.block !== 'v') ? '' : whyHTML;
+  } else if (ex.type === 'dd_story') {
+    const opts = it[1].split(' / ');
+    const rightText = opts.find(o => o.startsWith('*')).replace(/^\*/, '');
+    const sel = panel.querySelector(`select[data-k="${k}"]`);
+    const val = sel ? sel.value : (st.v || '');
+    st.v = val;
+    ok = norm(val) === norm(rightText);
+    if (sel) { sel.classList.toggle('ok', ok); sel.classList.toggle('bad', !ok); }
+    const whyHTML = it[2] ? `<span class="why${ok ? ' ok-why' : ''}">${esc(it[2])}</span>` : '';
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = ok ? (ex.block === 'v' ? whyHTML : '') : `<span class="key">${esc(rightText)}</span>${whyHTML}`;
+  } else if (ex.type === 'spot') {
+    const segs = it[0].split(' / ');
+    const rightSeg = segs.findIndex(sg => sg.startsWith('*'));
+    const rightText = segs[rightSeg].replace(/^\*/, '');
+    const ans = alts(it[1]);
+    const fixOk = ans.some(a => norm(a) === norm(st.v));
+    const segOk = st.seg === rightSeg;
+    ok = segOk && fixOk;
+    syncSpotUI(k);
+    li.querySelectorAll('.chunk').forEach(b => {
+      const idx = +b.dataset.seg;
+      b.classList.toggle('right-chunk', idx === rightSeg && ok);
+      b.classList.toggle('picked', idx === rightSeg && !ok);
+    });
+    const inp = li.querySelector('input');
+    inp.classList.toggle('ok', fixOk);
+    inp.classList.toggle('bad', !fixOk);
+    const whyHTML = it[2] ? `<span class="why${ok ? ' ok-why' : ''}">${esc(it[2])}</span>` : '';
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = ok ? '' : `<span class="key">${esc(rightText)} → ${esc(ans[0])}</span>${whyHTML}`;
+  } else if (ex.type === 'tick') {
+    const opts = it[1].split(' / ');
+    const rightSet = opts.map((o, i) => o.startsWith('*') ? i : -1).filter(i => i >= 0);
+    const chosen = Array.isArray(st.v) ? [...st.v].sort((a, b) => a - b) : [];
+    ok = chosen.length === rightSet.length && chosen.every((v, i) => v === rightSet[i]);
+    li.querySelectorAll('.opt').forEach(b => {
+      const idx = +b.dataset.i;
+      const isRight = rightSet.includes(idx);
+      const isChosen = chosen.includes(idx);
+      b.classList.toggle('right', isRight);
+      b.classList.toggle('wrong', isChosen && !isRight);
+    });
+    const whyHTML = it[2] ? `<span class="why${ok ? ' ok-why' : ''}">${esc(it[2])}</span>` : '';
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = whyHTML;
+  } else if (ex.type === 'clue' || ex.type === 'kw') {
+    const ans = alts(ex.type === 'kw' ? it[3] : it[1]);
+    const why = ex.type === 'kw' ? it[4] : it[2];
+    ok = ans.some(a => norm(a) === norm(st.v));
+    const inp = li.querySelector('input');
+    inp.classList.toggle('ok', ok);
+    inp.classList.toggle('bad', !ok);
+    const whyHTML = why ? `<span class="why${ok ? ' ok-why' : ''}">${esc(why)}</span>` : '';
+    res.innerHTML = ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>';
+    rev.innerHTML = ok ? (ans.length > 1 ? `<span class="key">${esc(ans.join('  /  '))}</span>` : '') : `<span class="key">${esc(ans.join('  /  '))}</span>${whyHTML}`;
+  }
+  st.ok = ok;
+}
+
+function updateScore() {
+  const list = exOf(cur.block), ex = list[cur.ex], si = cur.set, s = ex.sets[si];
+  const el = document.getElementById('score'); if (!el) return;
+  let c = 0, d = 0;
+  s.p.forEach((_, i) => { const st = state[`${ex.id}-${si}-${i}`]; if (st?.done) { d++; if (st.ok) c++; } });
+  el.innerHTML = `Correct: <b>${c}</b> of ${s.p.length}${d ? `<button type="button" class="linkbtn" id="reset">Start this exercise again</button>` : ''}`;
+}
+
+function go(dir) {
+  const list = exOf(cur.block);
+  if (dir > 0 && cur.ex < list.length - 1) { cur.ex++; cur.set = 0; }
+  else if (dir < 0 && cur.ex > 0) { cur.ex--; cur.set = 0; }
+  render(); window.scrollTo({ top: 0 });
+}
+
+document.querySelector('.blocks').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.block === cur.block) return;
+  cur.block = b.dataset.block; cur.ex = 0; cur.set = 0; render();
+});
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  cur.ex = +b.dataset.i; cur.set = 0; render();
+});
+panel.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('.next')) return go(1);
+  if (t.closest('.prev')) return go(-1);
+  if (t.id === 'reset') {
+    const ex = exOf(cur.block)[cur.ex];
+    ex.sets[cur.set].p.forEach((_, i) => delete state[`${ex.id}-${cur.set}-${i}`]);
+    render(); return;
+  }
+
+  // Pair chips & slots
+  const pchip = t.closest('.pchip');
+  if (pchip) {
+    const k = pchip.dataset.k, ci = +pchip.dataset.chip;
+    const st = state[k] || (state[k] = { v: [null, null] });
+    if (!Array.isArray(st.v)) st.v = [null, null];
+    if (st.v[0] === null || st.v[0] === undefined) st.v[0] = ci;
+    else if (st.v[1] === null || st.v[1] === undefined) st.v[1] = ci;
+    syncPairUI(k);
+    if (st.done) { check(k); updateScore(); }
+    return;
+  }
+  const slot = t.closest('.slot');
+  if (slot) {
+    const k = slot.dataset.k, si = +slot.dataset.slot;
+    const st = state[k] || (state[k] = { v: [null, null] });
+    if (Array.isArray(st.v)) st.v[si] = null;
+    syncPairUI(k);
+    return;
+  }
+
+  // Tile builder
+  const tile = t.closest('.tile');
+  if (tile) {
+    const k = tile.dataset.k, ti = +tile.dataset.ti;
+    const st = state[k] || (state[k] = { v: [] });
+    if (!Array.isArray(st.v)) st.v = [];
+    if (!st.v.includes(ti)) st.v.push(ti);
+    syncTilesUI(k);
+    if (st.done) { check(k); updateScore(); }
+    return;
+  }
+  const ztile = t.closest('.ztile');
+  if (ztile) {
+    const k = ztile.dataset.k, pos = +ztile.dataset.pos;
+    const st = state[k];
+    if (st && Array.isArray(st.v)) st.v.splice(pos, 1);
+    syncTilesUI(k);
+    return;
+  }
+
+  // Spot error chunks
+  const chunk = t.closest('.chunk');
+  if (chunk) {
+    const k = chunk.dataset.k, seg = +chunk.dataset.seg;
+    const st = state[k] || (state[k] = {});
+    st.seg = seg;
+    syncSpotUI(k);
+    const inp = panel.querySelector(`input[data-k="${k}"]`);
+    if (inp) inp.focus();
+    return;
+  }
+
+  // Option buttons (odd / tf / tick)
+  const opt = t.closest('.opt');
+  if (opt) {
+    const k = opt.dataset.k, ex = byId[k.split('-')[0]];
+    const st = state[k] || (state[k] = {});
+    if (ex.type === 'tick') {
+      if (!Array.isArray(st.v)) st.v = [];
+      const idx = +opt.dataset.i;
+      const pos = st.v.indexOf(idx);
+      if (pos >= 0) st.v.splice(pos, 1); else st.v.push(idx);
+      opt.classList.toggle('chosen', pos < 0);
+    } else {
+      st.v = opt.dataset.i;
+      panel.querySelectorAll(`.opt[data-k="${k}"]`).forEach(b => b.classList.toggle('chosen', b === opt));
+    }
+    if (st.done) { check(k); updateScore(); }
+    return;
+  }
+
+  const ans = t.closest('.ans');
+  if (ans) { check(ans.dataset.k); updateScore(); }
+});
+
+const onInput = e => {
+  const k = e.target.dataset.k; if (!k) return;
+  const st = state[k] || (state[k] = {});
+  st.v = e.target.value;
+  if (e.target.matches('select') && st.done) { check(k); updateScore(); }
+};
+panel.addEventListener('input', onInput);
+panel.addEventListener('change', onInput);
+panel.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('input[data-k]')) { e.preventDefault(); check(e.target.dataset.k); updateScore(); }
+});
+
+render();
+</script>
+</body>
+</html>
