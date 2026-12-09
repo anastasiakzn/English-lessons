@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Vitaly · Translation Masterclass · 10 December 2026</title><style>
+        :root {
+            --primary: #312e81;
+            --primary-light: #4f46e5;
+            --accent: #059669;
+            --background: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #cbd5e1;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --error: #dc2626;
+            --error-bg: #fef2f2;
+            --nav-bg: #1e1b4b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.65;
+            padding-bottom: 70px;
+        }
+
+        nav {
+            background-color: var(--nav-bg);
+            color: #ffffff;
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 12px rgba(30, 27, 75, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.7px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .logo span {
+            background: var(--accent);
+            font-size: 0.72rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            width: 160px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            transition: width 0.35s ease;
+        }
+
+        .main-container {
+            max-width: 1040px;
+            margin: 28px auto;
+            padding: 0 20px;
+        }
+
+        .tab-container {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+        }
+
+        .tablinks {
+            padding: 12px 10px;
+            background: #f8fafc;
+            border: 1px solid transparent;
+            text-align: center;
+            color: var(--text);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .tablinks:hover {
+            background-color: #e2e8f0;
+        }
+
+        .tablinks.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(49, 46, 129, 0.28);
+        }
+
+        .tabcontent {
+            display: none;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 36px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            border: 1px solid var(--border);
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 26px;
+            background-color: var(--accent);
+            border-radius: 3px;
+        }
+
+        .instruction {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-bottom: 26px;
+            font-weight: 500;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .exercise-item {
+            margin-bottom: 22px;
+            background: #ffffff;
+            padding: 20px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: border-color 0.25s, background-color 0.25s;
+        }
+
+        .exercise-item.solved-item {
+            border-color: var(--success);
+            background-color: #fbfffd;
+        }
+
+        .ru-prompt {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1.03rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .grammar-tag {
+            display: inline-block;
+            background: #eef2ff;
+            color: #3730a3;
+            border: 1px solid #c7d2fe;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 6px;
+        }
+
+        .dir-badge {
+            display: inline-block;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.4px;
+        }
+
+        .contrast-pair {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .pair-row {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+        }
+
+        .pair-ru {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .pair-en {
+            font-size: 1.02rem;
+            line-height: 2;
+            color: #0f172a;
+        }
+
+        /* Dialogue Box */
+        .dialogue-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+
+        .dlg-line {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .dlg-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .speaker {
+            font-weight: 800;
+            color: var(--primary-light);
+            margin-right: 6px;
+        }
+
+        .dialogue-box .inline-input {
+            width: 340px;
+            max-width: 100%;
+        }
+
+        /* Draft Box for Error Audit */
+        .draft-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1.04rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .interactive-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .text-input {
+            flex: 1;
+            min-width: 240px;
+            padding: 11px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.96rem;
+            outline: none;
+            transition: all 0.25s;
+        }
+
+        .text-input:focus {
+            border-color: var(--primary-light);
+        }
+
+        .inline-input {
+            width: 240px;
+            max-width: 100%;
+            padding: 5px 10px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.97rem;
+            font-weight: 600;
+            outline: none;
+            display: inline-block;
+            margin: 0 4px;
+            transition: all 0.25s;
+        }
+
+        .inline-input:focus {
+            border-color: var(--primary-light);
+        }
+
+        .correct-input {
+            border-color: var(--success) !important;
+            background-color: var(--success-bg) !important;
+            color: #15803d !important;
+        }
+
+        .btn-action {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .btn-action:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #334155;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .ans-block {
+            display: none;
+            font-size: 0.94rem;
+            color: var(--primary);
+            margin-top: 12px;
+            padding: 12px 15px;
+            background: #eef2ff;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-light);
+            width: 100%;
+        }
+
+        .ans-block .ans-main {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .ans-block .ans-note {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.86rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* Tile Assembly */
+        .tile-builder {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .tile-dropzone {
+            min-height: 50px;
+            border: 2px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+            background: #ffffff;
+            transition: all 0.25s;
+        }
+
+        .tile-dropzone.correct-zone {
+            border-style: solid;
+            border-color: var(--success);
+            background-color: var(--success-bg);
+        }
+
+        .tile-bank {
+            min-height: 48px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .tile-chip {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s, background 0.15s;
+        }
+
+        .tile-chip:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+        }
+
+        .tile-dropzone .tile-chip {
+            background: #0f766e;
+        }
+
+        .tile-dropzone.correct-zone .tile-chip {
+            background: var(--success);
+        }
+
+        .tile-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Multiple Choice */
+        .quiz-options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 10px;
+        }
+
+        .quiz-option {
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-light);
+            background: #f8fafc;
+        }
+
+        .quiz-option.correct {
+            background-color: var(--success) !important;
+            color: #ffffff !important;
+            border-color: var(--success) !important;
+            font-weight: 600;
+        }
+
+        .quiz-option.incorrect {
+            background-color: var(--error) !important;
+            color: #ffffff !important;
+            border-color: var(--error) !important;
+        }
+
+        @media (max-width: 680px) {
+            .tabcontent { padding: 20px; }
+            .inline-input, .dialogue-box .inline-input { width: 100%; margin: 6px 0; }
+        }
+    
+textarea.text-input {width:100%; min-width:0; resize:vertical; min-height:66px; font-family:inherit; line-height:1.55;}
+.field-label {display:block; font-size:.84rem; font-weight:700; color:var(--text-secondary); margin:8px 0 5px;}
+.field-status {font-size:.82rem; color:var(--text-secondary); min-height:1.4em; margin:4px 0;}
+.field-status.ok {color:var(--success);}
+.field-status.review {color:#92400e;}
+.exercise-item .interactive-row {margin-top:5px;}
+.lesson-meta {color:var(--text-secondary); font-size:.88rem; margin:0 0 14px;}
+.help-note {font-size:.82rem; color:var(--text-secondary); margin:0 0 20px;}
+.manual-btn {margin-left:auto;}
+.answer-line {white-space:pre-wrap; margin:5px 0;}
+@media (max-width:680px){nav{position:static;padding:14px 18px}.main-container{padding:0 10px}.exercise-item{padding:14px}.manual-btn{margin-left:0}.tab-container{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+.fragment-line{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.fragment{border:1px solid var(--border);background:#f8fafc;color:var(--text);border-radius:8px;padding:8px 12px;font-size:1rem;cursor:pointer}.fragment.good{border-color:var(--success);background:var(--success-bg)}.fragment.bad{border-color:var(--error);background:var(--error-bg)}.match-select{width:100%;border:2px solid var(--border);border-radius:8px;padding:11px;background:white;color:var(--text);font-size:1rem}.match-select.correct-input{border-color:var(--success)}.short-answer{width:100%;min-height:42px;padding:10px 12px;border:2px solid var(--border);border-radius:8px;font-size:1rem}.context-stem{font-size:1.04rem;line-height:1.7;background:#f8fafc;padding:12px;border-radius:8px;margin:8px 0}.context-stem strong{color:var(--primary)}.match-bank{margin:0 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:7px}.match-bank div{background:#f8fafc;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:.88rem}.match-bank .used{opacity:.55;text-decoration:line-through}
+.tile-chip{border:0}.tile-dropzone,.tile-bank{margin:8px 0}</style></head><body>
+<nav><div class="logo">TRANSLATION MASTERCLASS · SET 3 <span>Inversion · Reporting Passive · Participle Clauses</span></div><div class="progress-wrap"><span id="score-text">0 / 80 solved</span><div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div></div></nav>
+<main class="main-container"><p class="lesson-meta">Vitaly · Thursday, 10 December 2026 · General English</p><div class="tab-container" id="tabs" role="tablist"></div><p class="help-note">Check each item individually. Use <strong>Answer</strong> for a model and explanation. For open answers, <strong>Accept alternative</strong> lets your teacher accept another valid translation.</p><div id="panels"></div></main>
+<script id="lesson-data" type="application/json">[{"title": "1. Missing Pieces", "instruction": "Translate only the missing part of the English sentence. Use the Russian meaning to choose the correct infinitive or reporting structure.", "tasks": [{"prompt": "Считается, что этот налог влияет на цены.", "stem": "This tax is believed ___ prices.", "answers": ["to influence"], "note": "Simple infinitive: одновременное действие; influence без on.", "kind": "gap"}, {"prompt": "Сообщают, что компания сейчас переходит на ИИ.", "stem": "The company is reported ___ AI.", "answers": ["to be switching to"], "note": "Continuous infinitive: процесс сейчас.", "kind": "gap"}, {"prompt": "Полагают, что ошибка вызвала финансовые потери.", "stem": "The error is thought ___ financial losses.", "answers": ["to have caused"], "note": "Perfect infinitive: действие предшествует сообщению.", "kind": "gap"}, {"prompt": "Сообщают, что запрет продлили.", "stem": "The prohibition is reported ___.", "answers": ["to have been extended"], "note": "Perfect passive infinitive: to have been + V3.", "kind": "gap"}, {"prompt": "Ожидается, что пациентов будут лечить здесь.", "stem": "The patients are expected ___ here.", "answers": ["to be treated"], "note": "Passive infinitive: to be + V3.", "kind": "gap"}, {"prompt": "Утверждают, что они уже нашли решение.", "stem": "It is claimed ___ a solution.", "answers": ["that they have already found", "that they already found"], "note": "It + reporting passive + that-clause.", "kind": "gap"}, {"prompt": "Считается, что сочетание факторов способствует снижению затрат.", "stem": "This combination of factors is believed ___ a reduction in costs.", "answers": ["to contribute to"], "note": "Contribute to + noun.", "kind": "gap"}, {"prompt": "Сообщают, что два сотрудника болеют.", "stem": "Two employees are reported ___.", "answers": ["to be ill"], "note": "Состояние: to be ill.", "kind": "gap"}, {"prompt": "Ожидается, что ИИ повысит скорость.", "stem": "AI is expected ___ the speed.", "answers": ["to increase", "to improve", "to raise"], "note": "Simple infinitive после expected может обозначать будущее.", "kind": "gap"}, {"prompt": "Говорят, что выдающийся хирург сейчас работает в этой стоматологической клинике.", "stem": "An outstanding surgeon is said ___ at this dental clinic at the moment.", "answers": ["to be working"], "note": "Continuous infinitive: to be working.", "kind": "gap"}]}, {"title": "2. Build the Inversion", "instruction": "Build the English translation from the tiles. Two extra tiles are distractors. Click a selected tile to return it to the bank.", "tasks": [{"prompt": "Никогда прежде я не видел такого безумия.", "parts": ["Never before", "have I", "seen", "such madness."], "decoys": ["I have", "saw"], "note": "Never before + auxiliary + subject + V3.", "kind": "tile", "bank": ["such madness.", "I have", "saw", "Never before", "seen", "have I"]}, {"prompt": "Только тогда мы поняли, что наши взгляды расходятся.", "parts": ["Only then", "did we", "realise", "that our views", "were at odds."], "decoys": ["we did", "realised"], "note": "Only then + did + subject + V1.", "kind": "tile", "bank": ["we did", "Only then", "realise", "realised", "were at odds.", "that our views", "did we"]}, {"prompt": "Нельзя ни при каких обстоятельствах откладывать обязательное обслуживание.", "parts": ["Under no circumstances", "should", "compulsory maintenance", "be put off."], "decoys": ["should be", "putting off."], "note": "Modal inversion + passive.", "kind": "tile", "bank": ["compulsory maintenance", "be put off.", "Under no circumstances", "putting off.", "should", "should be"]}, {"prompt": "Едва мы перешли на новую систему, как она вышла из строя.", "parts": ["Hardly", "had we", "switched to", "the new system", "when", "it failed."], "decoys": ["than", "we had"], "note": "Hardly ... when.", "kind": "tile", "bank": ["the new system", "had we", "switched to", "Hardly", "when", "we had", "it failed.", "than"]}, {"prompt": "Он не только поднял гантель, но и сделал это быстро.", "parts": ["Not only", "did he", "lift the dumbbell,", "but he also", "did it fast."], "decoys": ["lifted the dumbbell,", "he did"], "note": "Not only + did + V1; fast — наречие.", "kind": "tile", "bank": ["lifted the dumbbell,", "Not only", "did it fast.", "lift the dumbbell,", "did he", "he did", "but he also"]}, {"prompt": "Редко встречается столь убедительный аргумент.", "parts": ["Rarely", "do you", "hear", "such a persuasive", "argument."], "decoys": ["you do", "heard"], "note": "Rarely + auxiliary + subject.", "kind": "tile", "bank": ["Rarely", "hear", "heard", "such a persuasive", "argument.", "you do", "do you"]}, {"prompt": "Если бы не её терпение, мы бы потерпели неудачу.", "parts": ["Had it", "not been for", "her patience,", "we would have", "failed."], "decoys": ["If had it", "we would"], "note": "Had it not been for — условная инверсия.", "kind": "tile", "bank": ["not been for", "Had it", "we would", "If had it", "failed.", "we would have", "her patience,"]}, {"prompt": "Настолько возмутительным был ответ, что мы замолчали.", "parts": ["So outrageous", "was the reply", "that", "we fell silent."], "decoys": ["the reply was", "silently."], "note": "So + adjective + be + subject + that.", "kind": "tile", "bank": ["that", "was the reply", "So outrageous", "silently.", "we fell silent.", "the reply was"]}, {"prompt": "Если вам понадобится лекарство, позвоните мне.", "parts": ["Should you", "need any medicine,", "give me", "a call."], "decoys": ["You should", "to need any medicine,"], "note": "Should + subject + V1 — формальное условие.", "kind": "tile", "bank": ["You should", "Should you", "give me", "a call.", "to need any medicine,", "need any medicine,"]}, {"prompt": "Только после получения обратной связи я изменил своё мнение.", "parts": ["Only after", "receiving feedback", "did I", "change", "my mind."], "decoys": ["I did", "changed"], "note": "Инверсия в главной части после Only after.", "kind": "tile", "bank": ["my mind.", "change", "did I", "changed", "Only after", "receiving feedback", "I did"]}]}, {"title": "3. Match the Meaning", "instruction": "Match each English participle clause with its Russian equivalent. Use every option once. Pay attention to who performs the action and whether it is already completed.", "tasks": [{"prompt": "Having reviewed the content, …", "match": "Изучив содержание, …", "note": "Having + V3: действие завершилось раньше.", "kind": "match"}, {"prompt": "Being ill, …", "match": "Будучи больным, …", "note": "Being + adjective: состояние / причина.", "kind": "match"}, {"prompt": "Treated with respect, …", "match": "Когда к нему относятся с уважением, …", "note": "V3: пассивный оборот, здесь со значением условия или обстоятельства.", "kind": "match"}, {"prompt": "Having been excluded from the group, …", "match": "После того как его исключили из группы, …", "note": "Having been + V3: предшествующее пассивное действие.", "kind": "match"}, {"prompt": "Combining speed with accuracy, …", "match": "Сочетая скорость с точностью, …", "note": "V-ing: активное действие.", "kind": "match"}, {"prompt": "Having shared his feedback, …", "match": "Поделившись своей обратной связью, …", "note": "Having shared: завершённое активное действие.", "kind": "match"}, {"prompt": "Influenced by that persuasive speech, …", "match": "Под влиянием той убедительной речи, …", "note": "V3: пассивное значение; that — тот.", "kind": "match"}, {"prompt": "Having been given a lift home, …", "match": "После того как его подвезли домой, …", "note": "Having been given: предшествующее пассивное действие.", "kind": "match"}, {"prompt": "Not knowing the cause of the loss, …", "match": "Не зная причины потери, …", "note": "Not + V-ing: отрицательный причастный оборот.", "kind": "match"}, {"prompt": "Written in a hurry, …", "match": "Написанный в спешке, …", "note": "V3: пассивное значение.", "kind": "match"}]}, {"title": "4. Meaning Detective", "instruction": "Choose the translation that preserves the precise meaning. Focus on the time, the voice and the lexical nuances, not just individual words.", "tasks": [{"prompt": "The tax is believed to be influencing consumer behaviour.", "options": ["Считается, что этот налог уже повлиял на поведение потребителей.", "Считается, что этот налог сейчас влияет на поведение потребителей.", "Ожидается, что этот налог повлияет на поведение потребителей."], "correct": 1, "note": "to be influencing — действие в процессе."}, {"prompt": "Having been given persuasive feedback, the team revised its proposal.", "options": ["Получив убедительную обратную связь, команда пересмотрела своё предложение.", "Дав убедительную обратную связь, команда пересмотрела своё предложение.", "Команда дала обратную связь после пересмотра предложения."], "correct": 0, "note": "Having been given — команда получила, а не дала обратную связь."}, {"prompt": "Little did he know that his decision would cause such a loss.", "options": ["Мало кто знал, что его решение вызовет такие потери.", "Он прекрасно понимал, что его решение приведёт к таким потерям.", "Он и не подозревал, что его решение приведёт к такой потере."], "correct": 2, "note": "Little did he know — он и не подозревал."}, {"prompt": "The proposals are at odds with the resolution adopted yesterday.", "options": ["Предложения противоречат резолюции, принятой вчера.", "Предложения повышают шансы на принятие вчерашней резолюции.", "Предложения были приняты в качестве резолюции вчера."], "correct": 0, "note": "At odds with — противоречить; adopted yesterday — сокращённое определительное придаточное."}, {"prompt": "Формально говоря, это не обязательно, но я бы всё равно это сделал.", "options": ["Technically speaking, this is compulsory, but I would do it anyway.", "Technically speaking, this is not compulsory, but I would do it anyway.", "Indeed, this is not compulsory, so I would rather not do it."], "correct": 1, "note": "Technically speaking — формально говоря; compulsory — обязательный."}, {"prompt": "The content of that article was indeed outrageous.", "options": ["Автор той статьи действительно был разгневан.", "Содержание этой статьи было довольно убедительным.", "Содержание той статьи действительно было возмутительным."], "correct": 2, "note": "That — тот; indeed — действительно; outrageous — возмутительный."}, {"prompt": "Not only did she question the prohibition, but she also called for its removal.", "options": ["Она не только поставила запрет под сомнение, но и призвала его отменить.", "Только она поставила запрет под сомнение и призвала его отменить.", "Она поставила запрет под сомнение только после его отмены."], "correct": 0, "note": "Not only … but also — не только … но и."}, {"prompt": "The patient must have been ill for several days.", "options": ["Пациент должен болеть несколько дней.", "Пациент, должно быть, болел несколько дней.", "Пациенту следовало заболеть несколько дней назад."], "correct": 1, "note": "Must have been — вывод о прошлом, не обязанность."}, {"prompt": "Если бы только он не отложил визит в стоматологическую клинику!", "options": ["If only he did not put off his visit to the dental clinic!", "If only he would not put off his visit to the dental clinic!", "If only he had not put off his visit to the dental clinic!"], "correct": 2, "note": "If only + Past Perfect — сожаление о прошлом."}, {"prompt": "She is said to have been content with the outcome.", "options": ["Говорят, что она была довольна результатом.", "Говорят, что она будет довольна результатом.", "Говорят, что она изменила содержание отчёта."], "correct": 0, "note": "Content with — довольный; to have been — предшествующее состояние."}]}, {"title": "5. Spot & Fix", "instruction": "Each draft has ONE incorrect fragment. Click the fragment containing the error, then write the ENTIRE sentence correctly. Keep the original meaning.", "tasks": [{"prompt": "Каждый пациент подписал форму.", "fragments": ["Every patients", "signed", "the form."], "error": 0, "answers": ["Every patient signed the form."], "note": "Every + singular noun.", "kind": "repair"}, {"prompt": "Только тогда я осознал это.", "fragments": ["Only then", "I did realise", "this."], "error": 1, "answers": ["Only then did I realise this."], "note": "Only then требует инверсии.", "kind": "repair"}, {"prompt": "Сообщают, что налог повысили вчера.", "fragments": ["The tax", "is reported", "to be raised yesterday."], "error": 2, "answers": ["The tax is reported to have been raised yesterday.", "The tax is reported to have been increased yesterday."], "note": "Предшествующее пассивное действие.", "kind": "repair"}, {"prompt": "Изучив отчёт, она поделилась обратной связью.", "fragments": ["Having review the report,", "she shared", "her feedback."], "error": 0, "answers": ["Having reviewed the report, she shared her feedback."], "note": "Having + V3.", "kind": "repair"}, {"prompt": "Этот метод влияет на понимание.", "fragments": ["This method", "influences on", "comprehension."], "error": 1, "answers": ["This method influences comprehension."], "note": "Influence — переходный глагол без on.", "kind": "repair"}, {"prompt": "Он отложил визит в клинику.", "fragments": ["He put off", "to visit", "the clinic."], "error": 1, "answers": ["He put off visiting the clinic."], "note": "Put off + V-ing.", "kind": "repair"}, {"prompt": "Данные, обработанные ИИ, требуют проверки.", "fragments": ["The data", "processing by AI", "need checking."], "error": 1, "answers": ["The data processed by AI need checking."], "note": "V3: данные обработаны, а не обрабатывают.", "kind": "repair"}, {"prompt": "Это способствовало урегулированию спора об исключении участника.", "fragments": ["This contributed", "for the resolution", "of the dispute over a member’s exclusion."], "error": 1, "answers": ["This contributed to the resolution of the dispute over a member’s exclusion."], "note": "Contribute to; resolution of a dispute.", "kind": "repair"}, {"prompt": "Если бы мы раньше перешли на ИИ, сейчас мы бы работали быстрее.", "fragments": ["Had we switched to AI earlier,", "we would have worked", "faster now."], "error": 1, "answers": ["Had we switched to AI earlier, we would work faster now.", "Had we switched to AI earlier, we would be working faster now."], "note": "Mixed conditional: результат сейчас.", "kind": "repair"}, {"prompt": "Это решение проблемы действительно помогло.", "fragments": ["This solution of the problem", "did indeed", "help."], "error": 0, "answers": ["This solution to the problem did indeed help."], "note": "Solution to a problem; did indeed help — усиление.", "kind": "repair"}]}, {"title": "6. Lexical Switch", "instruction": "Translate only the highlighted phrase, not the whole sentence. The first five items are RU → EN; the last five are EN → RU. Use the context to choose the right word form.", "tasks": [{"prompt": "здоровая альтернатива жареной пище", "stem": "We need a ___.", "answers": ["healthy alternative to fried food"], "note": "Healthy — прилагательное; fried food — жареная пища.", "kind": "short", "direction": "RU → EN"}, {"prompt": "безумие / сумасшедший", "stem": "It is ___ to do that. / You must be ___ to agree.", "answers": ["madness / mad", "madness mad"], "note": "Madness — существительное, mad — прилагательное.", "kind": "short", "direction": "RU → EN"}, {"prompt": "поделиться этим с каждым сотрудником", "stem": "We should ___.", "answers": ["share this with every employee", "share it with every employee"], "note": "Share smth with smb; every + singular noun.", "kind": "short", "direction": "RU → EN"}, {"prompt": "вместо всех этих ограничений", "stem": "They proposed a new approach ___.", "answers": ["instead of all these restrictions"], "note": "Instead of + noun; all + plural noun.", "kind": "short", "direction": "RU → EN"}, {"prompt": "сокращение затрат на техническое обслуживание", "stem": "They expect a ___.", "answers": ["reduction in maintenance costs", "reduction in the costs of maintenance"], "note": "Reduction in costs.", "kind": "short", "direction": "RU → EN"}, {"prompt": "an inexplicable loss of speed", "stem": "The engineer reported an inexplicable loss of speed.", "answers": ["необъяснимая потеря скорости", "необъяснимое снижение скорости"], "note": "Loss — потеря; speed — скорость.", "kind": "short", "direction": "EN → RU"}, {"prompt": "technically possible but destructive", "stem": "The approach is technically possible but destructive.", "answers": ["технически возможно но разрушительно", "технически возможный но разрушительный", "технически осуществимый но разрушительный"], "note": "Technically — технически / формально; destructive — разрушительный.", "kind": "short", "direction": "EN → RU"}, {"prompt": "compulsory health checks for all employees", "stem": "The proposal mentions compulsory health checks for all employees.", "answers": ["обязательные медицинские осмотры для всех сотрудников", "обязательные медосмотры для всех сотрудников", "обязательные проверки здоровья для всех сотрудников"], "note": "Health — здоровье; health check — медицинский осмотр; compulsory — обязательный.", "kind": "short", "direction": "EN → RU"}, {"prompt": "a combination of patience and outstanding skills", "stem": "Her work requires a combination of patience and outstanding skills.", "answers": ["сочетание терпения и выдающихся навыков", "комбинация терпения и выдающихся навыков", "сочетание терпения и выдающихся умений"], "note": "Patience — терпение, outstanding — выдающийся.", "kind": "short", "direction": "EN → RU"}, {"prompt": "at odds with that resolution", "stem": "His views are at odds with that resolution.", "answers": ["противоречат той резолюции", "противоречат той резолюции совета", "не согласуются с той резолюцией", "расходятся с той резолюцией"], "note": "At odds with — противоречить, не согласовываться; that — тот.", "kind": "short", "direction": "EN → RU"}]}, {"title": "7. Keyword Transformation", "instruction": "Rewrite the English sentence using the given opening and the keyword without changing the keyword or the meaning. The Russian translation is provided as a meaning check. Type the entire new English sentence.", "tasks": [{"prompt": "People think that the new tax has caused financial losses.", "context": "Считается, что новый налог вызвал финансовые потери.", "cue": "Keyword: THOUGHT  |  Start: The new tax …", "answers": ["The new tax is thought to have caused financial losses."], "note": "Reporting passive + perfect infinitive: действие уже произошло.", "kind": "transform"}, {"prompt": "I realised how serious the problem was only then.", "context": "Только тогда я осознал, насколько серьёзной была проблема.", "cue": "Keyword: DID  |  Start: Only then …", "answers": ["Only then did I realise how serious the problem was.", "Only then did I realize how serious the problem was."], "note": "Only then + did + подлежащее + V1.", "kind": "transform"}, {"prompt": "After the team had reviewed the feedback, it changed the content.", "context": "Изучив обратную связь, команда изменила содержание.", "cue": "Keyword: HAVING  |  Start: Having …", "answers": ["Having reviewed the feedback, the team changed the content."], "note": "Having + V3: предшествующее активное действие.", "kind": "transform"}, {"prompt": "People report that the clinic is treating more patients.", "context": "Сообщают, что клиника сейчас лечит больше пациентов.", "cue": "Keyword: REPORTED  |  Start: The clinic …", "answers": ["The clinic is reported to be treating more patients."], "note": "Continuous infinitive: to be + V-ing.", "kind": "transform"}, {"prompt": "You must never share this content with anyone.", "context": "Ни при каких обстоятельствах нельзя делиться этим контентом с кем-либо.", "cue": "Keyword: CIRCUMSTANCES  |  Start: Under …", "answers": ["Under no circumstances must you share this content with anyone."], "note": "Отрицательное обстоятельство в начале + модальный глагол перед подлежащим.", "kind": "transform"}, {"prompt": "Because she had been given a lift, she arrived on time.", "context": "Поскольку её подвезли, она приехала вовремя.", "cue": "Keyword: BEEN  |  Start: Having …", "answers": ["Having been given a lift, she arrived on time."], "note": "Having been + V3: предшествующее пассивное действие.", "kind": "transform"}, {"prompt": "People expect the authorities to lift the prohibition soon.", "context": "Ожидается, что запрет скоро снимут.", "cue": "Keyword: EXPECTED  |  Start: The prohibition …", "answers": ["The prohibition is expected to be lifted soon."], "note": "Reporting passive + passive infinitive: to be lifted.", "kind": "transform"}, {"prompt": "If we had switched to AI earlier, we would have saved time.", "context": "Если бы мы раньше перешли на ИИ, мы бы сэкономили время.", "cue": "Keyword: HAD  |  Start: Had …", "answers": ["Had we switched to AI earlier, we would have saved time."], "note": "Had + subject + V3 вместо If + Past Perfect.", "kind": "transform"}, {"prompt": "The report was written in a hurry and contained errors.", "context": "Написанный в спешке отчёт содержал ошибки.", "cue": "Keyword: WRITTEN  |  Start: Written …", "answers": ["Written in a hurry, the report contained errors."], "note": "V3 в пассивном причастном обороте; подлежащее — the report.", "kind": "transform"}, {"prompt": "The reply was so persuasive that everyone agreed.", "context": "Настолько убедительным был ответ, что все согласились.", "cue": "Keyword: SO  |  Start: So …", "answers": ["So persuasive was the reply that everyone agreed."], "note": "So + adjective + be + subject + that-clause.", "kind": "transform"}]}, {"title": "8. Bilingual Dialogues", "instruction": "Read line A for context. Write the full translation of the short reply B in the indicated direction. Items alternate between Russian → English and English → Russian. Each written answer is checked automatically.", "tasks": [{"prompt": "B: Я болел.", "context": "A: Why did you cancel the appointment?", "direction": "RU → EN", "answers": ["I was ill.", "I was sick."], "note": "Be ill — болеть.", "kind": "dialogue"}, {"prompt": "B: Their views are at odds.", "context": "A: Do the experts agree?", "direction": "EN → RU", "answers": ["Их взгляды расходятся.", "Их взгляды противоречат друг другу.", "Их мнения расходятся.", "Они расходятся во взглядах."], "note": "At odds — расходиться во взглядах.", "kind": "dialogue"}, {"prompt": "B: Только тогда я заметил потерю.", "context": "A: When did you notice the loss?", "direction": "RU → EN", "answers": ["Only then did I notice the loss."], "note": "Only then + did + S + V1.", "kind": "dialogue"}, {"prompt": "B: It is said to have caused a delay.", "context": "A: What happened after the update?", "direction": "EN → RU", "answers": ["Говорят, что это вызвало задержку.", "Говорят, что обновление вызвало задержку.", "Говорят, что оно вызвало задержку.", "Сообщают, что это вызвало задержку.", "Говорят, что это привело к задержке.", "Говорят, что обновление привело к задержке."], "note": "To have caused — действие произошло ранее.", "kind": "dialogue"}, {"prompt": "B: Она подвезла меня.", "context": "A: How did you get home?", "direction": "RU → EN", "answers": ["She gave me a lift.", "She gave me a lift home."], "note": "Give someone a lift — подвезти.", "kind": "dialogue"}, {"prompt": "B: Having received feedback, he found a better solution.", "context": "A: Why did he change the proposal?", "direction": "EN → RU", "answers": ["Получив обратную связь, он нашёл лучшее решение.", "Получив обратную связь, он нашёл более удачное решение.", "Получив обратную связь, он нашёл более подходящее решение.", "Получив обратную связь, он нашёл решение получше.", "После получения обратной связи он нашёл лучшее решение."], "note": "Having received — предшествующее активное действие.", "kind": "dialogue"}, {"prompt": "B: Нет, присутствие обязательно.", "context": "A: Is attendance optional?", "direction": "RU → EN", "answers": ["No, attendance is compulsory.", "No, attendance is mandatory."], "note": "Compulsory — обязательный.", "kind": "dialogue"}, {"prompt": "B: It is believed to have been damaged during maintenance.", "context": "A: Was the equipment checked?", "direction": "EN → RU", "answers": ["Считается, что его повредили во время обслуживания.", "Считается, что оборудование было повреждено во время обслуживания.", "Считается, что оно было повреждено во время обслуживания.", "Полагают, что его повредили во время обслуживания.", "Считается, что оборудование повредили во время технического обслуживания.", "Считается, что оборудование повредили во время обслуживания."], "note": "Perfect passive infinitive: to have been + V3.", "kind": "dialogue"}, {"prompt": "B: Нет, мы перешли на ИИ.", "context": "A: Do you still use the old system?", "direction": "RU → EN", "answers": ["No, we switched to AI.", "No, we have switched to AI.", "No, we’ve switched to AI."], "note": "Switch to — перейти на.", "kind": "dialogue"}, {"prompt": "B: Not once did she remain silent.", "context": "A: Did she express her opinion?", "direction": "EN → RU", "answers": ["Она ни разу не промолчала.", "Она ни разу не осталась безмолвной.", "Она ни разу не хранила молчание."], "note": "Not once — ни разу; инверсия did + S + V1.", "kind": "dialogue"}]}]</script>
+<script>
+'use strict';
+const sections=JSON.parse(document.getElementById('lesson-data').textContent);
+const solved=new Set();
+const total=sections.reduce((s,x)=>s+x.tasks.length,0);
+const tabs=document.getElementById('tabs'), panels=document.getElementById('panels');
+function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;}
+function button(label,cls,action){const b=el('button',cls,label);b.type='button';b.addEventListener('click',action);return b;}
+function norm(s){return s.toLowerCase().replace(/ё/g,'е').replace(/[’‘`]/g,"'").replace(/\b(realiz)(e|ed|es|ing)\b/g,'realis$2').replace(/\bbehavior\b/g,'behaviour').replace(/\bbehaviors\b/g,'behaviours').replace(/\b(can)not\b/g,'can not').replace(/\b(won't)\b/g,'will not').replace(/\b(can't)\b/g,'can not').replace(/\b(\w+)n't\b/g,'$1 not').replace(/\b(i)'m\b/g,'$1 am').replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/\b(i|you|we|they)'ve\b/g,'$1 have').replace(/\b(i|you|he|she|it|we|they)'ll\b/g,'$1 will').replace(/[.,!?;:—–()«»"-]/g,' ').replace(/\s+/g,' ').trim();}
+function match(value,answers){return answers.some(a=>norm(a)===norm(value));}
+function mark(item,id,ok){if(ok)solved.add(id);else solved.delete(id);item.classList.toggle('solved-item',ok);document.getElementById('score-text').textContent=`${solved.size} / ${total} solved`;document.getElementById('progress-fill').style.width=`${100*solved.size/total}%`;}
+function showTab(index){[...tabs.children].forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-selected',String(i===index));});[...panels.children].forEach((p,i)=>{p.style.display=i===index?'block':'none';});}
+function toggleReveal(ans,reveal){ans.style.display='block';reveal.textContent='Hide answer';reveal.setAttribute('aria-expanded','true');}
+function shortInput(item,id,task,ans,reveal,ready=()=>true){
+ const input=el(['repair','dialogue'].includes(task.kind)?'textarea':'input',['repair','dialogue'].includes(task.kind)?'text-input':'short-answer');if(['repair','dialogue'].includes(task.kind)){input.rows=2;}else{input.type='text';}input.placeholder=task.kind==='repair'?'Write the entire corrected sentence…':task.kind==='dialogue'?(task.direction==='EN → RU'?'Напишите полный перевод реплики…':'Type the full translation of reply B…'):task.direction==='EN → RU'?'Введите перевод фразы…':'Type only the missing or corrected phrase…';input.spellcheck=false;input.autocomplete='off';
+ const status=el('div','field-status');status.setAttribute('aria-live','polite');let manual=false;
+ function update(check=false){const ok=ready()&&(match(input.value,task.answers)||manual);input.classList.toggle('correct-input',ok);mark(item,id,ok);status.className='field-status'+(ok?' ok':check?' review':'');status.textContent=ok?'✓ Correct':check?(!ready()?'Select the incorrect fragment first.':!input.value.trim()?(task.kind==='repair'?'Enter the entire sentence first.':'Enter a phrase first.'):'Not an exact match. Compare with the model.') : '';}
+ input.addEventListener('input',()=>{manual=false;update();});const row=el('div','interactive-row');row.append(button('Check','btn-secondary',()=>update(true)),button('Accept alternative','btn-secondary manual-btn',()=>{if(input.value.trim()&&ready()){manual=!manual;update(true);}}),reveal);item.append(input,row,status);ans.append(el('div','ans-main',task.answers[0]));if(task.answers.length>1)ans.append(el('div','ans-note','Also accepted: '+task.answers.slice(1).join(' / ')));return {input,update};
+}
+sections.forEach((section,si)=>{
+ const panel=el('section','tabcontent');panel.id=`ex${si+1}`;panel.setAttribute('role','tabpanel');panels.append(panel);
+ const tab=button(section.title,'tablinks',()=>showTab(si));tab.setAttribute('role','tab');tab.setAttribute('aria-controls',panel.id);tabs.append(tab);
+ panel.append(el('h2','',section.title),el('div','instruction',section.instruction));
+ const matches=section.tasks.filter(t=>t.kind==='match').map(t=>t.match);const matchingOrder=matches.map((_,i)=>i).sort((a,b)=>((a*7+3)%11)-((b*7+3)%11));const matchingSelects=[];
+ section.tasks.forEach((task,ti)=>{
+  const id=`t${si+1}-${ti+1}`, item=el('article','exercise-item');item.dataset.taskId=id;panel.append(item);
+  item.append(el('div','ru-prompt',`${ti+1}. ${task.prompt}`));
+  if(task.kind==='transform'&&task.context)item.append(el('div','context-stem',task.context));
+  if(task.cue){item.append(el('div',si===4?'draft-box':'grammar-tag',(si===4?'EN Draft: ':'')+task.cue));}
+  const ans=el('div','ans-block');ans.id=`answer-${id}`;
+  const reveal=button('Answer','btn-action',()=>{const open=ans.style.display==='block';ans.style.display=open?'none':'block';reveal.textContent=open?'Answer':'Hide answer';reveal.setAttribute('aria-expanded',String(!open));});reveal.setAttribute('aria-controls',ans.id);reveal.setAttribute('aria-expanded','false');
+  if(task.kind==='gap'||task.kind==='short'){
+   if(task.direction)item.append(el('span','dir-badge',task.direction));
+   const context=el('div','context-stem');if(task.direction==='EN → RU'){const k=task.stem.indexOf(task.prompt);if(k>=0){context.append(document.createTextNode(task.stem.slice(0,k)),el('strong','',task.prompt),document.createTextNode(task.stem.slice(k+task.prompt.length)));}else context.textContent=task.stem;}else context.textContent=task.stem;item.append(context);shortInput(item,id,task,ans,reveal);
+  }else if(task.kind==='tile'){
+   const zone=el('div','tile-dropzone'),bank=el('div','tile-bank'),status=el('div','field-status');zone.setAttribute('aria-label','Your sentence');bank.setAttribute('aria-label','Available tiles');const tiles=[];
+   function check(explicit=false){const built=[...zone.children].map(c=>c.textContent);const ok=built.length===task.parts.length&&built.every((v,i)=>v===task.parts[i]);zone.classList.toggle('correct-zone',ok);mark(item,id,ok);status.textContent=ok?'✓ Correct':explicit?'Not quite. Check the word order and extra tiles.':'';}
+   task.bank.forEach(t=>{const b=button(t,'tile-chip',()=>{(b.parentNode===bank?zone:bank).append(b);check();});tiles.push(b);bank.append(b);});const row=el('div','interactive-row');row.append(button('Check','btn-secondary',()=>check(true)),button('Reset','btn-secondary',()=>{tiles.forEach(b=>bank.append(b));check();}),reveal);item.append(zone,bank,row,status);ans.append(el('div','ans-main',task.parts.join(' ')));
+  }else if(task.kind==='match'){
+   const select=el('select','match-select'),status=el('div','field-status');const blank=el('option','','Choose a Russian equivalent…');blank.value='';select.append(blank);matchingOrder.forEach((idx,i)=>{const o=el('option','',String.fromCharCode(65+i)+') '+matches[idx]);o.value=String(idx);select.append(o);});matchingSelects.push(select);
+   select.addEventListener('change',()=>{const ok=select.value!==''&&Number(select.value)===ti;select.classList.toggle('correct-input',ok);mark(item,id,ok);status.textContent=select.value===''?'':ok?'✓ Correct':'Try again.';status.className='field-status'+(ok?' ok':select.value!==''?' review':'');});item.append(select,status);const row=el('div','interactive-row');row.append(reveal);item.append(row);ans.append(el('div','ans-main',task.match));
+  }else if(task.kind==='repair'){
+   const line=el('div','fragment-line');let chosen=-1;let ctrl;task.fragments.forEach((fragment,i)=>{const b=button(fragment,'fragment',()=>{chosen=i;[...line.children].forEach(x=>x.classList.remove('good','bad'));b.classList.add(i===task.error?'good':'bad');pickStatus.textContent=i===task.error?'✓ Error located. Now write the entire corrected sentence.':'This fragment is fine. Try another.';ctrl.update();if(i===task.error)ctrl.input.focus();});line.append(b);});const pickStatus=el('div','field-status');item.append(line,pickStatus);ctrl=shortInput(item,id,task,ans,reveal,()=>chosen===task.error);
+  }else if(task.kind==='dialogue'){
+   item.insertBefore(el('div','context-stem',task.context),item.firstChild);
+   item.append(el('span','dir-badge',task.direction));
+   shortInput(item,id,task,ans,reveal);
+  }else if(task.options){
+   const grid=el('div','quiz-options-grid');item.append(grid);task.options.forEach((opt,i)=>{
+    const b=button(`${String.fromCharCode(65+i)}) ${opt}`,'quiz-option',()=>{[...grid.children].forEach(x=>x.classList.remove('correct','incorrect'));b.classList.add(i===task.correct?'correct':'incorrect');mark(item,id,i===task.correct);if(i===task.correct){ans.style.display='block';reveal.textContent='Hide answer';reveal.setAttribute('aria-expanded','true');}});grid.append(b);
+   });ans.append(el('div','ans-main',`${String.fromCharCode(65+task.correct)}) ${task.options[task.correct]}`));
+   item.append(el('div','interactive-row'));item.lastChild.append(reveal);
+  }else{
+   const fields=task.fields||[{label:task.kind==='transform'?'Your transformed sentence':'Your translation',answers:task.answers}];
+   const controls=[];
+   function refresh(){mark(item,id,controls.every(c=>c.auto||c.manual));}
+   fields.forEach((field,fi)=>{
+    const label=el('label','field-label',field.label);const area=el('textarea','text-input');area.id=`input-${id}-${fi}`;label.htmlFor=area.id;area.rows=si===5?3:2;area.placeholder=task.kind==='transform'?'Rewrite using the given opening…':task.cue==='EN → RU'?'Напишите перевод…':'Type your translation…';area.spellcheck=false;area.autocomplete='off';
+    const status=el('div','field-status');status.setAttribute('aria-live','polite');
+    const c={auto:false,manual:false,area,status};controls.push(c);
+    function update(check=false){c.auto=match(area.value,field.answers);area.classList.toggle('correct-input',c.auto||c.manual);status.className='field-status'+((c.auto||c.manual)?' ok':check&&area.value.trim()?' review':'');status.textContent=c.auto?'✓ Matches an accepted translation.':c.manual?'✓ Alternative accepted.':check?(area.value.trim()?'Not an exact match. Compare with the model; another translation may be valid.':'Enter a translation first.') : '';refresh();}
+    area.addEventListener('input',()=>{c.manual=false;update();});
+    const row=el('div','interactive-row');row.append(button('Check','btn-secondary',()=>update(true)),button('Accept alternative','btn-secondary manual-btn',()=>{if(area.value.trim()){c.manual=!c.manual;update(true);}}));
+    item.append(label,area,row,status);
+    ans.append(el('div','ans-main answer-line',(task.fields?(fi===0?'A) ':'B) '):'')+field.answers[0]));
+    if(field.answers.length>1)ans.append(el('div','ans-note answer-line','Also accepted: '+field.answers.slice(1).join(' / ')));
+   });const action=el('div','interactive-row');action.append(reveal);item.append(action);
+  }
+  ans.append(el('div','ans-note',task.note));item.append(ans);
+ });
+});
+showTab(0);
+</script></body></html>
