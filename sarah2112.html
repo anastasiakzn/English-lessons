@@ -1,0 +1,781 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Sarah — 21 December 2026 · IELTS Academic</title><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/><style>
+  /* Layout: one column of tabbed panels; each panel = lead line + stacked cards. Neva granite palette. */
+  :root{
+    color-scheme: light;
+    --paper:#F2F4F5; --card:#FFFFFF; --ink:#1B2529; --soft:#566469;
+    --line:#D9E0E2; --chip:#E8EEF0;
+    --neva:#1E5A66; --neva-2:#4F7E88; --brick:#A5482F;
+    --good:#23703E; --good-bg:#E6F3EA; --bad:#B03A2E; --bad-bg:#FBEAE7;
+    --f-disp:"Newsreader", Georgia, "Times New Roman", serif;
+    --f-body:"Manrope", -apple-system, "Segoe UI", sans-serif;
+    --r:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --paper:#131A1D; --card:#1B2428; --ink:#E6EDEF; --soft:#A2B1B5;
+      --line:#2E3B40; --chip:#233034;
+      --neva:#8CC7D2; --neva-2:#6FA3AD; --brick:#EE9A80;
+      --good:#7FD49A; --good-bg:#1A2E22; --bad:#F29A8F; --bad-bg:#352120;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --paper:#131A1D; --card:#1B2428; --ink:#E6EDEF; --soft:#A2B1B5;
+    --line:#2E3B40; --chip:#233034;
+    --neva:#8CC7D2; --neva-2:#6FA3AD; --brick:#EE9A80;
+    --good:#7FD49A; --good-bg:#1A2E22; --bad:#F29A8F; --bad-bg:#352120;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;}
+  .wrap{max-width:900px; margin:0 auto; padding-inline:16px; padding-block:22px 56px;}
+
+  header.top{display:flex; flex-direction:column; gap:4px; margin-bottom:18px;}
+  .eyebrow{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--neva-2); font-weight:800;}
+  h1{font-family:var(--f-disp); font-weight:600; font-size:clamp(26px,5vw,36px); margin:0; line-height:1.1; text-wrap:balance;}
+  .meta{font-size:13.5px; color:var(--soft);}
+
+  nav.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:22px; border-bottom:1px solid var(--line); padding-bottom:12px;}
+  .tab{font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer; padding:8px 15px; border-radius:999px; border:none; background:var(--chip); color:var(--soft);}
+  .tab[aria-selected="true"]{background:var(--neva); color:var(--paper);}
+  button:focus-visible,input:focus-visible,select:focus-visible,.vc:focus-visible{outline:2px solid var(--brick); outline-offset:2px;}
+
+  .lead{font-size:15.5px; color:var(--soft); margin:0 0 16px;}
+  .ielts{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--brick); border:1.5px solid var(--brick); border-radius:6px; padding:1px 7px; margin-right:6px; vertical-align:1px;}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; margin-bottom:16px;}
+  .card h3{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--neva-2); margin:0 0 12px; font-weight:800; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .card h3 em{font-style:italic; text-transform:none; letter-spacing:0;}
+  .instr{font-size:14.5px; color:var(--soft); margin:-4px 0 14px;}
+
+  .ru{display:none; font-style:italic; color:var(--neva-2); font-size:14.5px;}
+  .ruopen .ru{display:block;}
+
+  .mini{font-family:inherit; font-size:10.5px; font-weight:800; letter-spacing:.08em; padding:4px 10px; border-radius:999px; cursor:pointer; background:transparent; color:var(--brick); border:1.2px solid var(--brick); white-space:nowrap; vertical-align:middle;}
+  .mini.on{background:var(--brick); color:var(--paper);}
+  .say{color:var(--neva-2); border-color:var(--neva-2); padding:4px 9px;}
+
+  /* warm-up */
+  .qs{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; counter-reset:w;}
+  .qs li{counter-increment:w; display:flex; gap:10px; align-items:flex-start;}
+  .qs li::before{content:counter(w); flex:0 0 auto; width:24px; height:24px; margin-top:3px; display:grid; place-items:center; border-radius:50%; background:var(--chip); color:var(--neva); font-size:12px; font-weight:800;}
+  .qs .q{font-family:var(--f-disp); font-size:19px;}
+  .model{display:grid; grid-template-columns:1fr; gap:10px;}
+  .model .row{background:var(--chip); border-radius:10px; padding:11px 14px;}
+  .model .lab{font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;}
+  .model .lab.w{color:var(--bad);} .model .lab.g{color:var(--good);}
+  .model .t{font-family:var(--f-disp); font-size:17px;}
+
+  /* grammar theory */
+  .use{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  .use li{background:var(--chip); border-radius:11px; padding:12px 15px;}
+  .use .name{font-weight:800; color:var(--neva);}
+  .use .ind{display:block; font-size:13.5px; color:var(--soft); margin-top:3px;}
+  .use .eg{display:block; font-family:var(--f-disp); font-size:16.5px; margin-top:4px;}
+  .sc{display:flex; flex-direction:column; gap:15px;}
+  .scg{border-left:3px solid var(--neva-2); padding-left:13px;}
+  .scg .sign{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--neva-2); font-weight:800; margin-bottom:6px;}
+  .scg .row{display:flex; gap:12px; flex-wrap:wrap; align-items:baseline; padding:5px 0; border-bottom:1px dashed var(--line);}
+  .scg .row:last-child{border-bottom:none;}
+  .scg .form{min-width:min(250px,100%); font-weight:800; color:var(--neva); font-size:15.5px;}
+  .scg .eg{font-family:var(--f-disp); font-size:16px;}
+  .note{margin-top:13px; background:var(--chip); border-radius:10px; padding:11px 14px; font-size:14.5px; color:var(--soft);}
+  .note b{color:var(--neva);}
+  .spell{width:100%; border-collapse:collapse; font-size:15px;}
+  .spell td,.spell th{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top;}
+  .spell th{font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--neva-2);}
+  .spell td:last-child{font-family:var(--f-disp); font-size:16px;}
+  .tscroll{overflow-x:auto;}
+
+  /* exercise items */
+  ol.items{list-style:none; counter-reset:q; margin:0; padding:0; display:flex; flex-direction:column; gap:14px;}
+  ol.items > li{counter-increment:q; display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap;}
+  ol.items > li::before{content:counter(q); flex:0 0 auto; width:24px; height:24px; margin-top:4px; display:grid; place-items:center; border-radius:50%; background:var(--chip); color:var(--neva); font-size:12px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .qbody{flex:1 1 240px; min-width:0;}
+  .qtext{font-size:16px;}
+  .btns{display:flex; gap:6px; flex:0 0 auto; margin-top:3px; flex-wrap:wrap;}
+  input.gap{font-family:inherit; font-size:15px; width:150px; max-width:100%; padding:4px 9px; border-radius:7px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink);}
+  input.gap.wide{width:100%; margin-top:6px;}
+  .chk{font-family:inherit; font-size:11px; font-weight:800; letter-spacing:.06em; cursor:pointer; padding:5px 12px; border-radius:999px; background:var(--neva); color:var(--paper); border:1.5px solid var(--neva);}
+  .ans{font-family:inherit; font-size:11px; font-weight:800; letter-spacing:.06em; cursor:pointer; padding:5px 12px; border-radius:999px; background:transparent; color:var(--neva); border:1.5px solid var(--neva);}
+  .opts{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;}
+  .opts button{font-family:inherit; font-size:14.5px; font-weight:700; cursor:pointer; padding:5px 14px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); text-align:left;}
+  .opts button.pick-ok{background:var(--good); border-color:var(--good); color:var(--paper);}
+  .opts button.pick-no{background:var(--bad); border-color:var(--bad); color:var(--paper);}
+  .fb{display:none; margin-top:7px; border-radius:9px; padding:9px 11px; font-size:14.5px; line-height:1.5;}
+  li.done .fb{display:block;}
+  .fb.ok{background:var(--good-bg);} .fb.no{background:var(--bad-bg);} .fb.show{background:var(--chip);}
+  .fb .right{font-weight:800; display:block; margin-bottom:3px;}
+  .fb.ok .right{color:var(--good);} .fb.no .right{color:var(--bad);} .fb.show .right{color:var(--neva);}
+  .fb .rurow{margin-top:6px; display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap;}
+  li.okrow input.gap{border-color:var(--good);} li.norow input.gap{border-color:var(--bad);}
+  .exfoot{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .copy{font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:7px 14px; border-radius:999px; border:1.5px solid var(--neva); background:transparent; color:var(--neva);}
+  .cmsg{font-size:13px; color:var(--soft);} .cmsg.ok{color:var(--good); font-weight:700;}
+
+  /* listening */
+  .player{display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:var(--chip); border-radius:12px; padding:12px 14px; margin-bottom:14px;}
+  .pbtn{font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; padding:8px 16px; border-radius:999px; border:none; background:var(--neva); color:var(--paper);}
+  .pbtn.sec{background:transparent; color:var(--neva); border:1.5px solid var(--neva);}
+  .player select{font-family:inherit; font-size:14px; padding:6px 8px; border-radius:8px; border:1.5px solid var(--line); background:var(--card); color:var(--ink);}
+  .pstat{font-size:13px; color:var(--soft);}
+  .form{border:1.5px solid var(--line); border-radius:12px; overflow:hidden;}
+  .form .fh{background:var(--neva); color:var(--paper); padding:10px 14px; font-weight:800; letter-spacing:.04em;}
+  .tr-box{display:none; margin-top:12px; background:var(--chip); border-radius:10px; padding:12px 14px; font-size:15px;}
+  .tr-box.open{display:block;}
+  .tr-box p{margin:0 0 6px;}
+  .tr-box b{color:var(--neva);}
+
+  /* vocab cards */
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:11px;}
+  .vc{background:var(--chip); border:1px solid var(--line); border-radius:12px; padding:13px 14px; cursor:pointer; display:flex; flex-direction:column; gap:3px;}
+  .vc .en{font-family:var(--f-disp); font-size:20px; font-weight:600; line-height:1.15; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .vc .tr{font-size:13px; color:var(--neva-2);}
+  .vc .df{font-size:14px; color:var(--ink); line-height:1.4; margin-top:3px;}
+  .vc .ex{font-size:13.5px; color:var(--soft); font-style:italic; line-height:1.4;}
+  .vc .rux{display:none; margin-top:7px; padding-top:7px; border-top:1px solid var(--line); font-size:15px; font-weight:800; color:var(--brick);}
+  .vc.flip .rux{display:block;}
+  .vc .tap{font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--neva-2); margin-top:6px;}
+  .vc.flip .tap{display:none;}
+
+  /* translation */
+  .cue{border:2px solid var(--neva); border-radius:12px; padding:14px 18px; background:var(--paper);}
+  .cue p{margin:0 0 6px;} .cue ul{margin:0 0 8px; padding-left:22px;}
+  .cue-t{font-family:var(--f-disp); font-size:20px; font-weight:600;}
+  .cue-s{color:var(--soft);}
+  .timer{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:14px;}
+  .clock{font-family:var(--f-disp); font-size:30px; font-weight:600; min-width:74px; font-variant-numeric:tabular-nums; color:var(--neva);}
+  .clock.end{color:var(--brick);}
+  .phr{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px;}
+  .phr b{color:var(--neva);}
+  .story{font-size:17px; line-height:2.1;}
+  .story .enx{display:none; color:var(--neva); background:var(--chip); border-radius:6px; padding:2px 8px; font-family:var(--f-disp); font-size:17px;}
+  .story .sw.open .enx{display:inline;}
+  .story .mini{margin:0 6px;}
+  .tl{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; counter-reset:t;}
+  .tl li{counter-increment:t; display:flex; gap:10px; align-items:flex-start;}
+  .tl li::before{content:counter(t); flex:0 0 auto; width:24px; height:24px; margin-top:3px; display:grid; place-items:center; border-radius:50%; background:var(--chip); color:var(--neva); font-size:12px; font-weight:800;}
+  .tl .r0{font-size:16.5px;}
+  .tl .bar{display:inline-flex; gap:6px; margin-left:8px; vertical-align:middle;}
+  .tl .enx{display:none; margin-top:5px; font-family:var(--f-disp); font-size:17px; color:var(--neva);}
+  .tl li.open .enx{display:block;}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+  /* --- extra for 05.10 --- */
+  .wo-ans{min-height:42px; border:2px dashed var(--line); border-radius:10px; padding:6px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; background:var(--paper);}
+  .wo-bank{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+  .chipw{font-family:inherit; font-size:14.5px; font-weight:700; cursor:pointer; padding:5px 12px; border-radius:999px; border:1.5px solid var(--neva-2); background:var(--card); color:var(--ink);}
+  .wo-ans .chipw{background:var(--neva); color:var(--paper); border-color:var(--neva);}
+  li.okrow .wo-ans{border-color:var(--good);} li.norow .wo-ans{border-color:var(--bad);}
+  .seltext{font-size:16.5px; line-height:2.3;}
+  .seltext select{font-family:inherit; font-size:15px; padding:2px 6px; border-radius:7px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); max-width:100%;}
+  .seltext select.ok{border-color:var(--good); background:var(--good-bg);}
+  .seltext select.no{border-color:var(--bad); background:var(--bad-bg);}
+  .selfb{display:block; margin-top:10px; font-size:14.5px;}
+  .selfb .rowfb{padding:6px 0; border-bottom:1px dashed var(--line);}
+  .match{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px;}
+  .mcol{display:flex; flex-direction:column; gap:8px; min-width:0;}
+  .mi{font-family:inherit; font-size:15px; text-align:left; cursor:pointer; padding:9px 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); min-height:46px;}
+  .mi.sel{border-color:var(--neva); background:var(--chip);}
+  .mi.done{border-color:var(--good); background:var(--good-bg); cursor:default;}
+  .mi.flash{border-color:var(--bad); background:var(--bad-bg);}
+  .mi .tag{font-weight:800; color:var(--neva); margin-right:6px;}
+  .mrows{margin-top:14px; display:flex; flex-direction:column; gap:6px;}
+  .mrow{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:14.5px;}
+  .mrow .mans{display:none; color:var(--neva); font-weight:700;}
+  .mrow.open .mans{display:inline;}
+  .first{font-weight:800; color:var(--neva); letter-spacing:.06em; margin-right:4px;}
+  .story .r0{}
+  .read .sent{display:inline;}
+  .read .ru{display:none;}
+  .read .sent.ruopen .ru{display:inline; margin:0 4px;}
+  .read{font-size:17px; line-height:2.05;}
+  .read .mini{margin:0 5px;}
+  @media (max-width:560px){ .match{grid-template-columns:1fr;} }
+  /* --- extra for 16.11 --- */
+  .bubbles{position:relative; min-height:260px; border-radius:16px; background:var(--chip); overflow:hidden;}
+  .bub{position:absolute; border-radius:50%; border:2px solid var(--neva-2); background:var(--card); color:var(--neva); font-family:var(--f-disp); font-weight:600; cursor:pointer; display:grid; place-items:center; transition:transform .35s ease, opacity .35s ease;}
+  .bub.pop{transform:scale(.25); opacity:.25; cursor:default;}
+  .bub.now{border-color:var(--brick); color:var(--brick);}
+  .bubq{font-family:var(--f-disp); font-size:22px; line-height:1.35; min-height:62px; margin-top:16px;}
+  .bubh{font-size:13px; color:var(--soft); margin-top:8px;}
+  .twocol{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px;}
+  .usebox{background:var(--chip); border-radius:12px; padding:14px;}
+  .usebox h4{margin:0 0 10px; font-size:13px; letter-spacing:.09em; text-transform:uppercase; color:var(--neva); display:flex; gap:8px; align-items:center;}
+  .usebox ol{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:15px;}
+  .usebox .eg{display:block; font-family:var(--f-disp); font-size:15.5px; color:var(--ink); margin-top:2px;}
+  .usebox .mk{display:block; font-size:12.5px; color:var(--soft);}
+  .forms{width:100%; border-collapse:collapse; font-size:15px; min-width:460px;}
+  .forms th,.forms td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+  .forms th{background:var(--neva); color:var(--paper); font-size:12px; letter-spacing:.06em; text-transform:uppercase;}
+  .forms td b{color:var(--neva);}
+  .forms .eg{font-family:var(--f-disp);}
+  .pool{display:flex; flex-wrap:wrap; gap:6px; min-height:44px; padding:8px; border:2px dashed var(--line); border-radius:10px;}
+  .chipw{font-family:inherit; font-size:14.5px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:12px; border:1.5px solid var(--neva-2); background:var(--card); color:var(--ink); text-align:left;}
+  .chipw.sel{background:var(--neva); color:var(--paper); border-color:var(--neva);}
+  .chipw.ok{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  .chipw.no{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .buckets{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:12px;}
+  .bucket{border:2px solid var(--line); border-radius:12px; padding:10px; min-height:110px; background:var(--paper); cursor:pointer; display:flex; flex-direction:column; gap:6px;}
+  .bucket .bh{font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--neva-2);}
+  .bucket .bw{display:flex; flex-direction:column; gap:6px;}
+  .seltext{font-size:16.5px; line-height:2.3;}
+  .seltext select{font-family:inherit; font-size:15px; padding:2px 6px; border-radius:7px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); max-width:100%;}
+  .seltext select.ok, .seltext input.ok{border-color:var(--good); background:var(--good-bg);}
+  .seltext select.no, .seltext input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .seltext input.gap{width:150px;}
+  .seltext .gn{font-size:11px; font-weight:800; color:var(--neva-2); vertical-align:super; margin-right:2px;}
+  .selfb{display:block; margin-top:10px; font-size:14.5px;}
+  .selfb .rowfb{padding:6px 0; border-bottom:1px dashed var(--line);}
+  .email{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--brick); border-radius:10px; padding:14px 18px;}
+  .tag2{display:inline-block; font-family:var(--f-body); font-weight:800; font-size:13px; color:var(--brick); border:1.5px solid var(--brick); border-radius:6px; width:26px; text-align:center; margin-right:8px;}
+  .prompt{font-size:13.5px; color:var(--soft); display:block; margin-top:2px;}
+  .reply{font-family:var(--f-disp); font-size:16.5px; margin-top:4px;}
+  .twelve{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;}
+  .twelve div{background:var(--chip); border-radius:10px; padding:12px 14px;}
+  .twelve b{display:block; color:var(--neva); margin-bottom:4px;}
+  .plan{display:flex; flex-direction:column; gap:10px; margin:0; padding:0; list-style:none; counter-reset:pl;}
+  .plan li{counter-increment:pl; display:flex; gap:10px; align-items:flex-start;}
+  .plan li::before{content:counter(pl); flex:0 0 auto; width:24px; height:24px; border-radius:50%; background:var(--brick); color:var(--paper); font-size:12px; font-weight:800; display:grid; place-items:center; margin-top:2px;}
+  .plan .pt{font-weight:800; color:var(--neva); display:block;}
+  .plan .px{font-family:var(--f-disp); font-size:16px;}
+  .phr{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px;}
+  .phr b{color:var(--neva);}
+
+/* Only additional controls needed for the new tasks; base design is unchanged. */
+.panel[hidden]{display:none!important}
+.reading-copy{font-size:16px;line-height:1.8}
+.reading-copy p{margin:0 0 14px}
+.reading-copy .para-label{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;margin-right:8px;background:var(--chip);color:var(--neva);font-size:12px;font-weight:800}
+.headbank{padding:12px 16px;background:var(--chip);border-radius:10px;margin:8px 0 16px}
+.headbank ol{margin:5px 0 0;padding-left:20px;font-size:14.5px;line-height:1.9}
+.readline{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.readline label{font-weight:800;color:var(--neva);min-width:112px}
+.readline select{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:7px 9px;font-family:inherit;font-size:14px}
+.readline .fb{width:100%}
+.flagitem{padding:13px 0;border-bottom:1px dashed var(--line)}
+.flagitem p{margin:0 0 7px;font-size:15.5px}
+.flagitem .opts{display:flex;flex-wrap:wrap;gap:6px}
+.flagitem .fb{margin-top:8px}
+.seltext.email{white-space:pre-line;line-height:2.4}
+.seltext.email select{margin:0 3px}
+.word-pool{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.wordchip{font-family:inherit;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:12px;cursor:pointer;border:1.5px solid var(--neva-2);background:var(--card);color:var(--ink)}
+.wordchip.sel{background:var(--neva);color:var(--paper)}
+.wordchip.used{opacity:.38;pointer-events:none}
+.cloze-box{padding:15px 18px;background:var(--chip);border-radius:12px;line-height:2.6;font-size:16px}
+.cloze-slot{font-family:inherit;font-size:13px;min-width:52px;max-width:100%;background:var(--card);border:1.5px dashed var(--neva-2);border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--neva);margin:0 3px}
+.cloze-slot.filled{border-style:solid;background:var(--card);font-weight:800}
+.cloze-slot.correct{border-color:var(--good);color:var(--good);background:var(--good-bg)}
+.cloze-slot.incorrect{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.sctext{font-size:12px;color:var(--soft)}
+.footnotes{font-size:12px;color:var(--soft);margin-top:18px}
+@media(max-width:560px){.readline label{min-width:70px}.readline select{flex:1;min-width:0}.reading-copy{font-size:15px}}
+
+  /* Warm-up · topic tickets (18 November): a new visual instead of bubbles. */
+  .warm-intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:15px;border-bottom:1px solid var(--line);padding-bottom:13px}
+  .warm-intro .mark{font-size:11px;letter-spacing:.13em;font-weight:800;color:var(--brick)}
+  .warm-intro .tagline{font-size:12px;color:var(--soft)}
+  .warm-tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .warm-ticket{font-family:var(--f-body);position:relative;min-height:176px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:15px 15px 13px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .warm-ticket:nth-child(3n+2){background:var(--chip)}
+  .warm-ticket:hover{transform:translateY(-2px);border-color:var(--neva-2);box-shadow:0 5px 15px rgba(0,0,0,.06)}
+  .warm-ticket[aria-expanded="true"]{border-color:var(--neva-2);background:var(--card)}
+  .warm-ticket .ticket-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--neva-2)}
+  .warm-ticket .ticket-num{font-family:var(--f-disp);font-size:37px;line-height:1;color:var(--neva);font-weight:500}
+  .warm-ticket .ticket-topic{font-family:var(--f-disp);font-size:21px;line-height:1.16;font-weight:500;flex:1}
+  .warm-ticket .ticket-divider{border-top:1px dashed var(--neva-2);width:100%;opacity:.7}
+  .warm-ticket .ticket-action{color:var(--brick);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .warm-ticket .ticket-question{display:none;font-family:var(--f-disp);font-size:19px;line-height:1.22;flex:1}
+  .warm-ticket[aria-expanded="true"] .ticket-num,.warm-ticket[aria-expanded="true"] .ticket-topic{display:none}
+  .warm-ticket[aria-expanded="true"] .ticket-question{display:block}
+  .warm-bottom{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+  .warm-count{font-weight:800;font-size:13px;color:var(--neva)}
+  .warm-progress{display:flex;gap:5px}
+  .warm-progress span{height:7px;width:25px;border-radius:999px;background:var(--line)}
+  .warm-progress span.done{background:var(--neva-2)}
+  @media(max-width:760px){.warm-tickets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:480px){.warm-tickets{grid-template-columns:1fr}.warm-ticket{min-height:133px}.warm-ticket .ticket-topic{font-size:20px}}
+
+
+/* 23 November: a wholly different single-prompt Interview Studio (no bubbles or tickets). */
+.interview{display:grid;grid-template-columns:190px minmax(0,1fr);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
+.interview-rail{background:var(--chip);padding:18px 12px;border-right:1px solid var(--line)}
+.interview-rail .label{color:var(--neva);font-weight:800;font-size:11px;letter-spacing:.15em;margin:0 0 14px 8px}
+.interview-stop{width:100%;display:flex;align-items:center;gap:8px;border:0;border-radius:9px;padding:10px 9px;margin-bottom:5px;cursor:pointer;text-align:left;color:var(--soft);background:transparent;font:700 12px var(--f-body)}
+.interview-stop .stopnum{font-size:12px;color:var(--neva-2);border:1px solid var(--line);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;background:var(--card);flex:none}
+.interview-stop.active{background:var(--card);color:var(--neva);box-shadow:0 2px 6px #00000008}
+.interview-stop.visited .stopnum{background:var(--neva);color:var(--paper)}
+.interview-main{padding:22px 26px;display:flex;flex-direction:column;min-height:300px}
+.interview-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;letter-spacing:.1em;font-weight:800;color:var(--brick)}
+.interview-big{font-family:var(--f-disp);font-size:66px;line-height:1;margin:16px 0 10px;color:var(--neva-2)}
+.interview-q{font-family:var(--f-disp);font-size:clamp(23px,3.5vw,30px);line-height:1.25;max-width:540px;min-height:76px}
+.interview-footer{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:20px}
+.interview-controls{display:flex;gap:8px;flex-wrap:wrap}
+.interview-btn{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--neva);font:800 12px var(--f-body);padding:9px 12px;cursor:pointer}
+.interview-btn.next{background:var(--neva);border-color:var(--neva);color:var(--paper)}
+.interview-cue{background:var(--chip);border-left:3px solid var(--brick);margin-top:15px;padding:10px 14px;border-radius:7px;color:var(--soft);font-size:13.5px;display:none}
+.interview-cue.open{display:block}
+.interview-count{font-size:12px;color:var(--soft);font-weight:700}
+.exercise-sentence{font-size:16px;line-height:1.65;margin-bottom:8px}
+.tense-picker{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tense-picker button{border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--soft);padding:6px 13px;font:800 12px var(--f-body);cursor:pointer}
+.tense-picker button.selected{background:var(--neva);border-color:var(--neva);color:var(--paper)}
+.task-entry{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.task-entry input{width:min(245px,100%)}
+  #g3 .task-entry input{width:min(540px,100%);flex:1 1 320px}
+  input.gap.ok{border-color:var(--good);background:var(--good-bg)}
+  input.gap.no{border-color:var(--bad);background:var(--bad-bg)}
+  .live-result{font-size:12px;font-weight:800;white-space:nowrap;margin-left:4px;vertical-align:middle}
+  .live-result.ok{color:var(--good)}.live-result.no{color:var(--bad)}
+.gap-flow{line-height:2.7;font-size:16.5px;border-left:3px solid var(--neva-2);padding:12px 16px;background:var(--chip);border-radius:0 10px 10px 0}
+.gap-flow input{width:155px;margin:0 4px}
+.gap-flow input.wide{width:200px;margin:0 4px}
+.gap-flow .sup{font-size:11px;color:var(--neva);vertical-align:super;margin-right:3px;font-weight:800}
+.errorline{margin:4px 0 8px;font-size:15.5px;color:var(--ink);text-decoration:line-through;text-decoration-color:var(--bad)}
+.tile-row{border-bottom:1px solid var(--line);padding:14px 0}
+.tile-answer{border:2px dashed var(--neva-2);border-radius:8px;padding:7px;min-height:48px;display:flex;align-items:center;flex-wrap:wrap;gap:5px;background:var(--paper)}
+.tile-bank{margin-top:7px;min-height:40px;display:flex;flex-wrap:wrap;gap:6px}
+.tile-word{border:1.5px solid var(--neva-2);color:var(--ink);background:var(--card);border-radius:9px;padding:6px 10px;font:700 13px var(--f-body);cursor:pointer}
+.tile-answer .tile-word{background:var(--neva);color:var(--paper);border-color:var(--neva)}
+.exam-notes{border:1.5px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.exam-notes h4{margin:0 0 10px;color:var(--neva);font-size:16px}
+.exam-row{border-bottom:1px dashed var(--line);padding:10px 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:7px}
+.exam-row:last-child{border-bottom:none}
+.exam-row input{width:170px;max-width:100%}
+.audio-player{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:16px;border-radius:12px;background:var(--chip)}
+.audio-player .pbtn{font-size:12px;padding:8px 13px}
+.audio-player .pstat{font-size:12px;flex:1}
+.audio-player select{background:var(--card);color:var(--ink);font:500 12px var(--f-body);border:1px solid var(--line);padding:7px;border-radius:8px;max-width:160px}
+.audio-transcript{display:none;background:var(--paper);padding:13px 15px;border-radius:9px;margin-top:10px;line-height:1.65;font-size:14px}
+.audio-transcript.show{display:block}
+.audio-transcript p{margin:0 0 10px}
+.qmc{padding:10px 0 16px;border-bottom:1px dashed var(--line)}
+.qmc p{font-weight:700;font-size:15px;margin:0 0 8px}
+.qmc .opts button{display:block;border-radius:9px;margin:4px 0;width:100%}
+.v-context{font-size:15px;line-height:1.8}
+.v-line{border-bottom:1px dashed var(--line);padding:9px 0}
+.v-line input{margin-left:8px;width:min(245px,100%)}
+.v-line .v-cue{font-size:12px;color:var(--soft)}
+@media(max-width:630px){.interview{grid-template-columns:1fr}.interview-rail{display:flex;gap:4px;flex-wrap:wrap;padding:10px;border-right:0;border-bottom:1px solid var(--line)}.interview-rail .label{width:100%;margin:0 0 2px 5px}.interview-stop{width:auto;margin:0;font-size:11px}.interview-stop .stopnum{width:22px;height:22px}.interview-main{padding:16px 17px;min-height:260px}.interview-big{font-size:48px}.interview-q{font-size:24px}.gap-flow input{width:110px}.audio-player .pstat{min-width:130px}.v-line input{width:95%}}
+
+/* 25 November: route-map warm-up rather than interview/tickets/bubbles */
+.route-sheet{border:1.5px solid var(--line);border-radius:16px;background:var(--paper);padding:22px 20px;position:relative;overflow:hidden}
+.route-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.route-name{font-family:var(--f-disp);font-size:25px;color:var(--neva);line-height:1.1}
+.route-meta{font-size:12px;color:var(--soft);font-weight:800;letter-spacing:.07em}
+.route-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:26px;row-gap:10px;position:relative}
+.route-list:before{content:"";position:absolute;left:50%;top:10px;bottom:10px;border-left:2px dashed var(--neva-2);opacity:.5}
+.route-stop{position:relative;min-width:0}
+.route-stop button{width:100%;display:flex;gap:11px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--ink);cursor:pointer;font-family:var(--f-body);transition:box-shadow .16s,border-color .16s}
+.route-stop button:hover{border-color:var(--neva-2);box-shadow:0 2px 8px #00000009}
+.route-stop button[aria-expanded="true"]{border-color:var(--neva-2);box-shadow:inset 3px 0 var(--neva)}
+.route-dot{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:50%;background:var(--chip);color:var(--neva);font-family:var(--f-disp);font-size:25px}
+.route-stop.done .route-dot{background:var(--neva);color:var(--paper)}
+.route-topic{font-size:13px;font-weight:800;display:block}
+.route-tease{font-size:11px;color:var(--soft);display:block;margin-top:2px}
+.route-reveal{display:none;border-radius:10px;border-left:3px solid var(--brick);padding:11px 13px;margin-top:7px;background:var(--chip)}
+.route-reveal.on{display:block}
+.route-question{font-family:var(--f-disp);font-size:20px;line-height:1.3}
+.route-cue{font-size:12px;color:var(--soft);margin-top:8px}
+.route-bottom{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:17px}
+.route-progress{font-weight:800;font-size:12px;color:var(--neva)}
+.route-pips{display:flex;gap:5px}.route-pips span{width:22px;height:6px;border-radius:100px;background:var(--line)}.route-pips span.on{background:var(--neva)}
+/* New question/answer practice; all data entered is checked inline. */
+.contrast-row{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:10px 0}
+.contrast-row .context{font-size:13px;color:var(--soft);margin-bottom:9px}
+.contrast-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast-grid label{font-size:12px;font-weight:800;color:var(--neva);display:block;margin-bottom:4px}
+.contrast-grid input{width:100%}
+.contrast-row .live-result{display:inline-block;margin-top:5px}
+.exercise-note{font-size:12px;color:var(--soft);margin-top:6px}
+.line-full{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:8px 0 0}
+.line-full input{width:min(530px,100%);flex:1 1 260px}
+.situation-row{border-bottom:1px dashed var(--line);padding:11px 0}
+.situation-row:last-child{border-bottom:0}
+.situation-row .prompt{font-size:15px;font-weight:700;margin-bottom:7px}
+.vocab-note{padding:12px 15px;border-left:3px solid var(--neva-2);border-radius:9px;background:var(--chip);line-height:2.5;font-size:15.5px}
+.vocab-note input{width:158px;margin:0 4px}
+.rtext{font-family:var(--f-disp);font-size:17px;line-height:1.85}
+.reading-box{background:var(--paper);border-left:4px solid var(--neva-2);padding:13px 20px;border-radius:0 12px 12px 0}
+.reading-box p{margin:12px 0;line-height:1.75}
+.reading-box b{color:var(--neva)}
+.heading-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}
+.heading-row label{font-weight:800;min-width:100px;color:var(--neva)}
+.heading-row select{max-width:100%;padding:8px 11px;border-radius:8px;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);font:500 14px var(--f-body)}
+.heading-row select.ok{border-color:var(--good);background:var(--good-bg)}.heading-row select.no{border-color:var(--bad);background:var(--bad-bg)}
+.tfg-row{margin:12px 0;padding:9px 0;border-bottom:1px dashed var(--line)}.tfg-row .opts{margin-top:8px}
+.tfg-row .opts button{min-width:90px}
+.sticky-score{font-size:12px;color:var(--neva);font-weight:800}
+@media(max-width:620px){.route-list{grid-template-columns:1fr}.route-list:before{left:23px;top:8px;bottom:8px}.route-stop button{position:relative}.route-sheet{padding:15px}.contrast-grid{grid-template-columns:1fr}.heading-row label{min-width:85px}.reading-box{padding:11px 13px}}
+
+/* Homework: original sentences */
+.hw-group{padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:var(--chip);margin-top:13px}
+.hw-group h4{margin:0 0 2px;color:var(--neva);font-size:16px;font-weight:800}
+.hw-group .hw-desc{font-size:13.5px;color:var(--soft);margin:0 0 11px}
+.hw-row{display:grid;grid-template-columns:125px minmax(0,1fr);gap:12px;align-items:center;margin-top:9px}
+.hw-row label{font-weight:700;font-size:13px;color:var(--soft)}
+.hw-row input{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;font-size:14.5px;color:var(--ink);background:var(--card)}
+.hw-row input:focus{border-color:var(--neva-2)}
+@media(max-width:560px){.hw-row{grid-template-columns:1fr;gap:3px}}
+
+
+/* 30 Nov: compact chat-thread warm-up, clearly different from trails, bubbles and tickets */
+.thread{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper)}
+.thread-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:13px}
+.thread-title{font-weight:800;color:var(--neva)}
+.chatrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:12px;align-items:start;margin:13px 0}
+.examiner{background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:13px 13px 13px 3px}
+.examiner .name{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--brick)}
+.examiner .question{font-family:var(--f-disp);font-size:19px;line-height:1.27;margin-top:5px}
+.candidate{background:var(--chip);border:1px dashed var(--neva-2);border-radius:13px 13px 3px 13px;padding:10px 13px;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.candidate span{font-size:12px;color:var(--neva);font-weight:800}.candidate small{color:var(--soft);font-size:12px}
+.countcircle{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--neva);color:var(--paper);font-weight:800;font-size:12px;margin-right:6px}
+@media(max-width:640px){.chatrow{grid-template-columns:1fr;gap:7px}.candidate{margin-left:11%;min-height:unset}}
+.gr-note{font-size:14px;color:var(--soft);line-height:1.65;margin:10px 0}
+.theory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:11px}
+.theorybox{background:var(--chip);border-radius:12px;padding:14px}
+.theorybox h4{margin:0 0 8px;color:var(--neva);font-size:13px;letter-spacing:.07em;text-transform:uppercase}
+.theorybox p{margin:7px 0;font-size:14.5px}.theorybox em{color:var(--brick)}
+.twopart{margin:10px 0;padding:12px 14px;border:1px solid var(--line);background:var(--paper);border-radius:11px}
+.twopart .context{font-size:13px;font-weight:800;color:var(--brick);margin-bottom:8px}
+.twopart .sentence{font-size:16px;line-height:2.4}
+.twopart input{width:165px;max-width:100%;border:1.5px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;padding:5px 9px;margin:0 3px}
+.twopart input.valid,.qa-input.valid{background:var(--good-bg);border-color:var(--good)}
+.twopart input.invalid,.qa-input.invalid{background:var(--bad-bg);border-color:var(--bad)}
+.qa-input{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.small-feedback{display:block;margin:4px 0;font-size:12px;font-weight:700;color:var(--soft)}
+.small-feedback.good{color:var(--good)}.small-feedback.bad{color:var(--bad)}
+.exitem{padding:13px 0;border-bottom:1px dashed var(--line)}.exitem:last-child{border:none}
+.exitem .prompt{font-size:15.5px;color:var(--ink);line-height:1.6;margin-bottom:7px}
+.exitem .helper{color:var(--soft);font-size:13px}
+.choice-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.choice-row button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border:1.5px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--ink);background:var(--paper);text-align:left}
+.choice-row button.is-good{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.choice-row button.is-bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.item-feedback{font-size:13px;margin-top:6px;color:var(--soft);display:none}.item-feedback.show{display:block}
+.item-feedback.good{color:var(--good)}.item-feedback.bad{color:var(--bad)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.controls .btn{font:inherit;font-size:12px;font-weight:800;border:1px solid var(--neva);background:var(--neva);color:var(--paper);padding:6px 12px;border-radius:999px;cursor:pointer}
+.controls .btn.alt{background:transparent;color:var(--neva)}
+.task-instr{color:var(--soft);font-size:14px;margin:0 0 12px}
+.read-box{border-left:4px solid var(--brick);border-radius:10px;background:var(--paper);padding:14px 17px;line-height:1.65}
+.read-box p{margin:0 0 10px}.read-box p:last-child{margin:0}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px}
+.wordcard{border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:13px;cursor:pointer;position:relative;min-height:131px}
+.wordcard .en-title{font:600 21px/1.2 var(--f-disp);padding-right:30px}
+.wordcard .ipa{font-size:12px;color:var(--neva-2)}
+.wordcard .def{font-size:13px;margin-top:8px}.wordcard .example{font-size:13px;color:var(--soft);font-style:italic;margin-top:6px}
+.wordcard .translated{display:none;border-top:1px solid var(--line);margin-top:9px;padding-top:7px;font-weight:800;color:var(--brick);font-size:14px}
+.wordcard.flipped .translated{display:block}
+.wordcard .sound{position:absolute;right:9px;top:10px;background:var(--card);color:var(--neva);border:1px solid var(--line);border-radius:50%;height:30px;width:30px;cursor:pointer}
+.match-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.match-col{display:flex;flex-direction:column;gap:8px}.match-col h4{margin:0 0 3px;color:var(--neva);font-size:13px}
+.match-choice{font:inherit;text-align:left;font-size:13.5px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.match-choice.selected{border-color:var(--neva);background:var(--chip)}.match-choice.matched{border-color:var(--good);background:var(--good-bg);color:var(--good);cursor:default}
+.match-choice.wrong{border-color:var(--bad);background:var(--bad-bg)}
+@media(max-width:580px){.match-grid{grid-template-columns:1fr}.match-col{gap:5px}}
+.hw-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hwcard{background:var(--chip);border-radius:10px;padding:12px}
+.hwcard h4{font-size:14px;color:var(--neva);margin:0 0 8px}.hwcard p{font-size:13px;margin:7px 0}.hwcard input{font:inherit;width:100%;color:var(--ink);border-radius:7px;border:1px solid var(--line);background:var(--card);padding:7px;font-size:13px;margin-bottom:9px}
+@media(max-width:670px){.hw-columns{grid-template-columns:1fr}}
+.storyline{font-size:16.5px;line-height:2.15}.storyline .enx{display:none;color:var(--neva);font-family:var(--f-disp);font-size:17px;background:var(--chip);border-radius:6px;padding:2px 8px}
+.storyline .on .enx{display:inline}.storyline .sw{margin-right:4px}
+.storyline .mini{margin:0 6px}
+.lisnotes{display:grid;grid-template-columns:1fr 1fr;gap:9px}.lisnotes .exitem{padding:10px;border:1px solid var(--line);border-radius:10px}
+@media(max-width:580px){.lisnotes{grid-template-columns:1fr}}
+.pstat{font-size:13px;color:var(--soft)}
+
+/* Non-action verbs: faithful table from the supplied grammar screenshot. */
+.stative-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0 17px}
+.stative-category{border-radius:9px;background:var(--chip);padding:11px 12px;min-width:0}
+.stative-category h4{font-size:12px;font-weight:800;color:var(--neva);margin:0 0 6px}
+.stative-category p{font-size:13px;line-height:1.55;margin:0}
+.stative-table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5;min-width:520px}
+.stative-table thead th{font-weight:800;color:var(--neva);font-size:12px;text-align:left;padding:8px 9px;border-bottom:2px solid var(--line)}
+.stative-table tbody td,.stative-table tbody th{padding:9px 9px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.stative-table tbody th{font-weight:800;color:var(--neva)}
+.stative-table tbody td i{font-size:12px;color:var(--soft)}
+.stative-table.dual-meaning{min-width:615px}
+.stative-table.dual-meaning tbody td{width:43%}
+.theory-subhead{font-size:15px;color:var(--neva);margin:21px 0 3px}
+.exercise-number{display:inline-grid;place-items:center;vertical-align:middle;min-width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:800;background:var(--chip);color:var(--neva);margin-right:9px}
+.translation-number{color:var(--neva);font-size:12px;font-weight:800;margin-right:6px}
+@media(max-width:680px){.stative-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.stative-table{font-size:13px}}
+
+/* 02 December: an IELTS interview soundboard rather than bubbles, tickets, route or chat */
+.studio{border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}
+.studio-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 17px;background:var(--neva);color:var(--paper)}
+.studio-head span{font-size:11px;letter-spacing:.1em;font-weight:800}.studio-light{display:inline-flex;align-items:center;gap:6px}.studio-light:before{content:'';width:8px;height:8px;border-radius:50%;background:#ffad6e;display:inline-block}
+.studio-display{padding:21px 20px 19px;background:var(--card);border-bottom:1px solid var(--line)}
+.studio-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--brick)}
+.studio-question{font-family:var(--f-disp);font-size:clamp(21px,4vw,27px);line-height:1.23;margin:9px 0 15px;min-height:66px}
+.studio-tips{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--neva);font-weight:700}
+.studio-tips span{background:var(--chip);padding:5px 9px;border-radius:999px}
+.studio-tracks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:15px 16px}
+.studio-track{font:inherit;background:var(--card);border:1.5px solid var(--line);color:var(--neva);border-radius:11px;padding:10px 6px;cursor:pointer;min-height:87px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:7px}
+.studio-track[aria-pressed=true]{border-color:var(--brick);background:var(--chip);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.studio-track .digit{font-size:12px;font-weight:800}.waveform{height:30px;display:flex;gap:3px;align-items:center}.waveform i{display:block;width:4px;background:var(--neva-2);border-radius:5px;height:var(--h)}
+.studio-track[aria-pressed=true] .waveform i{background:var(--brick)}
+.studio-foot{padding:0 17px 14px;color:var(--soft);font-size:12px}
+@media(max-width:550px){.studio-tracks{grid-template-columns:repeat(3,minmax(0,1fr))}.studio-track{min-height:70px}.studio-question{min-height:92px}}
+/* Shared answers, short reading, and interactive pairing */
+.ref-note{background:var(--chip);padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.65;color:var(--soft);margin-bottom:13px}
+.inline-blank{display:inline-block;vertical-align:baseline;margin:2px 5px}
+.inline-blank select{font:600 14px var(--f-body);padding:5px;border:1.5px solid var(--line);border-radius:7px;color:var(--ink);background:var(--card);max-width:175px}
+.inline-blank select.valid{background:var(--good-bg);border-color:var(--good)}.inline-blank select.invalid{background:var(--bad-bg);border-color:var(--bad)}
+.inline-blank small{display:block;min-height:14px;font-size:10px;font-weight:800;line-height:1.2}
+.inline-blank small.good{color:var(--good)}.inline-blank small.bad{color:var(--bad)}
+.email-story{background:var(--paper);padding:17px 19px;border-radius:12px;border-left:4px solid var(--brick);line-height:2.55;font-size:16px}
+.email-story .sub{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:800;line-height:1.5;margin-bottom:8px}
+.read-short{background:var(--paper);border-radius:12px;padding:15px 19px;line-height:1.75;font-size:15.5px}
+.read-short p{margin:10px 0}.para-title{display:inline-grid;place-items:center;background:var(--neva);color:var(--paper);border-radius:50%;font-size:12px;font-weight:800;width:25px;height:25px;margin-right:8px}
+.head-bank{padding:12px 14px;background:var(--chip);border-radius:10px;margin-bottom:10px}.head-bank ol{margin:3px 0;padding-left:23px;font-size:14px}
+.read-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed var(--line)}.read-head label{font-size:14px;color:var(--neva);font-weight:800;min-width:120px}.read-head select{font:600 14px var(--f-body);border:1.5px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);padding:6px 9px;min-width:180px}.read-head select.valid{border-color:var(--good);background:var(--good-bg)}.read-head select.invalid{border-color:var(--bad);background:var(--bad-bg)}
+.mini-msg{font-size:12px;font-weight:800;color:var(--soft)}.mini-msg.good{color:var(--good)}.mini-msg.bad{color:var(--bad)}
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair-side{display:flex;flex-direction:column;gap:8px}.pair-side h4{margin:0;color:var(--neva);font-size:13px}.pair-option{font:600 14px var(--f-body);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 12px;border-radius:10px;cursor:pointer;min-height:54px;text-align:left}.pair-option.selected{background:var(--chip);border-color:var(--neva)}.pair-option.matched{background:var(--good-bg);border-color:var(--good);color:var(--good);cursor:default}.pair-option.wrong{border-color:var(--bad);background:var(--bad-bg)}
+@media(max-width:600px){.pair-grid{grid-template-columns:1fr}.read-head label{min-width:70px}.read-head select{min-width:0;flex:1}}
+
+
+/* 7 Dec interactive additions — preserve the user's Neva/Newsreader design */
+.warm-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.warm-tile{min-height:180px;padding:14px;border:1.5px solid var(--line);border-radius:11px;background:var(--chip);color:var(--ink);font:inherit;text-align:left;cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:background .15s,border-color .15s}
+.warm-tile:hover,.warm-tile:focus-visible{border-color:var(--neva-2)}.warm-tile.open{background:var(--card);border-color:var(--neva)}
+.warm-tile .ticket-no{font-size:12px;letter-spacing:.11em;font-weight:800;color:var(--brick)}
+.warm-tile .ticket-topic{font-family:var(--f-disp);font-size:22px;line-height:1.15;color:var(--neva)}
+.warm-tile .ticket-question{font-size:15px;line-height:1.45;font-weight:600}
+.warm-tile .ticket-foot{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.warm-progress{border-top:1px solid var(--line);padding-top:12px;margin-top:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.warm-progress #warmProgress{color:var(--neva);font-weight:800}
+.warm-progress>span{width:auto;height:auto;border-radius:0;background:transparent;display:inline;white-space:normal}
+.speed-label{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--soft)}
+.speed-label select{max-width:185px}
+.discussion-q{padding:10px 0;border-bottom:1px dashed var(--line);font-size:15.5px}.discussion-q:last-child{border:0}
+.exitem{padding:12px 0;border-bottom:1px solid var(--line)}.exitem:last-child{border-bottom:0}
+.exitem .prompt{font-size:15px;line-height:1.6;color:var(--ink)}
+.exercise-number{font-size:11px;background:var(--chip);border-radius:50%;width:25px;height:25px;display:inline-grid;place-items:center;vertical-align:1px;margin-right:8px;color:var(--neva);font-weight:800}
+.choice-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.choice-row button{font:inherit;font-size:13.7px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer}
+.choice-row button:hover{border-color:var(--neva-2)}.choice-row button.is-good{background:var(--good-bg);border-color:var(--good);color:var(--good)}.choice-row button.is-bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.item-feedback{display:none;margin-top:8px;padding:8px 10px;border-radius:8px;font-size:13px}.item-feedback.show{display:block}.item-feedback.good{background:var(--good-bg);color:var(--good)}.item-feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.qa-input{display:block;width:100%;margin-top:7px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;padding:9px 11px}.qa-input.valid{border-color:var(--good);background:var(--good-bg)}.qa-input.invalid{border-color:var(--bad);background:var(--bad-bg)}
+.small-feedback{font-size:12px;display:block;margin-top:4px;min-height:16px}.small-feedback.good{color:var(--good)}.small-feedback.bad{color:var(--bad)}
+.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.inline-blank{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:flex-start;margin:0 4px;gap:2px}.inline-blank input{width:160px;max-width:55vw;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:4px 6px;font:inherit}.inline-blank input.valid{border-color:var(--good);background:var(--good-bg)}.inline-blank input.invalid{border-color:var(--bad);background:var(--bad-bg)}.inline-blank small{font-size:10px;min-height:13px}.inline-blank small.good{color:var(--good)}.inline-blank small.bad{color:var(--bad)}
+.email-story{background:var(--chip);border:1px solid var(--line);border-left:4px solid var(--brick);padding:16px;border-radius:10px;line-height:2.55;white-space:pre-wrap}
+.wordcard{background:var(--chip);border:1px solid var(--line);border-radius:11px;padding:13px;cursor:pointer;min-height:143px;display:block;position:relative}.wordcard .sound{float:right;border:1px solid var(--neva-2);background:var(--card);border-radius:999px;color:var(--neva);cursor:pointer;padding:3px 9px}.wordcard .en-title{font-family:var(--f-disp);font-size:21px;padding-right:24px}.wordcard .ipa{font-size:12px;color:var(--neva)}.wordcard .def{font-size:13px;line-height:1.4;margin-top:5px}.wordcard .example{font-size:12.5px;color:var(--soft);font-style:italic;margin-top:5px}.wordcard .translated{display:none;margin-top:8px;color:var(--brick);font-weight:800;border-top:1px solid var(--line);padding-top:6px;font-size:14px}.wordcard.flipped .translated{display:block}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.storyline{font-size:17px;line-height:2.15}.storyline .sw{display:inline}.storyline .sw .enx{display:none;color:var(--neva);font-family:var(--f-disp);font-size:17px;background:var(--chip);border-radius:6px;padding:2px 6px}.storyline .sw.on .enx{display:inline}.storyline .sw button{margin:0 5px}
+.tr-box.open{display:block}.tr-box{line-height:1.65}
+@media (max-width:640px){.warm-board{grid-template-columns:repeat(2,minmax(0,1fr))}.warm-tile{min-height:180px;padding:11px}.warm-tile .ticket-topic{font-size:19px}}
+@media(max-width:390px){.warm-board{grid-template-columns:1fr}.warm-tile{min-height:120px}.speed-label{width:100%;justify-content:space-between}}
+
+
+/* Sarah 16 December: warm-up interview memo, reading and own-sentence homework */
+.interview-sheet{display:grid;grid-template-columns:215px minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.interview-index{display:flex;flex-direction:column;gap:6px;padding:12px;background:var(--chip);border-right:1px solid var(--line)}
+.interview-index button{font:inherit;font-weight:700;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:11px 10px;text-align:left;background:var(--card);color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center}
+.interview-index button .idx{display:inline-grid;place-items:center;min-width:27px;height:27px;border-radius:6px;background:var(--chip);color:var(--neva);font-size:12px}
+.interview-index button.selected{border-color:var(--neva);background:var(--neva);color:var(--paper)}
+.interview-index button.selected .idx{color:var(--neva);background:var(--paper)}
+.interview-index button.visited:not(.selected){border-color:var(--neva-2)}
+.interview-paper{min-height:320px;padding:29px 30px;background:linear-gradient(180deg,var(--card),var(--paper));display:flex;flex-direction:column;justify-content:center;position:relative}
+.interview-paper:before{content:' ';position:absolute;width:3px;left:15px;top:15px;bottom:15px;background:var(--brick);opacity:.55}
+.interview-marker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--brick);margin-bottom:20px}
+.interview-topic{font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:var(--neva-2);font-weight:800;margin-bottom:8px}
+.interview-question{font-family:var(--f-disp);font-size:clamp(23px,3vw,30px);line-height:1.28;max-width:530px}
+.interview-hint{margin-top:24px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--soft)}
+.reading-article{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 19px;font-size:16px;line-height:1.72}
+.reading-paragraph{margin:0 0 15px}.reading-paragraph:last-child{margin-bottom:0}.reading-paragraph b{font-weight:800;color:var(--neva);padding-right:7px}
+.sentence-matrix{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.sentence-group{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sentence-head{background:var(--chip);padding:10px 15px;color:var(--neva);font-weight:800}
+.sentence-row{padding:10px 14px;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:start;border-top:1px solid var(--line)}
+.sentence-row label{font-size:13px;font-weight:800;color:var(--soft);padding-top:7px}
+.sentence-row textarea{resize:vertical;min-height:49px;line-height:1.4;padding:9px 10px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card);font-family:var(--f-body);font-size:15px;color:var(--ink)}
+.sentence-row textarea:focus{outline:2px solid var(--neva);outline-offset:1px}
+@media(max-width:650px){.interview-sheet{grid-template-columns:1fr}.interview-index{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.interview-index button{flex:1 1 43%;padding:8px}.interview-paper{padding:22px 24px;min-height:230px}.sentence-row{grid-template-columns:1fr;gap:4px}.sentence-row label{padding-top:0}}
+
+
+/* Sarah 21 December — new exercises, same Neva editorial design. */
+[hidden]{display:none!important}
+.question-rail{display:flex;align-items:center;justify-content:space-between;gap:6px;max-width:680px;margin:18px auto 22px;position:relative}
+.question-rail:before{content:"";position:absolute;left:8%;right:8%;top:50%;height:2px;background:var(--line);z-index:0}
+.rail-node{position:relative;z-index:1;cursor:pointer;width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--neva-2);background:var(--card);color:var(--neva);font-size:16px;font-weight:800;border-radius:50%;font-family:var(--f-body)}
+.rail-node.done{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.rail-node.active{background:var(--neva);color:var(--paper);border-color:var(--neva);transform:scale(1.1)}
+.question-stage{background:linear-gradient(125deg,var(--chip),var(--card));border-left:4px solid var(--brick);padding:22px;border-radius:12px;min-height:170px}
+.question-stage .kicker{color:var(--neva-2);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.question-stage .question{font-family:var(--f-disp);font-size:clamp(23px,4vw,31px);line-height:1.26;margin:14px 0}
+.question-stage .prompt{font-size:14px;color:var(--soft)}
+.progress-note{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;color:var(--soft);font-size:13px;margin-top:13px}
+.homework-grid{display:grid;gap:11px}
+.homework-group{background:var(--chip);padding:14px;border-radius:11px}
+.homework-group h4{margin:0 0 7px;color:var(--neva);font-size:15px}
+.homework-line{display:grid;grid-template-columns:30px minmax(100px,160px) 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.homework-line:last-child{border-bottom:0}.homework-line textarea{width:100%;min-height:44px;resize:vertical;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--card);padding:8px}.homework-line .index{color:var(--brick);font-weight:800}
+.note-card{background:var(--chip);border-radius:11px;padding:14px;margin-bottom:12px}
+.note-card strong{color:var(--neva)}
+.grammar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grammar-grid .cell{padding:14px;background:var(--chip);border-radius:11px}
+.grammar-grid .cell strong{display:block;color:var(--neva);margin-bottom:5px}
+.reference{width:100%;border-collapse:collapse;font-size:14px}.reference th,.reference td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}.reference th{background:var(--chip);color:var(--neva)}
+.exercise-row{border-bottom:1px dashed var(--line);padding:13px 0}.exercise-row:last-child{border-bottom:none}
+.exercise-label{display:flex;gap:10px;align-items:baseline;line-height:1.6}
+.exercise-index{width:24px;height:24px;border-radius:50%;background:var(--chip);color:var(--neva);display:inline-grid;flex:0 0 auto;place-items:center;font-size:12px;font-weight:800}
+.exercise-body{flex:1;min-width:0}.exercise-body .context{color:var(--soft);font-size:13px;margin-bottom:5px}
+.answer-input{width:min(100%,520px);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;margin-top:8px}
+.answer-input.correct{border-color:var(--good);background:var(--good-bg)}.answer-input.incorrect{border-color:var(--bad);background:var(--bad-bg)}
+.answer-input.compact{width:min(100%,270px)}
+.choice-list{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0 34px}.choice-list button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+.choice-list button.correct{border-color:var(--good);background:var(--good-bg);color:var(--good)}.choice-list button.incorrect{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.inline-feedback{min-height:22px;margin:5px 0 0 35px;font-size:13px;color:var(--soft)}.inline-feedback.yes{color:var(--good);font-weight:700}.inline-feedback.no{color:var(--bad);font-weight:700}
+.word-builder{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0 34px}.word-builder button{cursor:pointer;background:var(--card);border:1.3px solid var(--neva-2);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px}.word-builder button.in-answer{background:var(--neva);color:var(--paper)}
+.builder-answer{min-height:42px;border:1.5px dashed var(--neva-2);border-radius:9px;padding:7px 9px;margin:8px 0 0 34px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.builder-answer button{border:0;border-radius:7px;background:var(--neva);color:var(--paper);font:inherit;font-size:14px;padding:6px 9px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0}.action-btn{cursor:pointer;font:inherit;font-size:13px;font-weight:800;padding:8px 13px;border-radius:9px;background:var(--neva);border:1px solid var(--neva);color:var(--paper)}.action-btn.secondary{background:transparent;color:var(--neva)}
+.wordbank{background:var(--chip);padding:11px 13px;border-radius:9px;font-size:14px;color:var(--neva);margin:10px 0}
+.audio-box{background:var(--chip);padding:14px;border-radius:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.audio-box button{border:1px solid var(--neva);background:var(--neva);border-radius:9px;padding:9px 13px;color:var(--paper);font:inherit;font-weight:800;cursor:pointer}
+.audio-box button.secondary{background:transparent;color:var(--neva)}
+.audio-box select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px;min-width:115px}
+.audio-info{font-size:12px;color:var(--soft)}
+.transcript{padding:15px;border-radius:10px;background:var(--chip);margin-top:12px;font-size:14.5px;line-height:1.7}
+.vocabulary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px}
+.vocab-tile{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:13px;cursor:pointer;min-height:145px}
+.vocab-tile .term{font-family:var(--f-disp);font-size:21px;font-weight:600}.vocab-tile .phonetic{font-size:12px;color:var(--neva-2);margin:5px 0}.vocab-tile .definition{font-size:13px;color:var(--soft)}.vocab-tile .example{font-style:italic;font-size:13px;margin-top:5px}.vocab-tile .translation{display:none;border-top:1px solid var(--line);padding-top:7px;margin-top:8px;color:var(--brick);font-weight:700}.vocab-tile.flip .translation{display:block}
+.vocab-tile button.sound{border:1px solid var(--neva-2);border-radius:50%;background:transparent;color:var(--neva);font-weight:700;cursor:pointer;margin-left:5px;width:30px;height:30px}
+.readinglike{padding:15px 18px;background:var(--chip);border-radius:11px;line-height:1.8}
+.prose-story{line-height:2;font-size:17px}.prose-story .story-sentence{display:inline}.prose-story .enx{display:none;font-family:var(--f-disp);font-size:16px;color:var(--neva);background:var(--chip);border-radius:7px;padding:3px 8px}
+.prose-story .story-sentence.open .enx{display:inline}.en-btn{border:1px solid var(--brick);border-radius:20px;background:transparent;color:var(--brick);font-size:11px;font-weight:800;padding:3px 9px;cursor:pointer;margin:0 5px}
+.discussion-row{padding:8px 0;border-bottom:1px dashed var(--line)}
+@media (max-width:590px){.question-stage{padding:17px}.rail-node{width:39px;height:39px}.homework-line{grid-template-columns:20px 94px 1fr;font-size:12px}.vocabulary-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.vocab-tile{min-height:150px}.choice-list,.builder-answer,.word-builder{margin-left:0}.inline-feedback{margin-left:0}.exercise-index{width:22px;height:22px}}
+</style></head><body>
+<div class="wrap">
+<header class="top"><span class="eyebrow">Sarah · Monday, 21 December 2026</span><h1>Past Simple · Finished actions in the past</h1><div class="meta">IELTS Academic · Listening · Vocabulary · Public relations</div></header>
+<nav class="tabs" role="tablist" aria-label="Lesson sections">
+<button class="tab" type="button" role="tab" aria-selected="true" data-p="p1">1. Warm-up</button>
+<button class="tab" type="button" role="tab" aria-selected="false" data-p="p2">2. Homework check</button>
+<button class="tab" type="button" role="tab" aria-selected="false" data-p="p3">3. Grammar</button>
+<button class="tab" type="button" role="tab" aria-selected="false" data-p="p4">4. Listening</button>
+<button class="tab" type="button" role="tab" aria-selected="false" data-p="p5">5. Vocabulary</button>
+<button class="tab" type="button" role="tab" aria-selected="false" data-p="p6">6. Speaking</button>
+<button class="tab" type="button" role="tab" aria-selected="false" data-p="p7">7. Translation · homework</button>
+</nav>
+<section class="panel" id="p1" role="tabpanel">
+<p class="lead"><span class="ielts">IELTS Speaking · Part 1</span>Six questions. Give <b>one answer + one detail</b> (a reason, example or extra information).</p>
+<div class="card"><h3>Interview line · Choose a number</h3><div class="question-rail" id="warmRail"></div><div class="question-stage" aria-live="polite"><div class="kicker" id="warmTopic">IELTS / SPEAKING / PART ONE</div><div class="question" id="warmQuestion">Choose a circle above to reveal your first question.</div><div class="prompt" id="warmHint">One answer + one detail.</div></div><div class="progress-note"><span id="warmCount">0 / 6 discussed</span><span>No long speeches — just 2 natural sentences.</span></div></div>
+</section>
+<section class="panel" id="p2" role="tabpanel" hidden>
+<p class="lead">Check your <b>Your Sentences</b> homework from <b>16 December</b>. Read your own 12 sentences aloud and correct the tense if needed.</p>
+<div class="card"><h3>Your Sentences · 12 sentences</h3><div class="note-card">4 affirmative (+), 4 negative (−), 4 questions (?) — <b>2 Present Simple + 2 Present Continuous</b> in each group. Remember the rules for non-action verbs.</div><div class="homework-grid" id="homeworkGrid"></div><div class="actions"><button class="action-btn secondary" type="button" id="copyHomework">COPY MY 12 SENTENCES</button><span id="homeworkCopyStatus" class="pstat"></span></div></div>
+</section>
+<section class="panel" id="p3" role="tabpanel" hidden>
+<p class="lead">New grammar: <b>Past Simple</b> for finished events in the past. Learn the time indicators and how to make <b>+, − and ?</b> sentences.</p>
+<div class="card"><h3>Reminder · Past Simple</h3>
+<div class="note-card"><strong>When?</strong> We use the Past Simple for a <b>completed action</b> at a finished time in the past. <em>We visited the museum yesterday.</em> The visit is finished.</div>
+<div class="grammar-grid">
+<div class="cell"><strong>Time indicators</strong>yesterday · last week / month / year · two days ago · in 2022 · when I was younger · on Monday (when that Monday is in the past)</div>
+<div class="cell"><strong>Affirmative (+)</strong>Subject + <b>V-ed / 2nd form</b><div style="margin-top:6px"><i>They developed a plan yesterday.<br>She took notes during the talk.</i></div></div>
+<div class="cell"><strong>Negative (−)</strong>Subject + <b>didn't + base verb</b><div style="margin-top:6px"><i>We didn't visit the gallery.<br>He didn't take notes.</i></div></div>
+<div class="cell"><strong>Questions (?)</strong>(Question word) + <b>did + subject + base verb</b>?<div style="margin-top:6px"><i>Did you look at the poster?<br>Why did she leave early?</i></div></div>
+</div>
+<div class="note-card" style="margin-top:12px"><b>Remember:</b> after <b>did / didn't</b>, always use the <b>base form</b>: <i>Did she <b>go</b>?</i> (not <s>Did she went?</s>) · <i>He didn't <b>ask</b>.</i> (not <s>didn't asked</s>).<br><b>Spelling:</b> work → worked; live → lived; study → studied; stop → stopped.</div>
+<h4>Common irregular verbs · First steps</h4>
+<div class="tscroll"><table class="reference"><thead><tr><th>Infinitive</th><th>Past Simple</th><th>Infinitive</th><th>Past Simple</th></tr></thead><tbody>
+<tr><td>go</td><td><b>went</b></td><td>have</td><td><b>had</b></td></tr>
+<tr><td>take</td><td><b>took</b></td><td>say</td><td><b>said</b></td></tr>
+<tr><td>tell</td><td><b>told</b></td><td>meet</td><td><b>met</b></td></tr>
+<tr><td>see</td><td><b>saw</b></td><td>make</td><td><b>made</b></td></tr>
+<tr><td>get</td><td><b>got</b></td><td>write</td><td><b>wrote</b></td></tr>
+<tr><td>come</td><td><b>came</b></td><td>leave</td><td><b>left</b></td></tr>
+</tbody></table></div>
+<div class="note-card" style="margin-top:12px"><b>To be is different:</b> I / he / she / it <b>was</b>; we / you / they <b>were</b>. Negative: <b>wasn't / weren't</b>. Question: <b>Was she…? Were they…?</b> We do not use <i>did</i> with <i>was/were</i>.</div>
+</div>
+<div class="card"><h3>Exercise 1 · Past tense detective</h3><p class="instr">Choose the correct option in context. Watch for irregular forms and questions.</p><div id="g1"></div></div>
+<div class="card"><h3>Exercise 2 · A student diary</h3><p class="instr">Write the missing form. The answer turns green or red as you type; CHECK also shows your total.</p><div id="g2"></div><div class="actions"><button class="action-btn" type="button" data-score="g2">CHECK ALL</button><span id="g2score" class="pstat"></span></div></div>
+<div class="card"><h3>Exercise 3 · Find and correct the mistake</h3><p class="instr">Write the <b>complete corrected sentence</b>, not just the changed verb. Feedback appears as you type.</p><div id="g3"></div><div class="actions"><button class="action-btn" type="button" data-score="g3">CHECK ALL</button><span id="g3score" class="pstat"></span></div></div>
+<div class="card"><h3>Exercise 4 · Build the sentence</h3><p class="instr">Click the words in the correct order. Click a selected word to return it to the bank.</p><div id="g4"></div></div>
+</section>
+<section class="panel" id="p4" role="tabpanel" hidden>
+<p class="lead"><span class="ielts">IELTS Academic · Listening practice</span>Listen to an announcement about a university museum excursion and do two IELTS-style tasks. This is a short practice, not a full mock exam.</p>
+<div class="card"><h3>University museum visit · Announcement</h3><p class="instr">Read the questions first. Then listen and complete the tasks. Use the transcript after your first attempt.</p>
+<div class="audio-box"><button type="button" id="audioPlay">▶ Play</button><button type="button" id="audioPause" class="secondary">⏸ Pause</button><button type="button" id="audioStop" class="secondary">■ Stop</button><select id="audioVoice" aria-label="Choose an English voice"><option value="">Default English voice</option></select><select id="audioRate" aria-label="Playback speed"><option value="0.82">Slow</option><option value="0.94" selected>Normal</option><option value="1.05">Faster</option></select><span class="audio-info" id="audioStatus">Ready</span></div>
+<div class="actions"><button class="action-btn secondary" type="button" id="transcriptToggle">SHOW TRANSCRIPT</button></div><div class="transcript" id="transcript" hidden></div></div>
+<div class="card"><h3>Task 1 · Note completion</h3><p class="instr">Write <b>NO MORE THAN ONE WORD AND/OR A NUMBER</b> for each answer.</p><div class="readinglike"><strong>University Museum Visit</strong><div id="l1"></div></div><div class="actions"><button class="action-btn" type="button" data-score="l1">CHECK ALL</button><span id="l1score" class="pstat"></span></div></div>
+<div class="card"><h3>Task 2 · Multiple choice</h3><p class="instr">Choose ONE answer for each question. You will see feedback straight away.</p><div id="l2"></div></div>
+</section>
+<section class="panel" id="p5" role="tabpanel" hidden>
+<p class="lead">14 words and expressions. Flip the cards for Russian translations, listen to pronunciation, then practise meaning in context.</p>
+<div class="card"><h3>Vocabulary · Word cards</h3><div class="vocabulary-grid" id="vocabCards"></div></div>
+<div class="card"><h3>Exercise 1 · The right phrase in the situation</h3><p class="instr">Choose the option that sounds natural in the sentence. Feedback is immediate.</p><div id="v1"></div></div>
+<div class="card"><h3>Exercise 2 · Complete the messages</h3><p class="instr">Complete each message with a word or phrase from the box. Feedback is immediate.</p><div class="wordbank">museum · at first · effectively · look at · have lunch · most of all</div><div id="v2"></div><div class="actions"><button class="action-btn" type="button" data-score="v2">CHECK ALL</button><span id="v2score" class="pstat"></span></div></div>
+<div class="card"><h3>Discussion · Two questions</h3><div class="discussion-row">1. Do you usually take notes during university lectures? What helps you remember information?</div><div class="discussion-row">2. What can PR specialists do to make information easy for the public to understand?</div></div>
+</section>
+<section class="panel" id="p6" role="tabpanel" hidden>
+<p class="lead"><span class="ielts">IELTS Speaking · Part 2</span>Prepare for one minute and speak for 1–2 minutes. This topic connects everyday communication with public relations.</p>
+<div class="card"><h3>Task card</h3><div class="cue"><p class="cue-t" id="cueTitle"></p><p class="cue-s">You should say:</p><ul id="cueBullets"></ul><p class="cue-s" id="cueFinish"></p></div>
+<div class="timer"><span class="clock" id="clock">1:00</span><button class="pbtn" type="button" id="tPrep">Preparation 1 min</button><button class="pbtn" type="button" id="tTalk">Speech 2 min</button><button class="pbtn sec" type="button" id="tStop">■ Stop</button><span class="pstat" id="tStat"></span></div>
+<div class="note">Use a simple story: <b>when → what you did → how people reacted → why it mattered</b>.</div></div>
+<div class="card"><h3>Plan your answer</h3><ol class="plan" id="splan"></ol></div><div class="card"><h3>Useful linking phrases</h3><ul class="phr" id="sphr"></ul></div><div class="card"><h3>Optional follow-up · Part 3</h3><ol class="qs" id="sPart3"></ol></div>
+</section>
+<section class="panel" id="p7" role="tabpanel" hidden>
+<p class="lead">Homework: translate the <b>short connected story</b> into English, using Past Simple (+, − and ?) and words from this lesson. Press EN to check one sentence at a time.</p>
+<div class="card"><h3>Translation · A university museum visit</h3><div class="prose-story" id="translationStory"></div></div>
+</section>
+</div>
+<script type="application/json" id="lesson-data">{"warm": [["Learning", "Do you prefer taking notes on paper or on your phone?", "Give one reason or example."], ["Films", "What kind of films do you usually watch?", "Give one reason or a recent example."], ["Plans", "Do you usually plan your day in advance?", "Mention a specific day or situation."], ["University", "What helps you concentrate during a university lecture?", "Give one practical example."], ["People", "Do you often ask other people for help?", "Say when you last needed help."], ["Communication", "Do you prefer talking to people face to face or sending messages?", "Explain your preference."]], "grammar1": [{"q": "Our team ___ the exhibition last Thursday.", "options": ["visited", "visits", "did visited"], "a": "visited", "why": "Last Thursday → finished action → visited."}, {"q": "___ you take notes during the lecture yesterday?", "options": ["Did", "Do", "Were"], "a": "Did", "why": "Past Simple question: Did + subject + base form."}, {"q": "She ___ to the museum because she felt unwell.", "options": ["didn't go", "didn't went", "doesn't go"], "a": "didn't go", "why": "After didn't use go, not went."}, {"q": "The guide ___ our group at ten o’clock.", "options": ["met", "meet", "did met"], "a": "met", "why": "Meet is irregular: meet → met."}, {"q": "Where ___ you have lunch after the excursion?", "options": ["did", "were", "do"], "a": "did", "why": "Question word + did + subject + have."}, {"q": "We ___ for extra time, but the organiser said no.", "options": ["asked", "ask", "did asked"], "a": "asked", "why": "Finished action in the past: asked."}, {"q": "The visitors ___ at the poster carefully.", "options": ["looked", "look", "were look"], "a": "looked", "why": "Regular verb: look → looked."}], "grammar2": [{"q": "On Monday our group ___ (develop) a new plan for the event.", "a": ["developed"], "why": "Monday → past event, regular verb → developed."}, {"q": "We ___ (not / have) lunch at the university café yesterday.", "a": ["didn't have", "did not have"], "why": "Negative: did not + have."}, {"q": "___ (you / ask) the guide for advice after the tour?", "a": ["did you ask"], "why": "Question: Did you ask…?"}, {"q": "At first, our teacher ___ (say) that the plan was too long.", "a": ["said"], "why": "Say → said (irregular)."}, {"q": "The museum ___ (close) at six last Saturday.", "a": ["closed"], "why": "Past time + regular verb → closed."}, {"q": "Why ___ (they / change) the timetable yesterday?", "a": ["did they change"], "why": "Why did they change…?"}, {"q": "I ___ (take) notes rather than record the talk.", "a": ["took"], "why": "Take → took (irregular)."}, {"q": "The presentation ___ (not / start) on time.", "a": ["didn't start", "did not start"], "why": "didn’t + start (base form)."}], "grammar3": [{"bad": "We didn’t went to the museum yesterday.", "a": ["we didn't go to the museum yesterday", "we did not go to the museum yesterday"], "model": "We didn't go to the museum yesterday.", "why": "After didn’t, use the base form go."}, {"bad": "Did she asked you for help?", "a": ["did she ask you for help"], "model": "Did she ask you for help?", "why": "Did + subject + ask."}, {"bad": "The students taked notes during the lecture.", "a": ["the students took notes during the lecture"], "model": "The students took notes during the lecture.", "why": "Take → took, not taked."}, {"bad": "Where you had lunch last Friday?", "a": ["where did you have lunch last friday"], "model": "Where did you have lunch last Friday?", "why": "Where + did + subject + have."}, {"bad": "Our company not develop the poster last week.", "a": ["our company didn't develop the poster last week", "our company did not develop the poster last week"], "model": "Our company didn't develop the poster last week.", "why": "Negative: didn’t + develop."}, {"bad": "At first, I ask the speaker for advice yesterday.", "a": ["at first i asked the speaker for advice yesterday"], "model": "At first, I asked the speaker for advice yesterday.", "why": "Past finished action → asked."}], "grammar4": [{"label": "(+) we / develop / a plan / yesterday", "parts": ["We", "developed", "a", "plan", "yesterday."], "why": "Regular verb: developed."}, {"label": "(?) why / she / leave / early / last night", "parts": ["Why", "did", "she", "leave", "early", "last", "night?"], "why": "Why did she leave …?"}, {"label": "(−) they / not / have lunch / after the talk", "parts": ["They", "didn't", "have", "lunch", "after", "the", "talk."], "why": "didn’t + have."}, {"label": "(+) the guide / tell / us / about / the museum", "parts": ["The", "guide", "told", "us", "about", "the", "museum."], "why": "Tell → told."}, {"label": "(?) you / look at / the timetable / yesterday", "parts": ["Did", "you", "look", "at", "the", "timetable", "yesterday?"], "why": "Did + base verb look."}, {"label": "(−) I / not / take notes / on Monday", "parts": ["I", "didn't", "take", "notes", "on", "Monday."], "why": "didn’t + take."}], "vocab": [["plan for", "/ˈplæn fɔː/", "prepare for a possible event or situation", "We planned for bad weather before the trip.", "предусматривать; готовиться к чему-либо"], ["that (conjunction)", "/ðæt/", "introduces information or an idea someone says or thinks", "She said that the museum opened at ten.", "что (союз)"], ["take notes", "/ˌteɪk ˈnəʊts/", "write down important points", "I took notes during the meeting.", "делать заметки"], ["effectively", "/ɪˈfektɪvli/", "in a way that produces good results", "The team worked effectively together.", "эффективно"], ["develop", "/dɪˈveləp/", "create or improve something over time", "They developed a plan for the campaign.", "разрабатывать; развивать"], ["museum", "/mjuˈziːəm/", "a place that displays objects of history, art or science", "We visited the museum on Saturday.", "музей"], ["at first", "/æt ˈfɜːst/", "at the beginning, before things changed", "At first, I felt nervous.", "сначала; поначалу"], ["ask somebody to do something", "/ɑːsk ˈsʌmbədi tə duː ˈsʌmθɪŋ/", "request that a person performs an action", "I asked the guide to repeat the address.", "попросить кого-либо что-либо сделать"], ["ask somebody for something", "/ɑːsk ˈsʌmbədi fə ˈsʌmθɪŋ/", "request a thing, information or help from a person", "I asked the lecturer for advice.", "попросить у кого-либо что-либо"], ["most of all", "/ˌməʊst əv ˈɔːl/", "more than anything else", "Most of all, I enjoyed the discussion.", "больше всего"], ["have lunch", "/hæv ˈlʌntʃ/", "eat a meal in the middle of the day", "We had lunch after the excursion.", "обедать"], ["rather than", "/ˈrɑːðə ðən/", "instead of; showing a preference for one option", "We chose to walk rather than take a taxi.", "а не; вместо того чтобы"], ["manner", "/ˈmænə/", "the way in which somebody speaks or behaves", "She spoke in a friendly manner.", "манера, способ"], ["look at", "/ˈlʊk æt/", "direct your eyes towards something", "Look at the poster on the wall.", "смотреть на"]], "vocab1": [{"q": "During the lecture, Anna wrote down the most important facts. Anna ___.", "options": ["took notes", "had lunch", "looked at"], "a": "took notes", "why": "Take notes = write important information."}, {"q": "The students asked the organiser ___ the start time.", "options": ["for", "to", "at"], "a": "for", "why": "Ask somebody for information / advice."}, {"q": "I asked my groupmate ___ the poster before Friday.", "options": ["to finish", "for finishing", "finish"], "a": "to finish", "why": "Ask somebody to do something."}, {"q": "We chose to visit the gallery ___ stay in the hotel.", "options": ["rather than", "at first", "most of all"], "a": "rather than", "why": "Rather than contrasts two choices."}, {"q": "The team ___ a communication plan last month.", "options": ["developed", "looked at", "had lunch"], "a": "developed", "why": "Develop a plan = create and improve it."}, {"q": "We need to ___ delays before the trip.", "options": ["plan for", "take notes", "have lunch"], "a": "plan for", "why": "Plan for possible problems or delays."}, {"q": "The guide spoke in a very polite ___.", "options": ["manner", "museum", "lunch"], "a": "manner", "why": "Manner = the way somebody behaves/speaks."}, {"q": "She said ___ the event finished at four.", "options": ["that", "rather than", "at first"], "a": "that", "why": "That introduces a reported statement."}], "vocab2": [{"q": "We visited a small ___ to see an exhibition about local history.", "a": ["museum"], "why": "Museum = building with historical or artistic exhibits."}, {"q": "___, I did not understand the task, but then the guide explained it.", "a": ["at first"], "why": "At first = at the beginning."}, {"q": "The student explained the process clearly and ___.", "a": ["effectively"], "why": "Effectively = with good results."}, {"q": "The visitors stopped to ___ the old photographs.", "a": ["look at"], "why": "Look at + object."}, {"q": "We decided to ___ at the university café after the tour.", "a": ["have lunch"], "why": "Have lunch = eat a midday meal."}, {"q": "I enjoyed the exhibition, but ___ I liked the interactive room.", "a": ["most of all"], "why": "Most of all = above everything else."}], "listen1": [{"q": "The museum visit takes place on ___ January.", "a": ["9", "nine", "9th"], "why": "The speaker says 9 January."}, {"q": "Students should meet at the ___ entrance.", "a": ["south"], "why": "Meet at the south entrance."}, {"q": "The first talk begins at ___ a.m.", "a": ["10", "ten", "10:00"], "why": "The first talk begins at ten."}, {"q": "Students should bring a notebook to take ___.", "a": ["notes"], "why": "Bring a notebook to take notes."}, {"q": "The group has lunch in the museum ___.", "a": ["cafe", "café"], "why": "The lunch place is the museum café."}], "listen2": [{"q": "Why did the organiser change the meeting point?", "options": ["The main entrance is being repaired.", "The buses are running late.", "The museum is closed on Mondays."], "a": "The main entrance is being repaired.", "why": "The recording says the main entrance is under repair."}, {"q": "What was difficult during the earlier visit?", "options": ["The signs were unclear.", "The lunch was expensive.", "The exhibition was too short."], "a": "The signs were unclear.", "why": "Visitors found the signs difficult to follow."}, {"q": "What did the team create after that visit?", "options": ["A simpler information sheet.", "An online museum shop.", "A poster competition."], "a": "A simpler information sheet.", "why": "They developed a simpler information sheet."}, {"q": "What does the speaker ask students to do?", "options": ["Ask the guide for help if needed.", "Leave their notebooks at home.", "Come after the first talk."], "a": "Ask the guide for help if needed.", "why": "The speaker invites questions and says to ask the guide for help."}], "listening_script": "Good morning, everyone. This is a reminder about the university museum visit on 9 January. Please meet at the south entrance at nine thirty. We changed the meeting point because the main entrance is being repaired. Our first talk begins at ten o'clock, so please arrive on time. Bring a small notebook to take notes during the talk. After the tour, we will have lunch in the museum café. We organised a similar visit last month. At first, some visitors found the signs difficult to follow, so our student team developed a simpler information sheet. This time, we also planned for unexpected delays. If you have questions, please ask the guide for help. Most of all, we want everyone to enjoy the visit and learn something useful. Thank you, and see you on Saturday.", "speaking": {"title": "Describe a time when you shared useful information with other people.", "bullets": ["what the information was about", "who you shared it with", "how you shared or explained it"], "finish": "and explain why it was important to share this information.", "plan": [["Start with the situation", "I’d like to talk about a time when I helped my groupmates…"], ["Say what happened", "We needed information about… / The organiser asked us to…"], ["Explain what you did", "I took notes, checked the details and told everyone…"], ["Explain the result", "After that, people understood the plan and…"], ["Finish with your opinion", "I learned that clear communication is important because…"]], "phrases": ["To begin with…", "At first…", "After that…", "For example…", "Most importantly…", "In the end…"], "follow": ["Why is clear communication important at university?", "How can organisations share information effectively?", "Do you think written messages are always better than spoken explanations?"]}, "homework_translation": [["В прошлую пятницу наша группа разработала план экскурсии в музей.", "Last Friday, our group developed a plan for a museum excursion."], ["Сначала мы предусмотрели плохую погоду и взяли зонты.", "At first, we planned for bad weather and took umbrellas."], ["Я попросила одногруппницу сделать плакат, а преподавателя попросила дать совет.", "I asked my groupmate to make a poster and asked our teacher for advice."], ["Во время встречи я делала заметки и узнала, что чёткая информация помогает людям.", "During the meeting, I took notes and learned that clear information helps people."], ["После экскурсии мы не обедали в музее, а пошли в кафе рядом.", "After the excursion, we didn’t have lunch at the museum; we went to a nearby café instead."], ["Экскурсовод говорил очень дружелюбно. Тебе понравилась экскурсия?", "The guide spoke in a very friendly manner. Did you enjoy the excursion?"]]}</script><script>
+(function(){
+'use strict';
+const D=JSON.parse(document.getElementById('lesson-data').textContent);
+const $=id=>document.getElementById(id);
+const E=(tag,cls,content)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(content!==undefined)a.textContent=content;return a;};
+const normal=s=>String(s||'').toLowerCase().replace(/[‘’ʼ`]/g,"'").replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();
+const match=(v,allowed)=>!!normal(v)&&allowed.some(a=>normal(a)===normal(v));
+function shuffle(items){let a=items.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+let timer=null;
+function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+function stopSound(){if('speechSynthesis' in window){speechSynthesis.cancel();}}
+const tabs=Array.from(document.querySelectorAll('nav.tabs button'));
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{let yes=x===b;x.setAttribute('aria-selected',yes?'true':'false');$(x.dataset.p).hidden=!yes;});stopSound();window.scrollTo({top:0,behavior:'smooth'});}));
+// IELTS warm-up: six numbered interview stations.
+const visited=new Set();let active=-1;
+function chooseWarm(i){visited.add(i);active=i;document.querySelectorAll('.rail-node').forEach((x,j)=>{x.classList.toggle('done',visited.has(j));x.classList.toggle('active',i===j);});$('warmTopic').textContent=(i+1)+' / 6  ·  '+D.warm[i][0];$('warmQuestion').textContent=D.warm[i][1];$('warmHint').textContent='Answer + one detail. '+D.warm[i][2];$('warmCount').textContent=visited.size+' / 6 discussed';}
+D.warm.forEach((x,i)=>{const b=E('button','rail-node',String(i+1));b.type='button';b.setAttribute('aria-label','Open question '+(i+1)+': '+x[0]);b.addEventListener('click',()=>chooseWarm(i));$('warmRail').append(b);});
+// Previous homework: no fictitious model sentences, user reads her own.
+const sets=[['Affirmative (+)','affirmative'],['Negative (−)','negative'],['Questions (?)','question']];let count=1, homeRows=[];
+sets.forEach(([label,kind])=>{const group=E('div','homework-group');group.append(E('h4','',label));['Present Simple','Present Simple','Present Continuous','Present Continuous'].forEach(tense=>{const item=E('div','homework-line'),field=E('textarea');field.rows=2;field.placeholder=kind==='question'?'Your question…':'Your sentence…';field.setAttribute('aria-label','Homework sentence '+count+' '+tense+' '+kind);item.append(E('span','index',count+'.'),E('span','',tense),field);group.append(item);homeRows.push({tense,kind,field});count++;});$('homeworkGrid').append(group);});
+$('copyHomework').addEventListener('click',()=>{let lines=['Sarah · Homework check · 16 December 2026'];homeRows.forEach((x,i)=>lines.push((i+1)+'. '+x.kind+' / '+x.tense+': '+(x.field.value.trim()||'—')));const msg=lines.join('\n');if(navigator.clipboard?.writeText){navigator.clipboard.writeText(msg).then(()=>$('homeworkCopyStatus').textContent='Copied!').catch(()=>$('homeworkCopyStatus').textContent='Select and copy the answers manually.');}else{$('homeworkCopyStatus').textContent='Please copy the answers manually.';}});
+function feedback(container,text,good){const fb=container.querySelector('.inline-feedback');fb.textContent=text;fb.className='inline-feedback'+(good===true?' yes':good===false?' no':'');}
+function choiceSet(host,items){items.forEach((it,i)=>{const row=E('div','exercise-row');const line=E('div','exercise-label');line.append(E('span','exercise-index',i+1),E('div','exercise-body',it.q));row.append(line);const opts=E('div','choice-list');const fb=E('div','inline-feedback');shuffle(it.options).forEach(o=>{const b=E('button','',o);b.type='button';b.addEventListener('click',()=>{opts.querySelectorAll('button').forEach(x=>x.classList.remove('correct','incorrect'));const good=o===it.a;b.className=good?'correct':'incorrect';feedback(row,(good?'✓ Correct. ':'✕ Not quite. '+ 'Correct: '+it.a+'. ')+it.why,good);});opts.append(b);});row.append(opts,fb);$(host).append(row);});}
+function typedSet(host,items,wide=true){const refs=[];items.forEach((it,i)=>{const row=E('div','exercise-row');const line=E('div','exercise-label');const body=E('div','exercise-body');body.append(E('div','',it.q));const input=E('input','answer-input'+(wide?'':' compact'));input.type='text';input.autocomplete='off';input.spellcheck=false;input.setAttribute('aria-label','Answer '+(i+1));const fb=E('div','inline-feedback');function check(){let v=input.value;input.classList.remove('correct','incorrect');if(!v.trim()){fb.textContent='';return false;}const ok=match(v,it.a);input.classList.add(ok?'correct':'incorrect');fb.textContent=ok?'✓ Correct!':(it.model?'Try the complete corrected sentence.':'Check the verb form or phrase.');fb.className='inline-feedback '+(ok?'yes':'no');return ok;}
+input.addEventListener('input',check);body.append(input,fb);line.append(E('span','exercise-index',i+1),body);row.append(line);$(host).append(row);refs.push({input,check,it,row});});return refs;}
+function scoreGroup(btnId,ref,results){document.querySelectorAll('button[data-score="'+btnId+'"]').forEach(b=>b.addEventListener('click',()=>{let good=results.filter(x=>x.check()).length;$(btnId+'score').textContent=good+' / '+results.length+' correct';results.forEach(x=>{if(!x.input.value.trim())feedback(x.row,'Write your answer first.',false);else if(!match(x.input.value,x.it.a))feedback(x.row,'Correct answer: '+(x.it.model||x.it.a[0])+'. '+x.it.why,false);});}));}
+choiceSet('g1',D.grammar1);let g2=typedSet('g2',D.grammar2);scoreGroup('g2','g2',g2);
+const g3=D.grammar3.map(x=>({...x,q:'Correct the whole sentence: '+x.bad}));let g3r=typedSet('g3',g3);scoreGroup('g3','g3',g3r);
+// Word builders; accept only the correctly ordered complete sentence.
+D.grammar4.forEach((it,i)=>{const row=E('div','exercise-row');const line=E('div','exercise-label');line.append(E('span','exercise-index',i+1),E('div','exercise-body',it.label));row.append(line);const bank=E('div','word-builder'),ans=E('div','builder-answer'),fb=E('div','inline-feedback');const chips=shuffle(it.parts).map((w,j)=>{const btn=E('button','',w);btn.type='button';btn.addEventListener('click',()=>{if(btn.parentNode===bank){ans.append(btn);}else{bank.append(btn);}feedback(row,'',null);});bank.append(btn);return btn;});row.append(ans,bank,fb);const action=E('div','actions');const check=E('button','action-btn','CHECK');check.type='button';check.addEventListener('click',()=>{const v=Array.from(ans.children).map(x=>x.textContent).join(' ');const model=it.parts.join(' ');const ok=normal(v)===normal(model);feedback(row,ok?'✓ Correct!':('✕ Try again. Tip: '+it.why),ok);});const reveal=E('button','action-btn secondary','SHOW ANSWER');reveal.type='button';reveal.addEventListener('click',()=>{feedback(row,'Answer: '+it.parts.join(' '),null);});action.append(check,reveal);row.append(action);$('g4').append(row);});
+// Listening (using the browser's English speech voices).
+const audioText=D.listening_script;$('transcript').textContent=audioText;$('transcriptToggle').addEventListener('click',()=>{let show=$('transcript').hidden;$('transcript').hidden=!show;$('transcriptToggle').textContent=show?'HIDE TRANSCRIPT':'SHOW TRANSCRIPT';});
+const canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;let currentSpeech=null;
+function voices(){if(!canSpeak)return[];return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));}
+function populateVoices(){const box=$('audioVoice');const previous=box.value;box.replaceChildren(new Option('Default English voice',''));let all=voices();all.sort((a,b)=>{const rank=v=> (/en[-_]GB/i.test(v.lang)?0:1)+(/Google|Microsoft|Natural|Premium/i.test(v.name)?0:1);return rank(a)-rank(b)});all.forEach((v,i)=>box.add(new Option(v.name+' · '+v.lang,String(i))));if(previous&&Number(previous)<all.length)box.value=previous;}
+if(canSpeak){populateVoices();speechSynthesis.addEventListener?.('voiceschanged',populateVoices);}else $('audioStatus').textContent='This browser does not support spoken audio.';
+function speakWord(txt){if(!canSpeak)return;stopSound();let u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';u.rate=.88;let v=voices().find(x=>/en[-_]GB/i.test(x.lang))||voices()[0];if(v)u.voice=v;speechSynthesis.speak(u);}
+$('audioPlay').addEventListener('click',()=>{if(!canSpeak)return;stopSound();let u=new SpeechSynthesisUtterance(audioText);u.lang='en-GB';u.rate=Number($('audioRate').value)||.94;let list=voices();let idx=$('audioVoice').value;let v=idx===''?(list.find(x=>/en[-_]GB/i.test(x.lang))||list[0]):list[Number(idx)];if(v)u.voice=v;u.onstart=()=>$('audioStatus').textContent='Playing…';u.onend=()=>$('audioStatus').textContent='Finished';u.onerror=()=>$('audioStatus').textContent='Audio stopped or voice unavailable';currentSpeech=u;speechSynthesis.speak(u);});
+$('audioPause').addEventListener('click',()=>{if(!canSpeak)return;if(speechSynthesis.paused){speechSynthesis.resume();$('audioPause').textContent='⏸ Pause';$('audioStatus').textContent='Playing…';}else if(speechSynthesis.speaking){speechSynthesis.pause();$('audioPause').textContent='▶ Resume';$('audioStatus').textContent='Paused';}});
+$('audioStop').addEventListener('click',()=>{stopSound();$('audioPause').textContent='⏸ Pause';$('audioStatus').textContent='Stopped';});
+let l1=typedSet('l1',D.listen1,false);scoreGroup('l1','l1',l1);choiceSet('l2',D.listen2);
+// Vocabulary.
+D.vocab.forEach(w=>{const tile=E('div','vocab-tile');tile.tabIndex=0;tile.setAttribute('role','button');tile.setAttribute('aria-label','Flip vocabulary card: '+w[0]);const heading=E('div','term',w[0]);const speak=E('button','sound','▶');speak.type='button';speak.setAttribute('aria-label','Listen to '+w[0]);speak.addEventListener('click',e=>{e.stopPropagation();speakWord(w[0].replace('somebody','somebody').replace('(conjunction)',''));});heading.append(speak);tile.append(heading,E('div','phonetic',w[1]),E('div','definition',w[2]),E('div','example',w[3]),E('div','translation',w[4]));const flip=()=>tile.classList.toggle('flip');tile.addEventListener('click',flip);tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});$('vocabCards').append(tile);});
+choiceSet('v1',D.vocab1);let v2=typedSet('v2',D.vocab2,false);scoreGroup('v2','v2',v2);
+// Speaking cue card.
+$('cueTitle').textContent=D.speaking.title;D.speaking.bullets.forEach(t=>$('cueBullets').append(E('li','',t)));$('cueFinish').textContent=D.speaking.finish;
+D.speaking.plan.forEach(([a,b])=>{const li=E('li');li.append(E('b','',a+' — '),E('span','',b));$('splan').append(li);});D.speaking.phrases.forEach(x=>$('sphr').append(E('li','',x)));D.speaking.follow.forEach(x=>$('sPart3').append(E('li','',x)));
+function displayTime(n){$('clock').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
+function runTimer(sec,textDone){stopTimer();let left=sec;displayTime(left);$('clock').classList.remove('end');$('tStat').textContent='Running…';timer=setInterval(()=>{left=Math.max(0,left-1);displayTime(left);if(!left){stopTimer();$('clock').classList.add('end');$('tStat').textContent=textDone;}},1000);}
+$('tPrep').addEventListener('click',()=>runTimer(60,'Preparation finished. Start speaking!'));
+$('tTalk').addEventListener('click',()=>runTimer(120,'Speech time finished.'));
+$('tStop').addEventListener('click',()=>{stopTimer();$('tStat').textContent='Stopped';});
+// Translation homework: connected text WITHOUT numbering.
+D.homework_translation.forEach(([ru,en])=>{const item=E('span','story-sentence');item.append(document.createTextNode(ru+' '));const b=E('button','en-btn','EN');b.type='button';b.setAttribute('aria-label','Show English translation');b.addEventListener('click',()=>item.classList.toggle('open'));item.append(b,E('span','enx',en));$('translationStory').append(item,document.createTextNode(' '));});
+window.addEventListener('beforeunload',()=>{stopTimer();stopSound();});
+})();
+</script></body></html>
