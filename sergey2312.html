@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sergey · Wednesday, 23 December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+  /* Layout: one column of tabbed panels; each panel = lead line + stacked cards. Graphite + copper palette. */
+  :root{
+    color-scheme: light;
+    --paper:#F5F3F0; --card:#FFFFFF; --ink:#22201E; --soft:#625C56;
+    --line:#E2DDD7; --chip:#EFEAE4;
+    --acc:#B9531C; --acc-2:#8A6A55; --steel:#33557A;
+    --good:#23703E; --good-bg:#E6F3EA; --bad:#B03A2E; --bad-bg:#FBEAE7;
+    --f-disp:"Newsreader", Georgia, "Times New Roman", serif;
+    --f-body:"Manrope", -apple-system, "Segoe UI", sans-serif;
+    --r:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --paper:#181614; --card:#211E1B; --ink:#EEE9E3; --soft:#B3AAA1;
+      --line:#38322D; --chip:#2B2622;
+      --acc:#F0965F; --acc-2:#C7A58E; --steel:#8FB3DA;
+      --good:#7FD49A; --good-bg:#1A2E22; --bad:#F29A8F; --bad-bg:#352120;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --paper:#181614; --card:#211E1B; --ink:#EEE9E3; --soft:#B3AAA1;
+    --line:#38322D; --chip:#2B2622;
+    --acc:#F0965F; --acc-2:#C7A58E; --steel:#8FB3DA;
+    --good:#7FD49A; --good-bg:#1A2E22; --bad:#F29A8F; --bad-bg:#352120;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;}
+  .wrap{max-width:900px; margin:0 auto; padding-inline:16px; padding-block:22px 56px;}
+
+  header.top{display:flex; flex-direction:column; gap:4px; margin-bottom:18px;}
+  .eyebrow{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-2); font-weight:800;}
+  h1{font-family:var(--f-disp); font-weight:600; font-size:clamp(26px,5vw,36px); margin:0; line-height:1.1; text-wrap:balance;}
+  .meta{font-size:13.5px; color:var(--soft);}
+
+  nav.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:22px; border-bottom:1px solid var(--line); padding-bottom:12px;}
+  .tab{font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer; padding:8px 15px; border-radius:999px; border:none; background:var(--chip); color:var(--soft);}
+  .tab[aria-selected="true"]{background:var(--acc); color:var(--paper);}
+  .subs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+  .sub{font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; padding:6px 13px; border-radius:8px; border:1.5px solid var(--line); background:var(--card); color:var(--soft);}
+  .sub[aria-selected="true"]{border-color:var(--steel); color:var(--steel); background:var(--chip);}
+  button:focus-visible,input:focus-visible,select:focus-visible,.vc:focus-visible{outline:2px solid var(--steel); outline-offset:2px;}
+
+  .lead{font-size:15.5px; color:var(--soft); margin:0 0 16px;}
+  .ielts{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--steel); border:1.5px solid var(--steel); border-radius:6px; padding:1px 7px; margin-right:6px; vertical-align:1px;}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; margin-bottom:16px;}
+  .card h3{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-2); margin:0 0 12px; font-weight:800;}
+  .instr{font-size:14.5px; color:var(--soft); margin:-4px 0 14px;}
+
+  .ru{display:none; font-style:italic; color:var(--acc-2); font-size:14.5px;}
+  .ruopen .ru{display:block;}
+  .mini{font-family:inherit; font-size:10.5px; font-weight:800; letter-spacing:.08em; padding:4px 10px; border-radius:999px; cursor:pointer; background:transparent; color:var(--steel); border:1.2px solid var(--steel); white-space:nowrap; vertical-align:middle;}
+  .mini.on{background:var(--steel); color:var(--paper);}
+  .say{color:var(--acc); border-color:var(--acc); padding:4px 9px;}
+
+  /* warm-up: Interactive Dice Roller */
+  .dicebox{display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center;}
+  .dcol{display:flex; flex-direction:column; align-items:center; gap:10px;}
+  .die{width:96px; height:96px; border-radius:20px; border:2.5px solid var(--acc); background:var(--paper); color:var(--acc); font-size:58px; line-height:1; display:grid; place-items:center; cursor:pointer; box-shadow:0 6px 16px rgba(34,32,30,.12); user-select:none; transition:transform .25s ease;}
+  .die:hover{transform:scale(1.05);}
+  .die.roll{animation:dspin .45s ease;}
+  @keyframes dspin{
+    0%{transform:rotate(0deg) scale(1);}
+    50%{transform:rotate(180deg) scale(.86);}
+    100%{transform:rotate(360deg) scale(1);}
+  }
+  .drow{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;}
+  .dpip{width:38px; height:38px; border-radius:10px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-family:var(--f-disp); font-size:18px; font-weight:600; cursor:pointer; display:grid; place-items:center;}
+  .dpip.used{background:var(--chip); color:var(--acc-2);}
+  .dpip.active{border-color:var(--acc); background:var(--acc); color:var(--paper);}
+  .qpanel{min-height:92px; display:flex; flex-direction:column; justify-content:center; gap:7px; border:2px solid var(--acc); border-radius:14px; padding:16px 18px; background:var(--paper);}
+  .qpanel .n{font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--acc-2);}
+  .qpanel .t{font-family:var(--f-disp); font-size:21px; line-height:1.3;}
+  .fstat{font-size:13px; color:var(--soft); margin-top:10px;}
+  @media (max-width:560px){ .dicebox{grid-template-columns:1fr; justify-items:center;} }
+
+  .qs{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; counter-reset:w;}
+  .qs li{counter-increment:w; display:flex; gap:10px; align-items:flex-start;}
+  .qs li::before{content:counter(w); flex:0 0 auto; width:24px; height:24px; margin-top:3px; display:grid; place-items:center; border-radius:50%; background:var(--chip); color:var(--acc); font-size:12px; font-weight:800;}
+  .qs .q{font-family:var(--f-disp); font-size:19px;}
+
+  /* grammar theory */
+  .use{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  .use li{background:var(--chip); border-radius:11px; padding:12px 15px;}
+  .use .name{font-weight:800; color:var(--acc);}
+  .use .ind{display:block; font-size:13.5px; color:var(--soft); margin-top:3px;}
+  .use .eg{display:block; font-family:var(--f-disp); font-size:16.5px; margin-top:4px;}
+  .sc{display:flex; flex-direction:column; gap:15px;}
+  .scg{border-left:3px solid var(--acc-2); padding-left:13px;}
+  .scg .sign{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-2); font-weight:800; margin-bottom:6px;}
+  .scg .row{display:flex; gap:12px; flex-wrap:wrap; align-items:baseline; padding:5px 0; border-bottom:1px dashed var(--line);}
+  .scg .row:last-child{border-bottom:none;}
+  .scg .form{min-width:min(280px,100%); font-weight:800; color:var(--acc); font-size:15.5px;}
+  .scg .eg{font-family:var(--f-disp); font-size:16px;}
+  .note{margin-top:13px; background:var(--chip); border-radius:10px; padding:11px 14px; font-size:14.5px; color:var(--soft);}
+  .note b{color:var(--acc);}
+  .tscroll{overflow-x:auto;}
+
+  /* two-column table */
+  .vs{width:100%; border-collapse:collapse; font-size:15px;}
+  .vs th{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; padding:9px 10px; text-align:left; border-bottom:2px solid var(--line);}
+  .vs th.pp{color:var(--acc);} .vs th.ps{color:var(--steel);}
+  .vs td{padding:10px; border-bottom:1px solid var(--line); vertical-align:top; width:50%;}
+  .vs td b{display:block; font-family:var(--f-disp); font-size:16.5px; font-weight:600; margin-top:3px;}
+  .vs tr td:first-child{border-right:1px solid var(--line);}
+  .rule{font-size:13.5px; color:var(--soft);}
+
+  /* exercise items */
+  ol.items{list-style:none; counter-reset:q; margin:0; padding:0; display:flex; flex-direction:column; gap:14px;}
+  ol.items > li{counter-increment:q; display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap;}
+  ol.items > li::before{content:counter(q); flex:0 0 auto; width:24px; height:24px; margin-top:4px; display:grid; place-items:center; border-radius:50%; background:var(--chip); color:var(--acc); font-size:12px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .qbody{flex:1 1 240px; min-width:0;}
+  .qtext{font-size:16px;}
+  .btns{display:flex; gap:6px; flex:0 0 auto; margin-top:3px; flex-wrap:wrap;}
+  input.gap{font-family:inherit; font-size:15px; width:150px; max-width:100%; padding:5px 10px; border-radius:7px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink);}
+  input.gap.wide{width:100%; margin-top:6px;}
+  .chk{font-family:inherit; font-size:11px; font-weight:800; letter-spacing:.06em; cursor:pointer; padding:5px 12px; border-radius:999px; background:var(--acc); color:var(--paper); border:1.5px solid var(--acc);}
+  .ans{font-family:inherit; font-size:11px; font-weight:800; letter-spacing:.06em; cursor:pointer; padding:5px 12px; border-radius:999px; background:transparent; color:var(--acc); border:1.5px solid var(--acc);}
+  .opts{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;}
+  .opts button{font-family:inherit; font-size:14.5px; font-weight:700; cursor:pointer; padding:5px 14px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); text-align:left;}
+  .opts button.pick-ok{background:var(--good); border-color:var(--good); color:var(--paper);}
+  .opts button.pick-no{background:var(--bad); border-color:var(--bad); color:var(--paper);}
+  .fb{display:none; margin-top:7px; border-radius:9px; padding:9px 11px; font-size:14.5px; line-height:1.5;}
+  li.done .fb{display:block;}
+  .fb.ok{background:var(--good-bg);} .fb.no{background:var(--bad-bg);} .fb.show{background:var(--chip);}
+  .fb .right{font-weight:800; display:block; margin-bottom:3px;}
+  .fb.ok .right{color:var(--good);} .fb.no .right{color:var(--bad);} .fb.show .right{color:var(--acc);}
+  .fb .rurow{margin-top:6px; display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap;}
+  li.okrow input.gap{border-color:var(--good);} li.norow input.gap{border-color:var(--bad);}
+  .exfoot{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .copy{font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:7px 14px; border-radius:999px; border:1.5px solid var(--acc); background:transparent; color:var(--acc);}
+  .cmsg{font-size:13px; color:var(--soft);} .cmsg.ok{color:var(--good); font-weight:700;}
+
+  /* word order chips */
+  .wo-ans{min-height:42px; border:2px dashed var(--line); border-radius:10px; padding:6px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; background:var(--paper); margin-top:6px;}
+  .wo-bank{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+  .chipw{font-family:inherit; font-size:14.5px; font-weight:700; cursor:pointer; padding:5px 12px; border-radius:999px; border:1.5px solid var(--acc-2); background:var(--card); color:var(--ink);}
+  .wo-ans .chipw{background:var(--acc); color:var(--paper); border-color:var(--acc);}
+  li.okrow .wo-ans{border-color:var(--good);} li.norow .wo-ans{border-color:var(--bad);}
+
+  /* reading */
+  .read{font-size:17px; line-height:2.05;}
+  .read p{margin:0 0 14px;}
+  .read h4{font-family:var(--f-disp); font-size:22px; margin:0 0 4px;}
+  .read .pl{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:7px; background:var(--steel); color:var(--paper); font-weight:800; font-size:14px; margin-right:8px; vertical-align:2px;}
+
+  /* vocab cards */
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:11px;}
+  .vc{background:var(--chip); border:1px solid var(--line); border-radius:12px; padding:13px 14px; cursor:pointer; display:flex; flex-direction:column; gap:3px;}
+  .vc .en{font-family:var(--f-disp); font-size:20px; font-weight:600; line-height:1.15; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .vc .tr{font-size:13px; color:var(--acc-2);}
+  .vc .df{font-size:14px; color:var(--ink); line-height:1.4; margin-top:3px;}
+  .vc .ex{font-size:13.5px; color:var(--soft); font-style:italic; line-height:1.4;}
+  .vc .rux{display:none; margin-top:7px; padding-top:7px; border-top:1px solid var(--line); font-size:15px; font-weight:800; color:var(--steel);}
+  .vc.flip .rux{display:block;}
+  .vc .tap{font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-2); margin-top:6px;}
+  .vc.flip .tap{display:none;}
+
+  /* speaking */
+  .cuecard{border:2px solid var(--acc); border-radius:12px; padding:14px 18px; background:var(--paper);}
+  .cuecard p{margin:0 0 6px;} .cuecard ul{margin:0 0 8px; padding-left:22px;}
+  .cue-t{font-family:var(--f-disp); font-size:20px; font-weight:600;}
+  .cue-s{color:var(--soft);}
+  .timer{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:14px;}
+  .clock{font-family:var(--f-disp); font-size:30px; font-weight:600; min-width:74px; font-variant-numeric:tabular-nums; color:var(--acc);}
+  .clock.end{color:var(--steel);}
+  .pbtn{font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; padding:8px 16px; border-radius:999px; border:none; background:var(--acc); color:var(--paper);}
+  .pbtn.sec{background:transparent; color:var(--acc); border:1.5px solid var(--acc);}
+  .pstat{font-size:13px; color:var(--soft); font-weight:700;}
+
+  /* story (translation) */
+  .story{font-size:17px; line-height:2.1;}
+  .story .enx{display:none; color:var(--acc); background:var(--chip); border-radius:6px; padding:2px 8px; font-family:var(--f-disp); font-size:17px;}
+  .story .sw.open .enx{display:inline;}
+  .story .mini{margin:0 6px;}
+
+  /* my 12 sentences (homework check) */
+  .mine h4{margin:0 0 10px; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-2);}
+  .mine .grp{margin-bottom:20px;}
+  .mrow{display:flex; gap:10px; align-items:center; margin-bottom:8px; flex-wrap:wrap;}
+  .mrow .sg{flex:0 0 auto; min-width:138px; height:28px; padding:0 10px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:var(--chip); color:var(--acc); font-size:12px; font-weight:800; letter-spacing:.04em;}
+  .mrow .sg.ps{color:var(--steel);}
+  .mrow input{flex:1 1 240px; min-width:0; font-family:inherit; font-size:15px; padding:7px 11px; border-radius:8px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink);}
+  .mrow input.ok{border-color:var(--good);} .mrow input.no{border-color:var(--bad);}
+  .mhint{font-size:13px; color:var(--bad); margin:-4px 0 8px 148px; display:none;}
+  .mhint.on{display:block;}
+  @media (max-width:560px){
+    .mhint{margin-left:0;}
+    .vs thead{display:none;}
+    .vs td{display:block; width:auto; border-right:none!important;}
+    .vs td::before{content:attr(data-t); display:block; font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; margin-bottom:4px;}
+    .vs td.pp::before{color:var(--acc);} .vs td.ps::before{color:var(--steel);}
+    .vs td.pp{border-bottom:1px dashed var(--line);}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+
+
+/* New lesson: gallery-style warm-up and responsive audio desk */
+body{background:var(--paper)}
+.wrap{max-width:930px}
+header.top{padding:8px 0 6px}
+header.top h1{font-size:clamp(28px,5vw,40px)}
+.panel[hidden],.gsub[hidden],.transcript[hidden]{display:none!important}
+nav.tabs{gap:7px;position:sticky;top:0;z-index:10;background:var(--paper);padding-top:7px;padding-bottom:12px}
+.tab{transition:background .16s ease}
+.tab:hover{filter:brightness(.96)}
+.card{box-shadow:0 4px 20px rgba(20,15,10,.018)}
+.eyebrow{font-size:11px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:15px}
+.exhibit{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:9px;cursor:pointer;text-align:left;min-width:0;color:var(--ink);font-family:inherit;transition:transform .15s,border-color .15s,background .15s}
+.exhibit:hover{transform:translateY(-2px);border-color:var(--acc)}
+.exhibit.active{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:-2px}
+.exhibit.seen .ex-label:after{content:'  ✓';color:var(--good)}
+.art{height:104px;border-radius:9px;background:#e7ddd3;position:relative;overflow:hidden;margin-bottom:8px}
+.art:before,.art:after{content:'';position:absolute;display:block}
+.exhibit:nth-child(1) .art{background:linear-gradient(145deg,#eadbd4,#bd9181)}
+.exhibit:nth-child(1) .art:before{width:90px;height:90px;border:17px solid #54332b;top:8px;left:28%;transform:rotate(-26deg)}
+.exhibit:nth-child(1) .art:after{height:95px;width:19px;background:#f6ece3;right:20%;top:-10px;transform:rotate(24deg)}
+.exhibit:nth-child(2) .art{background:#e3ddcf}
+.exhibit:nth-child(2) .art:before{left:20%;top:25px;width:60%;height:58px;background:repeating-linear-gradient(0deg,#8a604b 0 4px,transparent 4px 14px);border:5px solid #403b34;border-radius:8px}
+.exhibit:nth-child(2) .art:after{width:36px;height:36px;border-radius:50%;background:#af6946;right:18%;top:6px}
+.exhibit:nth-child(3) .art{background:#d9e2e0}
+.exhibit:nth-child(3) .art:before{inset:18px 24%;border:3px solid #385d65;border-radius:50% 50% 3px 3px;transform:rotate(-24deg)}
+.exhibit:nth-child(3) .art:after{height:9px;width:85px;background:#ad7256;top:47px;left:24%;transform:rotate(32deg)}
+.exhibit:nth-child(4) .art{background:#e9dfc6}
+.exhibit:nth-child(4) .art:before{left:23%;top:15px;border-left:55px solid transparent;border-right:55px solid transparent;border-bottom:80px solid #355b68}
+.exhibit:nth-child(4) .art:after{left:40%;top:47px;width:37px;height:37px;border-radius:50%;background:#d9a25f}
+.exhibit:nth-child(5) .art{background:#e2d9df}
+.exhibit:nth-child(5) .art:before{width:112px;height:80px;border:10px solid #845b74;border-radius:15px;transform:rotate(24deg);top:4px;left:18%}
+.exhibit:nth-child(5) .art:after{width:52px;height:52px;background:#ede4e7;border-radius:50%;top:16px;left:44%}
+.exhibit:nth-child(6) .art{background:#d8dfd8}
+.exhibit:nth-child(6) .art:before{height:106px;width:106px;border:3px solid #476051;border-radius:50%;left:25%;top:-1px}
+.exhibit:nth-child(6) .art:after{width:10px;height:120px;background:#ba784e;left:51%;top:-7px;transform:rotate(40deg)}
+.ex-label{font-size:12px;letter-spacing:.055em;text-transform:uppercase;font-weight:800;color:var(--acc-2)}
+.ex-name{display:block;font-family:var(--f-disp);font-size:19px;line-height:1.22;margin-top:2px}
+.gallery-question{min-height:118px;border-left:4px solid var(--acc);border-radius:12px;background:var(--chip);padding:17px 20px}
+.gallery-question .count{font-size:11px;letter-spacing:.1em;font-weight:800;color:var(--acc-2);text-transform:uppercase}
+.gallery-question .ask{font-family:var(--f-disp);font-size:23px;line-height:1.35;margin-top:6px}
+.progressline{margin-top:14px;height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+.progressline span{display:block;width:0;height:100%;background:var(--acc);transition:width .18s}
+.group-title{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-2);font-weight:800;margin-bottom:9px}
+.story-block{margin:0;line-height:2.05;font-size:17px}
+.story-line{display:inline;margin:0}
+.story-line .ru-line{display:inline}
+.story-line .en-line{display:none;color:var(--acc);font-family:var(--f-disp);background:var(--chip);border-radius:7px;padding:3px 6px}
+.story-line.show .en-line{display:inline}
+.story-line .mini{margin:0 7px}
+.choice-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.choice{font-family:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:7px 12px;color:var(--ink);font-size:14px;text-align:left}
+.choice:hover{border-color:var(--acc-2)}
+.choice.selected.good{background:var(--good-bg);border-color:var(--good)}
+.choice.selected.bad{background:var(--bad-bg);border-color:var(--bad)}
+.question-text{font-size:16px;white-space:pre-line}
+.feedback{display:none;margin-top:9px;border-radius:9px;padding:10px 12px;font-size:14px;background:var(--chip)}
+.feedback.open{display:block}
+.feedback.ok{background:var(--good-bg)}
+.feedback.no{background:var(--bad-bg)}
+.feedback strong{display:block;color:var(--acc)}
+.answer-input{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);padding:9px 12px;border-radius:9px;margin-top:9px;min-height:42px}
+.answer-input:focus{border-color:var(--acc)}
+.answer-input.correct{border-color:var(--good)}
+.answer-input.incorrect{border-color:var(--bad)}
+.item-actions{margin-top:9px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.result-banner{font-size:13px;color:var(--soft);margin-top:8px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+.vc{min-height:173px}
+.vc .en{font-size:19px}
+.vc .rux{color:var(--steel)}
+.audio-desk{border:1px solid var(--line);background:var(--chip);border-radius:14px;padding:19px}
+.audio-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.audio-symbol{height:51px;width:51px;border-radius:13px;background:var(--acc);color:white;display:grid;place-items:center;flex:none;font-size:24px}
+.audio-heading{font-family:var(--f-disp);font-size:23px;line-height:1.15}
+.audio-meta{font-size:13px;color:var(--soft);margin-top:4px}
+.player-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:13px}
+.audio-status{color:var(--soft);font-size:13px;margin-top:10px}
+.voice-settings{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.voice-settings label{font-size:12px;letter-spacing:.04em;color:var(--soft);font-weight:700}
+.voice-settings select{display:block;width:100%;margin-top:5px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px;font-family:inherit;font-size:13px}
+.transcript{margin-top:12px;padding:12px 15px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.65}
+.turn{margin:0 0 11px}
+.turn:last-child{margin-bottom:0}
+.turn strong{color:var(--acc-2)}
+.turn.current{background:var(--chip);border-radius:6px;padding:4px}
+.hint-note{font-size:12px;color:var(--soft);margin-top:7px}
+@media(max-width:650px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.art{height:83px}.voice-settings{grid-template-columns:1fr}.wrap{padding:14px 12px 36px}.card{padding:15px}.gallery-question .ask{font-size:20px}}
+@media(max-width:420px){nav.tabs{position:static}.ex-name{font-size:16px}.gallery{gap:8px}.art{height:76px}}
+
+
+/* 23 November: idea orbit warm-up / reading cards / new self-check formats */
+.orbit-layout{display:grid;grid-template-columns:minmax(270px,380px) 1fr;gap:20px;align-items:center}
+.orbit{width:100%;aspect-ratio:1;position:relative;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--card) 0 21%,transparent 21.5%),radial-gradient(circle at 50% 50%,transparent 0 38%,var(--line) 38.4% 38.9%,transparent 39.4% 61%,var(--line) 61.5% 62%,transparent 62.5%),linear-gradient(140deg,var(--chip),var(--paper));border:1px solid var(--line);max-width:380px;margin:auto}
+.orbit-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--f-disp);font-size:22px;line-height:1.05;text-align:center;color:var(--acc);pointer-events:none}
+.orbit-center small{display:block;font:700 9px var(--f-body);letter-spacing:.17em;text-transform:uppercase;color:var(--soft);margin-top:6px}
+.orbit-node{position:absolute;top:50%;left:50%;width:69px;height:69px;margin:-34.5px 0 0 -34.5px;border:2px solid var(--acc-2);background:var(--card);color:var(--ink);border-radius:22px;transform:translate(var(--x),var(--y)) rotate(-8deg);font-family:var(--f-body);cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;justify-content:center;align-items:center;transition:background .15s,border-color .15s,transform .15s}
+.orbit-node b{font:600 24px var(--f-disp);line-height:1}.orbit-node span{font-size:9px;letter-spacing:.05em;color:var(--soft);margin-top:2px}
+.orbit-node.active{background:var(--acc);border-color:var(--acc);color:var(--paper);transform:translate(var(--x),var(--y)) rotate(0deg) scale(1.09)}
+.orbit-node.active span{color:var(--paper)}
+.orbit-node.done:not(.active){border-color:var(--good)}
+.orbit-question{background:var(--chip);border-left:4px solid var(--acc);padding:20px;border-radius:12px;min-height:175px;display:flex;flex-direction:column;justify-content:center}
+.orbit-question .minor{font-size:11px;color:var(--acc-2);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.orbit-question .main{font:500 24px/1.35 var(--f-disp);margin:8px 0}
+.orbit-question .tip{font-size:12px;color:var(--soft)}
+.readtext{font:400 17px/1.95 var(--f-body)}.readtext p{margin:0 0 17px}.readtext p:last-child{margin-bottom:0}.para-tag{display:inline-grid;place-items:center;background:var(--steel);color:var(--paper);width:30px;height:30px;border-radius:9px;margin-right:10px;font-weight:800;font-size:13px}
+.puzzle-answer{min-height:54px;border-radius:10px;border:2px dashed var(--acc-2);background:var(--paper);padding:8px;display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.puzzle-bank{min-height:47px;display:flex;gap:7px;flex-wrap:wrap;padding-top:10px}
+.token{border:1px solid var(--acc-2);background:var(--card);color:var(--ink);border-radius:18px;font:700 13.5px var(--f-body);padding:7px 11px;cursor:pointer}
+.puzzle-answer .token{background:var(--acc);color:var(--paper);border-color:var(--acc)}
+.puzzle-answer.correct{border-color:var(--good)}.puzzle-answer.incorrect{border-color:var(--bad)}
+.check-note{font-size:12px;color:var(--soft);margin-top:7px}
+.answer-input.correct{background:var(--good-bg)}
+.story-block{font-size:17px;line-height:2.1}
+@media(max-width:760px){.orbit-layout{grid-template-columns:1fr}.orbit{width:min(100%,320px)}.orbit-question{min-height:120px}.orbit-question .main{font-size:21px}}
+
+/* 25 November: experiment control-panel warm-up */
+.lab-board{background:var(--chip);border:1px solid var(--line);border-radius:18px;padding:17px}
+.lab-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.lab-topline .unit{font-weight:800;letter-spacing:.11em;text-transform:uppercase;font-size:11px;color:var(--acc-2)}
+.lab-lights{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:11px}
+.lab-lights i{display:block;width:8px;height:8px;border-radius:50%;background:#b88665}
+.lab-lights i:nth-child(2){background:#8096a3}.lab-lights i:nth-child(3){background:#819d88}
+.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lab-key{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:119px;text-align:left;gap:9px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;cursor:pointer;font-family:inherit;position:relative;overflow:hidden}
+.lab-key:before{position:absolute;content:'';width:66px;height:66px;right:-16px;top:-18px;border:11px solid var(--line);border-radius:50%;opacity:.65}
+.lab-key:hover{border-color:var(--acc);transform:translateY(-1px)}
+.lab-key.active{background:var(--acc);border-color:var(--acc);color:white}
+.lab-key.active:before{border-color:rgba(255,255,255,.35)}
+.lab-key .key-num{font-size:10px;font-weight:800;letter-spacing:.1em;opacity:.68}
+.lab-key .key-label{font:600 18px/1.15 var(--f-disp);z-index:1}
+.lab-key .key-line{width:46px;height:4px;border-radius:12px;background:var(--acc-2)}
+.lab-key.active .key-line{background:var(--paper)}
+.lab-key.visited:not(.active) .key-num:after{content:'  ✓';color:var(--good)}
+.lab-screen{margin-top:14px;border-radius:13px;border:1px solid var(--line);background:var(--card);padding:19px 20px;min-height:132px}
+.lab-screen .screen-label{font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.11em;color:var(--acc-2)}
+.lab-screen .screen-question{font:500 23px/1.35 var(--f-disp);margin-top:9px}
+.lab-screen .screen-note{font-size:13px;color:var(--soft);margin-top:7px}
+.lab-steps{font-size:12px;color:var(--soft);display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.lab-steps .track{height:5px;background:var(--line);border-radius:99px;overflow:hidden;width:60%}
+.lab-steps .track span{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+@media(max-width:560px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-key{min-height:108px}.lab-screen .screen-question{font-size:20px}}
+
+/* Homework: learner-created Present Perfect Continuous sentences. */
+.own-sentences .grp{margin-bottom:22px}
+.own-sentences .grp:last-child{margin-bottom:0}
+.own-sentences h4{margin:0 0 5px}
+.own-sentences .group-instruction{font-size:13.5px;color:var(--soft);margin:0 0 12px}
+.own-sentences .mrow{display:flex;gap:12px;align-items:center;margin:0 0 9px}
+.own-sentences .mrow .sg{min-width:116px;white-space:nowrap}
+.own-sentences .mrow input{flex:1 1 auto;min-width:0}
+.own-sentences .mrow input:focus{border-color:var(--acc);outline:2px solid color-mix(in srgb,var(--acc) 14%,transparent)}
+.own-sentences .mhint{margin:-5px 0 9px 128px}
+.own-sentences .mhint.success{color:var(--good)}
+@media(max-width:560px){.own-sentences .mrow{align-items:stretch;flex-direction:column;gap:5px}.own-sentences .mrow .sg{align-self:flex-start}.own-sentences .mrow input{width:100%}.own-sentences .mhint{margin-left:0}}
+
+/* 27 November: new gallery-style warm-up visual */
+.gallery-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--acc-2);margin-bottom:12px}
+.poster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.poster-tile{position:relative;overflow:hidden;text-align:left;min-height:145px;border:1.5px solid var(--line);border-radius:15px;background:var(--chip);cursor:pointer;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transition:transform .16s,border .16s,box-shadow .16s}
+.poster-tile:hover{transform:translateY(-3px);box-shadow:0 5px 15px #00000012}
+.poster-tile.active{border:2px solid var(--acc);box-shadow:0 0 0 3px #ad68211c}
+.poster-tile .poster-art{font-size:37px;display:grid;place-items:center;height:76px;background:radial-gradient(circle at 32% 35%,#faf0db,#e2c7a4 48%,#a45b39 49%,#a45b39 52%,transparent 53%),linear-gradient(120deg,#8ba6b7,#e8e0d4);border-radius:10px}
+.poster-tile:nth-child(2) .poster-art{background:linear-gradient(40deg,#b2ccba 0 45%,#f2ddae 45% 70%,#a67c83 70%)}
+.poster-tile:nth-child(3) .poster-art{background:radial-gradient(circle at 65% 35%,#f8dba5 0 17%,transparent 18%),linear-gradient(135deg,#9da9c5 0 52%,#ad825c 52%)}
+.poster-tile:nth-child(4) .poster-art{background:linear-gradient(145deg,#e0d9d0 0 35%,#8e988a 35% 63%,#e3c27e 63%)}
+.poster-tile:nth-child(5) .poster-art{background:radial-gradient(circle at 50% 50%,#d7bfa8 0 26%,#788f9a 27% 40%,#e5dbc9 41%)}
+.poster-tile:nth-child(6) .poster-art{background:linear-gradient(110deg,#8d717c 0 30%,#d7b298 31% 62%,#9ab2ab 63%)}
+.poster-tile .poster-label{font-weight:800;font-size:12.5px;display:block;margin-top:10px}
+.poster-tile .poster-no{font-size:11px;color:var(--soft);letter-spacing:.06em}
+.poster-tile.visited::after{content:'✓';position:absolute;right:8px;top:8px;background:var(--card);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;color:var(--good);font-weight:800}
+.poster-stage{margin-top:16px;padding:17px;border-radius:12px;border:1.5px solid var(--acc);background:var(--paper);min-height:100px}
+.poster-stage .poster-idx{font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.1em;color:var(--acc-2)}
+.poster-stage .poster-prompt{font-family:var(--f-disp);font-size:23px;line-height:1.4;margin:7px 0}
+.gallery-note{font-size:12px;color:var(--soft);margin-top:9px}
+.tense-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tense-col{background:var(--chip);padding:14px 16px;border-radius:12px;min-width:0}
+.tense-col p{margin:9px 0;font-size:14px}
+.tense-name{color:var(--acc);text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.05em}
+.tense-name.continuous{color:var(--steel)}
+.tense-col .example{font-family:var(--f-disp);font-weight:600;font-size:18px;margin:10px 0 2px}
+.tense-col .explain{font-size:12px;color:var(--soft);margin:0 0 12px}
+.contrast-rows{display:flex;flex-direction:column;gap:9px;font-size:14px}
+.contrast-rows>div{padding:10px 12px;border-left:3px solid var(--acc);border-radius:4px;background:var(--chip)}
+.read-passage{font-size:16px;line-height:1.9}
+.read-passage p{margin:0 0 15px}
+.para-letter{display:inline-flex;border-radius:6px;background:var(--steel);color:var(--paper);height:23px;min-width:23px;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-right:9px}
+@media(max-width:600px){.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster-tile{min-height:120px}.poster-tile .poster-art{height:62px}.tense-grid{grid-template-columns:1fr}}
+
+/* 30 November: audio-mixer warm-up and clickable grammar word tiles */
+.poster-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.poster-tile{border-radius:12px;min-height:133px;border:1px solid var(--line);box-shadow:inset 0 0 0 1px var(--card);background:var(--chip);display:flex;align-items:flex-start;gap:9px;justify-content:flex-start;padding:13px;position:relative;overflow:hidden}
+.poster-tile .poster-art{width:50px;height:50px;border-radius:12px;background:var(--card);color:var(--acc);font-size:31px;display:grid;place-items:center;border:1px solid var(--line)}
+.poster-tile .poster-label{font-size:14px;line-height:1.2;margin-top:0;max-width:100%;color:var(--ink)}
+.poster-tile .poster-no{font-size:10px;color:var(--soft);letter-spacing:.09em}
+.poster-tile::before{content:'';position:absolute;left:0;right:0;bottom:0;height:7px;background:repeating-linear-gradient(90deg,var(--acc-2) 0 5px,transparent 5px 10px);opacity:.42}
+.poster-tile.active{background:var(--card);border-color:var(--acc)}
+.poster-tile.active::before{opacity:1;background:repeating-linear-gradient(90deg,var(--acc) 0 3px,transparent 3px 7px)}
+.poster-stage{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:14px}
+.poster-idx{font-size:12px;color:var(--acc);font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.poster-prompt{font-family:var(--f-disp);font-size:23px;line-height:1.3;margin-top:6px}
+.wo-bank,.wo-ans{display:flex;gap:7px;flex-wrap:wrap;align-items:center;min-height:44px;padding:8px;border:1.5px dashed var(--line);border-radius:10px;margin:6px 0 10px}
+.wo-ans{background:var(--chip)}
+.wo-bank{background:var(--card)}
+.chipw{font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:7px 11px;background:var(--card);color:var(--ink);border:1px solid var(--acc-2);border-radius:10px}
+.wo-ans .chipw{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.tiles-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--acc-2);font-weight:800;margin-top:11px}
+@media(max-width:600px){.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster-tile{min-height:118px}}
+
+/* 2 December: fresh question-trail warm-up and compact academic reading */
+.trail-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:800;letter-spacing:.07em;color:var(--acc-2);margin-bottom:20px}
+.trail-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;position:relative;margin:0 0 18px}
+.trail-track:before{content:"";position:absolute;z-index:0;height:5px;left:6%;right:6%;top:32px;background:linear-gradient(90deg,var(--acc),var(--steel));border-radius:8px;opacity:.5}
+.trail-stop{font-family:inherit;position:relative;z-index:1;cursor:pointer;display:flex;min-width:0;min-height:145px;align-items:center;flex-direction:column;justify-content:flex-start;gap:7px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:10px 5px;text-align:center;transition:background .2s,border-color .2s}
+.trail-stop:hover{border-color:var(--acc);background:var(--chip)}
+.trail-stop.active{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.trail-stop.visited .trail-number{background:var(--acc);color:white}
+.trail-symbol{font-size:21px;color:var(--acc);height:27px}
+.trail-number{display:grid;place-items:center;width:34px;height:34px;background:var(--chip);border:1.5px solid var(--acc);border-radius:50%;font-weight:800;font-size:13px}
+.trail-label{font-size:12px;line-height:1.2;font-weight:700;overflow-wrap:anywhere;min-height:30px}
+.trail-stage{border:2px solid var(--steel);border-radius:15px;background:var(--paper);min-height:135px;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.trail-topic{letter-spacing:.1em;color:var(--steel);font-size:11px;font-weight:800;text-transform:uppercase}
+.trail-question{font-family:var(--f-disp);font-size:23px;line-height:1.35}
+.trail-instruct{font-size:13px;color:var(--soft)}
+.read-hero{padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.read-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--steel);font-weight:800;margin-bottom:8px}
+.read-hero h3{font-size:27px;line-height:1.3;letter-spacing:0;text-transform:none;font-family:var(--f-disp);color:var(--ink);margin:0 0 5px}
+.read-sub{font-size:13px;color:var(--soft)}
+.reading-text{font-size:17px;line-height:1.9}
+.reading-text p{margin:0 0 15px}
+.para-label{font-family:var(--f-body);background:var(--steel);color:white;font-size:12px;font-weight:800;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;margin-right:10px;vertical-align:1px}
+@media(max-width:670px){.trail-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.trail-track:before{display:none}.trail-stop{min-height:112px}.trail-symbol{font-size:18px}.trail-stage{min-height:160px}.trail-question{font-size:21px}}
+
+/* 2 December revision: matching, two-step detective and reverse interview */
+.match-status{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 12px}
+.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.match-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.match-col-title{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--acc-2);margin-bottom:3px}
+.match-card{display:flex;align-items:flex-start;text-align:left;gap:9px;min-height:77px;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;line-height:1.5}
+.match-card:hover:not(:disabled),.lens-choice:hover{border-color:var(--acc)}
+.match-card.is-active{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.match-card.is-wrong{border-color:var(--bad);background:var(--bad-bg)}
+.match-card.is-matched{background:var(--good-bg);border-color:var(--good);color:var(--ink)}
+.match-card:disabled{opacity:1;cursor:default}
+.match-tag{flex:none;font-size:11px;font-weight:800;color:var(--acc);background:var(--chip);padding:3px 7px;border-radius:6px;min-width:24px;text-align:center}
+.match-card.is-matched .match-tag{background:var(--good);color:#fff}
+.match-info{margin-top:13px;font-size:14px;min-height:23px;color:var(--soft)}
+.match-info.positive{color:var(--good)}.match-info.negative{color:var(--bad)}
+.lens-case{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 13px;background:var(--card)}
+.lens-case-number{font-size:11px;letter-spacing:.1em;font-weight:800;color:var(--acc-2);text-transform:uppercase;margin-bottom:8px}
+.lens-prompt{font-size:16px;line-height:1.6;margin-bottom:14px}
+.lens-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lens-title{font-size:12px;color:var(--soft);font-weight:800;margin-bottom:7px}
+.lens-choices{display:flex;flex-direction:column;gap:7px}
+.lens-choice{width:100%;font:inherit;font-size:13.5px;line-height:1.4;padding:9px 11px;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:9px;text-align:left;cursor:pointer}
+.lens-choice.good{border-color:var(--good);background:var(--good-bg)}
+.lens-choice.bad{border-color:var(--bad);background:var(--bad-bg)}
+.lens-choice:disabled{opacity:1;cursor:default}
+.lens-feedback{font-size:13px;margin-top:12px;min-height:18px;color:var(--soft)}
+.lens-feedback.correct{color:var(--good);font-weight:700}
+.chat-case{background:var(--chip);border-radius:13px;padding:14px;margin-bottom:13px;border:1px solid var(--line)}
+.chat-label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);font-weight:800;margin-bottom:4px}
+.chat-reply{background:var(--card);border-radius:11px;padding:12px 14px;line-height:1.6;font-size:15px;margin-bottom:13px;border-left:3px solid var(--steel)}
+.chat-target{font-size:13px;color:var(--soft);margin-bottom:9px}
+.chat-answer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chat-answer input{flex:1 1 270px;min-width:0}
+.chat-feedback{font-size:13px;margin-top:10px;display:none;padding:9px 12px;border-radius:8px}
+.chat-feedback.open{display:block}.chat-feedback.ok{background:var(--good-bg);color:var(--good)}.chat-feedback.no{background:var(--bad-bg);color:var(--bad)}
+@media(max-width:670px){.match-grid,.lens-steps{grid-template-columns:1fr}.match-col{gap:7px}.match-card{min-height:56px}.lens-case{padding:12px}}
+</style><style>.scg:nth-child(1) .sign{color:var(--good)}.scg:nth-child(2) .sign{color:var(--bad)}.scg:nth-child(3) .sign{color:var(--steel)}.sc{margin-top:12px}.vc{min-height:120px}.ruopen > .ru{margin:8px 0}.story-block .en-line{font-size:16px}</style><style>
+.verb-table-wrap{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px}
+.verb-table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}
+.verb-table th{background:var(--chip);font-size:13px;font-weight:800;color:var(--soft)}
+.verb-table td,.verb-table th{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.verb-table td:nth-child(2){font-weight:800;color:var(--steel)}
+.verb-table td:nth-child(1){font-weight:700}
+.verb-table td small{display:block;color:var(--soft);font-size:12px;font-weight:500}
+.verb-table .focus-verb td{background:var(--chip)}
+.verb-table .focus-verb td:first-child{box-shadow:inset 3px 0 var(--acc)}
+.verb-table tr:last-child td{border-bottom:0}
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.word-output{min-height:44px;background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:10px;font-weight:700;word-break:break-word}
+.word-bank button:disabled{opacity:.35;cursor:default}
+@media(max-width:520px){.verb-table td,.verb-table th{padding:9px 8px;font-size:13px}}
+</style></head><body><div class="wrap"><header class="top"><span class="eyebrow">Sergey · Wednesday, 23 December 2026</span><h1>A Day at Work · Past Simple</h1><div class="meta">Past Simple · Listening · Vocabulary · Speaking</div></header><nav class="tabs" role="tablist"><button aria-selected="true" class="tab" data-p="p1">1. Warm-up</button><button aria-selected="false" class="tab" data-p="phw" type="button">2. Homework check</button><button aria-selected="false" class="tab" data-p="p2">3. Grammar</button><button aria-selected="false" class="tab" data-p="p3">4. Listening</button><button aria-selected="false" class="tab" data-p="p4">5. Vocabulary</button><button aria-selected="false" class="tab" data-p="p5">6. Speaking</button><button aria-selected="false" class="tab" data-p="p6">7. Translation · homework</button></nav><section class="panel" id="p1"><div class="card"><h3>Getting around · Five easy questions</h3><p class="instr">Answer with one short sentence. Use the model. (Ответь одним коротким предложением по образцу.)</p><ol class="qs"><li><div><span class="q">How do you usually get to the shops?</span><div class="note"><b>I go …</b><br/>by car / by bus / on foot</div></div></li><li><div><span class="q">How long does it take you to get there?</span><div class="note"><b>It takes me …</b><br/>five minutes / ten minutes / half an hour</div></div></li><li><div><span class="q">When do you usually have lunch?</span><div class="note"><b>I have lunch at …</b><br/>twelve / one / two</div></div></li><li><div><span class="q">How often do you go to a café?</span><div class="note"><b>I go to a café …</b><br/>once a week / twice a month / seldom</div></div></li><li><div><span class="q">What do you spend time on in the evening?</span><div class="note"><b>I spend time on …</b><br/>English / sport / housework / video games</div></div></li></ol></div></section><section class="panel" hidden="" id="phw"><div class="card"><h3>Translation · 21.12</h3><p class="instr">Check your translation. Press EN to compare. (Сравни свой перевод с образцом.)</p><div class="story-block" id="hw-story"></div></div></section><section class="panel" hidden="" id="p2"><p class="lead">Past Simple · Affirmative (+) · Regular &amp; irregular verbs</p><div class="subs"><button aria-selected="true" class="sub" data-s="s0">Theory</button><button aria-selected="false" class="sub" data-s="s1">Exercise 1</button><button aria-selected="false" class="sub" data-s="s2">Exercise 2</button><button aria-selected="false" class="sub" data-s="s3">Exercise 3</button><button aria-selected="false" class="sub" data-s="s4">Exercise 4</button></div><div class="gsub" id="s0"><div class="card"><h3>When do we use the Past Simple?</h3><ul class="use"><li><span class="name">A finished action in the past</span> <button class="mini rus" type="button">RUS</button><span class="ru">Законченное действие в прошлом. Оно произошло и завершилось до настоящего момента.</span><span class="eg">I watched a film yesterday.</span><span class="eg">She visited a friend last Saturday.</span><span class="eg">He went to a shop yesterday.</span></li></ul><div class="note"><b>PAST</b> <svg aria-label="A finished action before now" height="38" role="img" viewbox="0 0 280 30" width="100%"><path d="M8 16H268l-8 -5m8 5-8 5" fill="none" stroke="currentColor" stroke-width="1.5"></path><path d="M80 9l14 14m0-14L80 23" stroke="var(--acc)" stroke-width="3"></path><path d="M205 5v22" stroke="var(--steel)" stroke-width="2"></path><text fill="currentColor" font-size="9" x="211" y="10">NOW</text></svg><span>× Yesterday — finished action</span></div></div>
+<div class="card"><h3>Time indicators</h3><ul class="use"><li><span class="name">yesterday</span> — вчера<span class="eg">I worked yesterday.</span></li><li><span class="name">last + time</span> — прошлый / в прошлом<span class="ind">last night · last week · last month · last year · last Saturday</span><span class="eg">We visited a park last Saturday.</span></li><li><span class="name">time + ago</span> — назад<span class="ind">two days ago · a week ago · three years ago</span><span class="eg">He called me two days ago.</span></li><li><span class="name">in + past year</span> — в ... году<span class="eg">They moved in 2020.</span></li></ul></div>
+<div class="card"><h3>Scheme · Affirmative (+)</h3><div class="sc"><div class="scg"><div class="sign">Subject + V2 (Past Simple)</div><div class="row"><span class="form">Regular verbs · V1 + -ed / -d</span><span class="eg">I worked yesterday. · She worked yesterday.</span></div><div class="row"><span class="form">Irregular verbs · V2 from the table</span><span class="eg">I went to a shop. · She went to a shop.</span></div></div></div><div class="note"><b>Одинаковая форма для всех лиц.</b> Не добавляем -s после he / she / it и не ставим am / is / are перед смысловым глаголом. Для неправильных глаголов вторую форму нужно запомнить: go → went, buy → bought. Исключение из правила об одинаковой форме — глагол be (I/he/she/it was; you/we/they were).</div></div>
+<div class="card"><h3>Regular verbs · Spelling</h3><ul class="use"><li><span class="name">Most verbs: + ed</span><span class="eg">work → worked · watch → watched</span></li><li><span class="name">Verb ends in -e: + d</span><span class="eg">live → lived · like → liked</span></li><li><span class="name">Consonant + y: y → ied</span><span class="eg">study → studied · try → tried</span><span class="ind">Vowel + y: play → played</span></li><li><span class="name">Short stressed vowel + one final consonant: double it + ed</span><span class="eg">stop → stopped · plan → planned</span><span class="ind">Например, в коротких глаголах stop, plan. Конечные w, x, y не удваиваются.</span></li></ul></div><div class="card"><h3>Irregular verbs · 50 common verbs</h3><p class="instr">V1 — начальная форма. V2 — форма Past Simple. У неправильных глаголов не прибавляем -ed: их форму V2 запоминаем.</p><div class="note"><b>На этом уроке обрати внимание на выделенные 12 глаголов.</b> Остальные можно постепенно учить и использовать как справочник. У read написание одинаковое, а произношение меняется.</div><div class="verb-table-wrap"><table class="verb-table"><thead><tr><th scope="col">V1 · Base form</th><th scope="col">V2 · Past Simple</th><th scope="col">Russian</th></tr></thead><tbody><tr><td>be</td><td>was / were</td><td>быть</td></tr><tr><td>become</td><td>became</td><td>становиться</td></tr><tr><td>begin</td><td>began</td><td>начинать</td></tr><tr><td>break</td><td>broke</td><td>ломать</td></tr><tr><td>bring</td><td>brought</td><td>приносить</td></tr><tr><td>build</td><td>built</td><td>строить</td></tr><tr ><td>buy</td><td>bought</td><td>покупать</td></tr><tr><td>catch</td><td>caught</td><td>ловить; успевать на транспорт</td></tr><tr><td>choose</td><td>chose</td><td>выбирать</td></tr><tr class="focus-verb"><td>come</td><td>came</td><td>приходить, приезжать</td></tr><tr><td>cut</td><td>cut</td><td>резать</td></tr><tr class="focus-verb"><td>do</td><td>did</td><td>делать</td></tr><tr ><td>drink</td><td>drank</td><td>пить</td></tr><tr class="focus-verb"><td>drive</td><td>drove</td><td>водить машину, ехать</td></tr><tr ><td>eat</td><td>ate</td><td>есть</td></tr><tr><td>fall</td><td>fell</td><td>падать</td></tr><tr><td>feel</td><td>felt</td><td>чувствовать</td></tr><tr><td>find</td><td>found</td><td>находить</td></tr><tr><td>forget</td><td>forgot</td><td>забывать</td></tr><tr class="focus-verb"><td>get</td><td>got</td><td>получать, добираться</td></tr><tr><td>give</td><td>gave</td><td>давать</td></tr><tr class="focus-verb"><td>go</td><td>went</td><td>идти, ехать</td></tr><tr class="focus-verb"><td>have</td><td>had</td><td>иметь</td></tr><tr><td>hear</td><td>heard</td><td>слышать</td></tr><tr><td>keep</td><td>kept</td><td>хранить, держать</td></tr><tr><td>know</td><td>knew</td><td>знать</td></tr><tr class="focus-verb"><td>leave</td><td>left</td><td>уходить, уезжать</td></tr><tr><td>lose</td><td>lost</td><td>терять</td></tr><tr class="focus-verb"><td>make</td><td>made</td><td>делать, создавать</td></tr><tr ><td>meet</td><td>met</td><td>встречать, встречаться</td></tr><tr><td>pay</td><td>paid</td><td>платить</td></tr><tr><td>put</td><td>put</td><td>класть, ставить</td></tr><tr ><td>read <small>/riːd/</small></td><td>read <small>/red/</small></td><td>читать</td></tr><tr><td>ride</td><td>rode</td><td>ездить верхом / на велосипеде</td></tr><tr><td>run</td><td>ran</td><td>бежать</td></tr><tr><td>say</td><td>said</td><td>говорить, сказать</td></tr><tr class="focus-verb"><td>see</td><td>saw</td><td>видеть</td></tr><tr><td>sell</td><td>sold</td><td>продавать</td></tr><tr><td>send</td><td>sent</td><td>отправлять</td></tr><tr><td>sit</td><td>sat</td><td>сидеть</td></tr><tr><td>sleep</td><td>slept</td><td>спать</td></tr><tr><td>speak</td><td>spoke</td><td>говорить</td></tr><tr class="focus-verb"><td>spend</td><td>spent</td><td>тратить, проводить время</td></tr><tr><td>stand</td><td>stood</td><td>стоять</td></tr><tr><td>swim</td><td>swam</td><td>плавать</td></tr><tr class="focus-verb"><td>take</td><td>took</td><td>брать</td></tr><tr><td>tell</td><td>told</td><td>рассказывать, сообщать</td></tr><tr><td>think</td><td>thought</td><td>думать</td></tr><tr class="focus-verb"><td>wear</td><td>wore</td><td>носить (одежду)</td></tr><tr ><td>write</td><td>wrote</td><td>писать</td></tr></tbody></table></div></div></div><div class="gsub" hidden="" id="s1"><div class="card"><h3>Exercise 1 · Choose the past form</h3><p class="instr">Choose the correct verb form to complete the sentence. (Выбери правильную форму глагола в Past Simple.)</p><ol class="items" id="g1"></ol><div class="exfoot" data-for="g1"></div></div></div><div class="gsub" hidden="" id="s2"><div class="card"><h3>Exercise 2 · Change to the Past Simple</h3><p class="instr">Rewrite each sentence using the new time expression in brackets. Write the whole sentence. (Перепиши всё предложение в Past Simple, используй указанный индикатор времени.)</p><ol class="items" id="g2"></ol><div class="exfoot" data-for="g2"></div></div></div><div class="gsub" hidden="" id="s3"><div class="card"><h3>Exercise 3 · Correct the mistake</h3><p class="instr">Each sentence has one incorrect verb form. Write only the correct form. (В каждом предложении неверная форма глагола. Впиши только правильную форму.)</p><ol class="items" id="g3"></ol><div class="exfoot" data-for="g3"></div></div></div><div class="gsub" hidden="" id="s4"><div class="card"><h3>Exercise 4 · Complete the story</h3><p class="instr">Choose the appropriate verb from the word bank and write its past form. Use each verb once. (Выбери подходящий глагол из списка и впиши его вторую форму. Каждый глагол используй один раз.)</p><div class="note"><b>Word bank:</b> spend · notice · get · wear · order · walk</div><ol class="items" id="g4"></ol><div class="exfoot" data-for="g4"></div></div></div></section><section class="panel" hidden="" id="p3"><div class="card"><h3>A day at work</h3><div class="audio-desk"><div class="audio-head"><div class="audio-symbol">♫</div><div><div class="audio-heading">A day at work</div><div class="audio-meta">Listen twice · A1</div></div></div><div class="voice-settings"><label>English voice<select id="voice"></select></label><label>Speed<select id="speed"><option value="0.8">Slow</option><option value="0.95">Normal</option></select></label></div><div class="player-controls"><button class="pbtn" id="play">▶ Play</button><button class="pbtn sec" id="pause">Ⅱ Pause</button><button class="pbtn sec" id="stop">■ Stop</button><button class="pbtn sec" id="trans">Transcript</button></div><div aria-live="polite" class="audio-status" id="astatus">Ready</div><div class="transcript" hidden="" id="transcript">Yesterday, Max wore a warm sweater and went to work by car. It took him twenty minutes to get to the office. He spent two hours on a report. After work, he walked along a different street and noticed a small café. He stopped there and had tea. He got home at seven.</div></div></div><div class="card"><h3>Exercise 1 · Choose the answer</h3><p class="instr">Listen and choose the correct answer. (Послушай и выбери правильный ответ.)</p><ol class="items" id="r1"></ol><div class="exfoot" data-for="r1"></div></div><div class="card"><h3>Exercise 2 · Complete the sentences</h3><p class="instr">Listen again. Write the missing word or phrase. (Впиши пропущенное слово или выражение.)</p><div class="note">Word bank: tea · different · sweater · report · noticed</div><ol class="items" id="r2"></ol><div class="exfoot" data-for="r2"></div></div></section><section class="panel" hidden="" id="p4"><div class="card"><h3>Flashcards · 16 words and expressions</h3><div class="cards" id="cards"></div><div class="note"><b>It takes me / him / you + time + to + verb</b><br/>It takes me 2 hours to make a report. — Мне требуется 2 часа, чтобы составить отчёт.<br/>It takes him 20 minutes to get to work. — Ему требуется 20 минут, чтобы добраться до работы.<br/><b>Past Simple:</b> It took him 20 minutes to get to work yesterday.<br/>После to — начальная форма глагола. Меняется только take: takes → took.</div></div><div class="card"><h3>Exercise 1 · Words in context</h3><p class="instr">Choose a word or phrase from the word bank and write it into the sentence. (Выбери подходящее слово или выражение и впиши его.)</p><div class="note"><b>Word bank:</b> different · minute · by car · spend time on · notice · get to · sweater · a lot of</div><ol class="items" id="v2"></ol><div class="exfoot" data-for="v2"></div></div><div class="card"><h3>Exercise 2 · Choose the right word</h3><p class="instr">Choose the word or expression that fits the sentence. (Выбери подходящее слово или выражение.)</p><ol class="items" id="v1"></ol><div class="exfoot" data-for="v1"></div></div></section><section class="panel" hidden="" id="p5"><div class="card"><h3>Speaking · My day yesterday</h3><p class="instr">Choose one option or use your own idea. (Закончи предложение. Можно выбрать готовый вариант или придумать свой.)</p><div class="cuecard"><p><b>1.</b> Yesterday I went to … <span class="cue-s">(work / a shop / a café)</span></p><p><b>2.</b> It took me … to get there. <span class="cue-s">(five minutes / twenty minutes / an hour)</span></p><p><b>3.</b> Yesterday evening, I spent … on … <span class="cue-s">(an hour on English / twenty minutes on housework / a lot of time on a game)</span></p></div></div></section><section class="panel" hidden="" id="p6"><div class="card"><h3>Translation</h3><div class="story-block" id="tr-story"></div></div></section></div><script>(()=>{'use strict';const $=id=>document.getElementById(id);
+const nodes=selector=>[...document.querySelectorAll(selector)];
+const create=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
+const norm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘`]/g,"'").replace(/[.,!?;:«»“”]/g,' ').replace(/\s+/g,' ').trim();
+const accepted=item=>Array.isArray(item.a)?item.a:[item.a];
+function makeStory(id,story){const root=$(id);story.forEach(([ru,en],i)=>{const wrapper=create('span','story-line'),r=create('span','ru-line',ru),b=create('button','mini','EN'),e=create('span','en-line',en);b.type='button';b.setAttribute('aria-label','Reveal English sentence '+(i+1));b.setAttribute('aria-pressed','false');b.onclick=()=>{const open=wrapper.classList.toggle('show');b.classList.toggle('on',open);b.setAttribute('aria-pressed',String(open));};wrapper.append(r,b,e);root.append(wrapper,document.createTextNode(' '));});}
+function render(id,items,label){const root=$(id),getters=[];items.forEach((item,i)=>{const li=create('li'),body=create('div','qbody'),result=create('div','feedback');body.append(create('div','question-text',item.q));let input=null,selected='';function feedback(ok,reveal=false){result.className='feedback open '+(reveal?'':(ok?'ok':'no'));const solution=accepted(item)[0];result.replaceChildren(create('strong','',reveal?'Answer: '+solution:(ok?'Correct!':'Not quite. Correct answer: '+solution)));if(item.ex)result.append(create('div','',item.ex));}
+if(item.tiles){const out=create('div','word-output'),bank=create('div','word-bank'),chosen=[],btns=[];out.setAttribute('aria-live','polite');function refresh(){selected=chosen.map(i=>item.tiles[i]).join(' ');out.textContent=selected||'Click the words in order…';btns.forEach((b,i)=>b.disabled=chosen.includes(i));if(chosen.length===item.tiles.length){feedback(accepted(item).some(ans=>norm(ans)===norm(selected)));}else result.classList.remove('open');}item.tiles.forEach((word,index)=>{const b=create('button','choice',word);b.type='button';b.onclick=()=>{chosen.push(index);refresh();};btns.push(b);bank.append(b);});const actions=create('div','item-actions');const undo=create('button','chk','UNDO'),reset=create('button','ans','RESET');undo.type=reset.type='button';undo.onclick=()=>{chosen.pop();refresh();};reset.onclick=()=>{chosen.length=0;refresh();};actions.append(undo,reset);body.append(out,bank,actions);refresh();}
+else if(item.opts){const group=create('div','choice-grid'),btns=[];item.opts.forEach(option=>{const b=create('button','choice',option);b.type='button';b.onclick=()=>{selected=option;const ok=norm(option)===norm(accepted(item)[0]);btns.forEach(x=>x.classList.remove('selected','good','bad'));b.classList.add('selected',ok?'good':'bad');feedback(ok);};group.append(b);btns.push(b);});body.append(group);}
+else{input=create('input','answer-input');input.type='text';input.autocomplete='off';input.spellcheck=false;input.placeholder=['g2'].includes(id)?'Write the complete sentence…':'Type the missing word / verb form…';input.setAttribute('aria-label','Answer '+(i+1));function check(){selected=input.value.trim();const ok=!!selected&&accepted(item).some(ans=>norm(ans)===norm(selected));input.classList.toggle('correct',ok);input.classList.toggle('incorrect',!ok);feedback(ok);}input.addEventListener('input',()=>{selected=input.value.trim();const ok=!!selected&&accepted(item).some(ans=>norm(ans)===norm(selected));input.classList.toggle('correct',ok);input.classList.remove('incorrect');if(ok)feedback(true);else result.classList.remove('open');});input.addEventListener('keydown',e=>{if(e.key==='Enter')check();});const a=create('div','item-actions'),checkBtn=create('button','chk','CHECK');checkBtn.type='button';checkBtn.onclick=check;a.append(checkBtn);body.append(input,a);}
+const actions=create('div','item-actions'),reveal=create('button','ans','ANSWER');reveal.type='button';reveal.onclick=()=>feedback(false,true);actions.append(reveal);body.append(actions,result);li.append(body);root.append(li);getters.push(()=>selected||(input?input.value.trim():'')||'—');});addCopy(id,label,getters);}
+function addCopy(id,label,getters){const footer=document.querySelector('.exfoot[data-for="'+id+'"]');if(!footer)return;const b=create('button','copy','Скопировать мои ответы'),msg=create('span','cmsg');b.type='button';b.onclick=async()=>{const out=['Sergey · 23.12 · '+label,'',...getters.map((get,i)=>i+1+'. '+get())].join('\n');try{await navigator.clipboard.writeText(out);msg.textContent='Скопировано';msg.className='cmsg ok';}catch(e){const tmp=create('textarea');tmp.value=out;document.body.append(tmp);tmp.select();try{document.execCommand('copy');msg.textContent='Скопировано';msg.className='cmsg ok';}catch(err){msg.textContent='Копирование недоступно';}tmp.remove();}};footer.append(b,msg);}
+
+
+
+
+const sets={"g1": [{"q": "Yesterday he ___ to work by car.", "a": "went", "ex": "go → went", "opts": ["goes", "goed", "went"]}, {"q": "She ___ a red sweater last Saturday.", "a": "wore", "ex": "wear → wore", "opts": ["wore", "wear", "weared"]}, {"q": "They ___ a small café two days ago.", "a": "visited", "ex": "visit → visited", "opts": ["visits", "visited", "visit"]}, {"q": "It ___ me fifteen minutes to get home yesterday.", "a": "took", "ex": "take → took", "opts": ["takes", "taked", "took"]}, {"q": "We ___ along a river last Sunday.", "a": "walked", "ex": "walk → walked", "opts": ["walked", "walk", "walks"]}, {"q": "He ___ two hours on his report yesterday.", "a": "spent", "ex": "spend → spent", "opts": ["spended", "spent", "spends"]}], "g2": [{"q": "I get to work at eight every day. (yesterday)", "a": ["I got to work at eight yesterday.", "Yesterday I got to work at eight.", "I got to work at 8 yesterday.", "Yesterday I got to work at 8."], "ex": "get → got"}, {"q": "She wears a black sweater every Monday. (last Monday)", "a": ["She wore a black sweater last Monday.", "Last Monday she wore a black sweater."], "ex": "wear → wore"}, {"q": "We walk along the river every Sunday. (last Sunday)", "a": ["We walked along the river last Sunday.", "Last Sunday we walked along the river."], "ex": "walk → walked"}, {"q": "He makes a report every week. (last week)", "a": ["He made a report last week.", "Last week he made a report."], "ex": "make → made"}, {"q": "They play tennis every Saturday. (last Saturday)", "a": ["They played tennis last Saturday.", "Last Saturday they played tennis."], "ex": "play → played"}, {"q": "I have lunch at a café every day. (yesterday)", "a": ["I had lunch at a café yesterday.", "Yesterday I had lunch at a café."], "ex": "have → had"}], "g3": [{"q": "He goed to the gym yesterday.", "a": "went", "ex": "He went to the gym yesterday."}, {"q": "She spended a lot of time on English last week.", "a": "spent", "ex": "She spent a lot of time on English last week."}, {"q": "We noticedd a bus two minutes ago.", "a": "noticed", "ex": "We noticed a bus two minutes ago."}, {"q": "It taked him an hour to get home last night.", "a": "took", "ex": "It took him an hour to get home last night."}, {"q": "They stoped near a shop yesterday.", "a": "stopped", "ex": "They stopped near a shop yesterday."}, {"q": "I buyed a sweater last week.", "a": "bought", "ex": "I bought a sweater last week."}], "g4": [{"q": "Last Saturday, Nick ___ a warm sweater.", "a": "wore", "ex": "wear → wore"}, {"q": "He ___ to the city centre by car.", "a": "got", "ex": "get → got"}, {"q": "He ___ along a busy street.", "a": "walked", "ex": "walk → walked"}, {"q": "He ___ a new café near a park.", "a": "noticed", "ex": "notice → noticed"}, {"q": "He ___ a cup of coffee there.", "a": "ordered", "ex": "order → ordered"}, {"q": "He ___ a lot of time in the city centre that afternoon.", "a": "spent", "ex": "spend → spent"}], "r1": [{"q": "Where did Max go yesterday?", "a": "To work.", "ex": "He went to work by car.", "opts": ["To a park.", "To work.", "To a shop."]}, {"q": "How did he get to work?", "a": "By car.", "ex": "He went to work by car.", "opts": ["By bus.", "On foot.", "By car."]}, {"q": "How long did it take him to get to the office?", "a": "Twenty minutes.", "ex": "It took him twenty minutes.", "opts": ["Twenty minutes.", "Ten minutes.", "One hour."]}, {"q": "What did Max do after work?", "a": "He walked along a street.", "ex": "He walked along a different street.", "opts": ["He watched a film.", "He walked along a street.", "He played tennis."]}, {"q": "When did Max get home?", "a": "At seven.", "ex": "He got home at seven.", "opts": ["At five.", "At seven.", "At nine."]}], "r2": [{"q": "Max wore a warm ___.", "a": "sweater", "ex": "He wore a warm sweater."}, {"q": "He spent two hours on a ___.", "a": "report", "ex": "He spent two hours on a report."}, {"q": "He walked along a ___ street.", "a": "different", "ex": "He walked along a different street."}, {"q": "He ___ a small café.", "a": "noticed", "ex": "He noticed a small café."}, {"q": "He stopped there and had ___.", "a": "tea", "ex": "He stopped there and had tea."}], "v2": [{"q": "I wear a warm ___ in winter.", "a": "sweater", "ex": "Sweater = свитер."}, {"q": "I usually go to work ___. I drive my own car.", "a": "by car", "ex": "By car = на машине."}, {"q": "How do you ___ the office in the morning?", "a": "get to", "ex": "Get to = добираться до."}, {"q": "Please wait a ___.", "a": "minute", "ex": "A minute = минута."}, {"q": "We like ___ kinds of music.", "a": "different", "ex": "Different = разный."}, {"q": "I ___ English every evening.", "a": "spend time on", "ex": "Spend time on = тратить время на."}, {"q": "I often ___ small details.", "a": "notice", "ex": "Notice = замечать."}, {"q": "She has ___ books at home.", "a": "a lot of", "ex": "A lot of = много."}], "v1": [{"q": "I need ___ time to finish this report.  (больше)", "a": "more", "ex": "More = больше.", "opts": ["different", "a lot of", "more"]}, {"q": "It ___ me two hours to make a report.", "a": "takes", "ex": "It takes me + время + to + глагол.", "opts": ["spends", "gets", "takes"]}, {"q": "How many ___ do you go to the gym each week? (раз)", "a": "times", "ex": "Time = раз; times = раз (мн. число).", "opts": ["minutes", "times", "days"]}, {"q": "We like to ___ the river for exercise.", "a": "walk along", "ex": "Walk along = идти вдоль.", "opts": ["get to", "walk along", "wear"]}, {"q": "We drank tea at a ___.", "a": "café", "ex": "Café = кафе.", "opts": ["sweater", "café", "report"]}, {"q": "___ do you usually get up? At seven.", "a": "When", "ex": "When = когда.", "opts": ["How", "More", "When"]}, {"q": "I ___ warm clothes in winter.", "a": "wear", "ex": "Wear = носить (одежду).", "opts": ["wear", "notice", "walk along"]}, {"q": "___ do you get to work? By car.", "a": "How", "ex": "How = как.", "opts": ["When", "How", "Different"]}]};
+const HW=[["Вчера утром Олег выпил горячий чай и пошёл в парк.", "Yesterday morning, Oleg drank hot tea and went to the park."], ["Он медленно гулял вдоль реки.", "He walked slowly along the river."], ["Он встретил друга, и они пошли в кафе.", "He met a friend, and they went to a café."], ["Олег заказал кофе, потому что хотел согреться.", "Oleg ordered coffee because he wanted to warm up."], ["Потом он поехал домой на автобусе.", "Then he took a bus home."]];
+const TR=[["Вчера утром Антон надел свитер и поехал в центр города на машине.", "Yesterday morning, Anton put on a sweater and went to the city centre by car."], ["Ему потребовалось двадцать минут, чтобы добраться до центра.", "It took him twenty minutes to get to the city centre."], ["Он гулял вдоль реки и заметил новое кафе.", "He walked along the river and noticed a new café."], ["Он выпил кофе и потратил много времени на отчёт.", "He drank coffee and spent a lot of time on a report."], ["После этого он вернулся домой и отдохнул.", "After that, he returned home and relaxed."]];
+const WORDS=[{"w": "sweater", "ipa": "/ˈswetə/", "meaning": "a warm piece of clothing for the upper body", "ex": "He wore a warm sweater yesterday.", "ru": "свитер"}, {"w": "to spend time on", "ipa": "/spend taɪm ɒn/", "meaning": "to use time for something", "ex": "I spend time on English every day.", "ru": "тратить время на"}, {"w": "by car", "ipa": "/baɪ kɑː/", "meaning": "using a car for travel", "ex": "We went there by car.", "ru": "на машине"}, {"w": "more", "ipa": "/mɔː/", "meaning": "a greater amount or number", "ex": "I need more time.", "ru": "больше, ещё"}, {"w": "a lot of", "ipa": "/ə ˈlɒt əv/", "meaning": "many or much", "ex": "She has a lot of books.", "ru": "много"}, {"w": "to get to", "ipa": "/ɡet tuː/", "meaning": "to arrive at a place", "ex": "He got to work at nine.", "ru": "добираться до, прибывать в"}, {"w": "It takes me / him / you + time + to + V", "ipa": "/ɪt teɪks miː/", "meaning": "how much time someone needs to do something", "ex": "It takes me 2 hours to make a report.", "ru": "Мне / ему / тебе требуется определённое время, чтобы что-то сделать.", "say": "It takes me two hours to make a report."}, {"w": "minute", "ipa": "/ˈmɪnɪt/", "meaning": "sixty seconds", "ex": "I waited five minutes.", "ru": "минута"}, {"w": "to walk along", "ipa": "/wɔːk əˈlɒŋ/", "meaning": "to walk following a street, river or path", "ex": "We walked along the river.", "ru": "идти, гулять вдоль / по"}, {"w": "to notice", "ipa": "/ˈnəʊtɪs/", "meaning": "to see or become aware of something", "ex": "She noticed a new shop.", "ru": "замечать"}, {"w": "different", "ipa": "/ˈdɪfrənt/", "meaning": "not the same", "ex": "We like different films.", "ru": "разный, другой, отличающийся"}, {"w": "time (an occasion)", "ipa": "/taɪm/", "meaning": "one occasion when something happens", "ex": "I go to the gym three times a week.", "ru": "раз (в значении «один раз», «три раза»)", "say": "time"}, {"w": "café", "ipa": "/ˈkæfeɪ/", "meaning": "a place to have a drink or a light meal", "ex": "They went to a café.", "ru": "кафе"}, {"w": "when", "ipa": "/wen/", "meaning": "at what time; at the time that", "ex": "When do you get up?", "ru": "когда"}, {"w": "to wear", "ipa": "/weə/", "meaning": "to have clothes on your body", "ex": "I wear a sweater in winter.", "ru": "носить (одежду)"}, {"w": "how", "ipa": "/haʊ/", "meaning": "in what way", "ex": "How do you get to work?", "ru": "как, каким образом"}];
+makeStory('hw-story',HW);makeStory('tr-story',TR);Object.entries(sets).forEach(([id,items])=>render(id,items,({g1:'Grammar · Exercise 1',g2:'Grammar · Exercise 2',g3:'Grammar · Exercise 3',g4:'Grammar · Exercise 4',r1:'Listening · Exercise 1',r2:'Listening · Exercise 2',v2:'Vocabulary · Exercise 1',v1:'Vocabulary · Exercise 2'})[id]));
+nodes('.tab').forEach(btn=>btn.onclick=()=>{nodes('.tab').forEach(tab=>{const active=tab===btn;tab.setAttribute('aria-selected',String(active));$(tab.dataset.p).hidden=!active;});window.scrollTo({top:0,behavior:'smooth'});});
+nodes('.sub').forEach(btn=>btn.onclick=()=>{nodes('.sub').forEach(tab=>{const active=tab===btn;tab.setAttribute('aria-selected',String(active));$(tab.dataset.s).hidden=!active;});});
+nodes('.rus').forEach(b=>b.onclick=()=>{b.parentElement.classList.toggle('ruopen');b.classList.toggle('on');});
+WORDS.forEach(w=>{const c=create('div','vc');c.tabIndex=0;const label=create('div','en',w.w),b=create('button','mini say','▶');b.type='button';b.onclick=e=>{e.stopPropagation();if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((w.say||w.w.replace(/^to /,'')));u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u);}};label.append(b);c.append(label,create('div','tr',w.ipa),create('div','df','Meaning: '+w.meaning),create('div','ex','Example: '+w.ex),create('div','rux',w.ru),create('div','tap','Tap for Russian'));c.onclick=()=>c.classList.toggle('flip');c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click();}};$('cards').append(c);});
+
+
+const speechText="Yesterday, Max wore a warm sweater and went to work by car. It took him twenty minutes to get to the office. He spent two hours on a report. After work, he walked along a different street and noticed a small café. He stopped there and had tea. He got home at seven.";const chunks=speechText.match(/[^.!?]+[.!?]?/g).map(x=>x.trim()).filter(Boolean);let index=0,mode='idle',generation=0,voices=[];
+const supported='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+function loadVoices(){if(!supported)return;voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voices.sort((a,b)=>Number(/natural|online|google|premium/i.test(b.name))-Number(/natural|online|google|premium/i.test(a.name)));$('voice').replaceChildren();if(!voices.length){$('voice').append(new Option('Default English voice','-1'));}voices.forEach((v,i)=>$('voice').append(new Option(v.name+' · '+v.lang,i)));}
+function sayNext(token){if(token!==generation||mode!=='playing')return;if(index>=chunks.length){mode='idle';index=0;$('astatus').textContent='Finished';$('pause').textContent='Ⅱ Pause';return;}const u=new SpeechSynthesisUtterance(chunks[index]);u.lang='en-GB';u.rate=Number($('speed').value);const v=voices[Number($('voice').value)];if(v){u.voice=v;u.lang=v.lang;}u.onend=()=>{if(token===generation&&mode==='playing'){index++;sayNext(token);}};u.onerror=e=>{if(token===generation){mode='idle';$('astatus').textContent='Audio unavailable: try another English voice.';}};speechSynthesis.speak(u);$('astatus').textContent='Playing · '+(index+1)+' / '+chunks.length;}
+function stopAudio(){generation++;mode='idle';index=0;if(supported)speechSynthesis.cancel();$('pause').textContent='Ⅱ Pause';$('astatus').textContent='Stopped';}
+function playAudio(){if(!supported){$('astatus').textContent='Speech is not supported in this browser.';return;}if(mode==='playing')return;generation++;speechSynthesis.cancel();mode='playing';$('pause').textContent='Ⅱ Pause';sayNext(generation);}
+$('play').onclick=playAudio;$('stop').onclick=stopAudio;$('pause').onclick=()=>{if(mode==='paused'){playAudio();return;}if(mode!=='playing')return;generation++;mode='paused';speechSynthesis.cancel();$('pause').textContent='▶ Resume';$('astatus').textContent='Paused';};$('trans').onclick=()=>{const t=$('transcript');t.hidden=!t.hidden;$('trans').textContent=t.hidden?'Transcript':'Hide transcript';};if(supported){loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices);}else{$('astatus').textContent='Speech is not supported in this browser.';}nodes('.tab').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p!=='p3'&&mode!=='idle')stopAudio();}));
+
+})();</script></body></html>
