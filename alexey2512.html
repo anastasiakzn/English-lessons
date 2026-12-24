@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Interactive English lesson for Alexey — 25 December 2026"><title>Alexey · 25 December 2026</title>
+<style>
+:root{
+  --paper:#F2F7F6;--sheet:#FFFFFF;--ink:#1F2D33;--soft:#5E6E73;
+  --blue:#0E7C7B;--blue-pale:#E6F3F1;--mark:#FFD166;--orange:#E9A23B;--sky:#3E7CC9;
+  --ok:#2E7D5B;--okbg:#E3F1EA;--bad:#B33A3A;--badbg:#F7E4E4;--line:#DCE7E5;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Manrope","Segoe UI",Arial,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6}
+header{max-width:860px;margin:0 auto;padding:28px 20px 8px}
+header h1{font-size:2.2rem;line-height:1.15;margin:0;font-weight:700}
+header p{margin:6px 0 0;color:var(--soft);font-family:var(--sans);font-size:.95rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs{max-width:860px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 20px 0;scrollbar-width:thin}
+.tab{font-family:var(--sans);font-weight:600;font-size:.9rem;border:0;background:transparent;color:var(--soft);padding:9px 12px 11px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
+section{display:none}section.active{display:block}
+h2{font-size:1.55rem;line-height:1.25;margin:0 0 12px}h3{font-size:1.14rem;line-height:1.35;margin:0 0 6px}h4{font-family:var(--sans);font-size:.9rem;margin:0 0 4px;color:var(--blue)}
+.task{font-family:var(--sans);font-size:.93rem;line-height:1.55;color:var(--soft);margin:0 0 14px;max-width:70ch}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:7px;padding:18px 20px;margin-bottom:14px}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.sub{font-family:var(--sans);font-weight:600;font-size:.84rem;border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:5px 14px;cursor:pointer}
+.sub[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:white}.part{display:none}.part.active{display:block}
+.btn{font-family:var(--sans);font-weight:600;font-size:.82rem;border:1px solid var(--line);background:var(--sheet);color:var(--blue);border-radius:4px;padding:5px 10px;cursor:pointer;margin:2px 4px 2px 0}.btn:hover{border-color:var(--blue)}.btn.solid{background:var(--blue);color:#fff;border-color:var(--blue)}.btn:disabled{opacity:.55;cursor:default}
+.hidden{display:none!important}.en{color:var(--blue);font-style:italic}.ru{color:var(--soft);font-family:var(--sans);font-size:.88rem}.hint{font-family:var(--sans);font-size:.84rem;color:var(--soft)}
+.qlist{margin:0;padding-left:1.3em}.qlist li{margin:8px 0}.ttext{font-size:1.06rem;line-height:1.9}.ttext .enout{display:block;margin:2px 0 8px;padding-left:12px;border-left:3px solid var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}.card{background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:5px;padding:12px 14px}.card:nth-child(3n+2){border-left-color:var(--orange)}.card:nth-child(3n){border-left-color:var(--sky)}.card .w{font-weight:700;font-size:1.08rem;line-height:1.3}.card .tr{font-family:var(--sans);font-size:.83rem;color:var(--soft);margin:2px 0 6px}.card .def{font-size:.94rem;margin:0 0 6px}.card .ex2{font-size:.91rem;color:var(--soft);font-style:italic;margin:0 0 6px}
+.dl{padding:13px 0;border-bottom:1px solid var(--line)}.dl:last-child{border-bottom:0}.dl p{margin:0}.fb{font-size:.94rem;min-height:0}.fb .ex{margin:5px 0}.fb.okc{color:var(--ok)}.fb.badc{color:var(--bad)}.score{font-family:var(--sans);font-weight:700;font-size:.92rem;margin:10px 0 0}.copyrow{margin-top:14px;display:flex;align-items:center;gap:10px}.copied{font-family:var(--sans);font-size:.84rem;color:var(--ok)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.opts.col{flex-direction:column}.opt{text-align:left;font-family:var(--serif);font-size:1rem;border:1px solid var(--line);background:#F5FAF9;border-radius:4px;padding:7px 12px;cursor:pointer;color:var(--ink)}.opt:hover{border-color:var(--blue)}.opt.okc{background:var(--okbg);border-color:var(--ok)}.opt.badc{background:var(--badbg);border-color:var(--bad)}
+.target-word{display:inline-block;font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.03em;color:#fff;background:var(--blue);border-radius:4px;padding:2px 9px;margin-right:6px}
+input.gap{font-family:var(--serif);font-size:1rem;padding:4px 8px;border:1px solid var(--line);border-bottom:2px solid var(--soft);border-radius:4px;background:#F5FAF9;color:var(--ink);width:100%;max-width:100%}
+input.gap:focus{background:#fff}
+input.gap.okc{border-color:var(--ok);background:var(--okbg)}input.gap.badc{border-color:var(--bad);background:var(--badbg)}
+input.gap-in{display:inline-block;width:auto;min-width:160px;max-width:100%}
+select.gap-sel{font-family:var(--serif);font-size:1rem;padding:4px 8px;border:1px solid var(--line);border-bottom:2px solid var(--soft);border-radius:4px;background:#F5FAF9;color:var(--ink);cursor:pointer}
+select.gap-sel.okc{border-color:var(--ok);background:var(--okbg)}select.gap-sel.badc{border-color:var(--bad);background:var(--badbg)}
+.bank{font-family:var(--sans);font-size:.86rem;line-height:1.9;color:var(--soft);padding:11px 14px;background:#F7FBFA;border:1px dashed #A9C4C0;border-radius:6px;margin:0 0 16px}
+.tag{display:inline-block;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.05em;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.tag.plus{color:var(--ok);border:1px solid var(--ok);background:var(--okbg)}
+.tag.minus{color:var(--bad);border:1px solid var(--bad);background:var(--badbg)}
+.tag.quest{color:#8A5A00;border-color:var(--orange);background:#FFF4E0;border:1px solid var(--orange)}
+
+/* warm-up: True or False facts */
+.tf-card{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:14px}
+.tf-head{font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.07em;color:var(--blue);text-transform:uppercase;margin-bottom:6px}
+.tf-stmt{font-size:1.12rem;font-weight:600;margin:0 0 12px;line-height:1.45}
+.tf-btns{display:flex;gap:8px;margin-bottom:4px}
+.tf-btn{font-family:var(--sans);font-weight:700;font-size:.86rem;border:1px solid var(--line);background:#F5FAF9;color:var(--ink);border-radius:5px;padding:6px 16px;cursor:pointer}
+.tf-btn:hover{border-color:var(--blue)}
+.tf-btn.okc{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.tf-btn.badc{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.tf-reveal{margin-top:12px;padding:12px 15px;border-left:4px solid var(--blue);background:var(--blue-pale);border-radius:0 6px 6px 0;font-size:.96rem}
+.tf-reveal p{margin:0 0 8px}.tf-reveal p:last-child{margin:0}
+.tf-q{font-weight:600;color:var(--ink)}
+
+/* grammar theory */
+.theory-lead{border-left:4px solid var(--mark);background:#FFF6DC;padding:11px 14px;margin:0 0 14px}.theory-lead p{margin:0}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.form-box{background:#F7F8FD;border-radius:6px;padding:12px 14px;font-size:.95rem}
+.form-box b.h{display:block;font-family:var(--sans);font-size:.8rem;margin-bottom:5px;color:var(--ok)}
+.form-box:nth-child(2) b.h{color:var(--bad)}.form-box:nth-child(3) b.h{color:#A15E16}
+.form-box .f{font-family:var(--sans);font-size:.82rem;color:var(--soft);display:block;margin-bottom:7px}
+.tablewrap{overflow-x:auto}
+table.grammar-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+table.grammar-table th{font-family:var(--sans);font-size:.79rem;color:var(--soft);font-weight:600;text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
+table.grammar-table td{vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+.irr{columns:3;column-gap:18px;font-size:.95rem;margin:0}
+.irr span{display:block;break-inside:avoid;padding:2px 0}
+.irr b{color:var(--blue)}
+.meaning-note{font-family:var(--sans);font-size:.83rem;color:var(--soft);margin:12px 0 0}
+
+/* grammar speak: situation deck */
+.sit-card{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:8px;background:var(--sheet);padding:20px 22px}
+.sit-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sit-num{font-family:var(--sans);font-size:.76rem;font-weight:700;letter-spacing:.08em;color:var(--soft)}
+.sit-context{font-size:1.02rem;color:var(--soft);margin:0 0 8px}
+.sit-prompts{font-size:1.24rem;font-weight:700;color:var(--ink);margin:0}
+.model-box{margin:14px 0 0;padding:12px 15px;border-left:4px solid var(--ok);background:var(--okbg);border-radius:0 5px 5px 0;font-style:italic;color:var(--ok)}
+.wu-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
+.wu-count{font-family:var(--sans);font-weight:700;font-size:.88rem;color:var(--blue);margin-left:auto}
+
+/* reading */
+.reading-text p{margin:0 0 12px}.reading-text p:last-child{margin-bottom:0}
+.ielts-tag{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--blue);border-radius:999px;padding:3px 9px;vertical-align:middle}
+.limit{font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--blue);background:var(--blue-pale);border:1px dashed var(--blue);border-radius:5px;padding:8px 12px;margin:0 0 14px}
+
+/* speaking */
+.cue{border:2px solid var(--blue);border-radius:7px;padding:16px 20px;background:var(--sheet);margin-bottom:14px}.cue .topic{font-size:1.3rem;font-weight:700;line-height:1.3;margin:0 0 8px}.cue ul{margin:6px 0 0;padding-left:1.2em}
+.clock{font-family:var(--sans);font-weight:700;font-size:2rem;color:var(--blue);margin:10px 0 2px}.phase{font-family:var(--sans);font-size:.9rem;color:var(--soft)}
+
+@media(max-width:680px){.forms{grid-template-columns:1fr}.irr{columns:2}.sit-prompts{font-size:1.08rem}}
+@media(max-width:560px){body{font-size:17px}header h1{font-size:1.8rem}.sheet{padding:15px}input.gap-in{min-width:130px}.irr{columns:2}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* 27 November refinements */
+:root{--shadow:0 5px 20px rgba(10,68,70,.04)}
+header{padding-top:34px}
+header .edition{display:inline-block;font:700 .68rem var(--sans);letter-spacing:.11em;text-transform:uppercase;background:var(--blue-pale);color:var(--blue);padding:5px 9px;border-radius:4px;margin-bottom:10px}
+.headerline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sheet,.card,.tf-card{box-shadow:var(--shadow)}
+.section-kicker{font:700 .75rem var(--sans);color:var(--blue);text-transform:uppercase;letter-spacing:.095em;margin:0 0 6px}
+.passage{margin:0;font-size:1.04rem;line-height:2.2}
+.passage .inline-reveal{display:inline;color:var(--blue);font-style:italic;padding:3px 8px;border-radius:4px;background:var(--blue-pale);font-weight:600}
+.passage .hw-btn{padding:2px 6px;margin:0 5px 0 1px;font-size:.72rem;vertical-align:2px}
+.passage .inline-reveal:not(.hidden)::before{content:' → '}
+.wu-card{padding:18px 20px;margin-bottom:12px;border:1px solid var(--line);border-left:4px solid var(--orange);background:#fff;border-radius:7px}
+.wu-title{font:700 .75rem var(--sans);letter-spacing:.07em;color:var(--blue);text-transform:uppercase}
+.wu-situation{font-size:1.12rem;font-weight:600;margin:7px 0 12px;line-height:1.5}
+.wu-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wu-choice{font:600 .86rem/1.45 var(--sans);background:#F7FBFA;border:1px solid var(--line);border-radius:5px;padding:12px;text-align:left;cursor:pointer;color:var(--ink)}
+.wu-choice.chosen{background:var(--blue-pale);border:2px solid var(--blue);padding:11px}
+.wu-after{margin:12px 0 0;border-top:1px solid var(--line);padding:11px 0 0;font-size:.97rem}
+.wu-after b{color:var(--blue)}
+.word-tag{font:700 .77rem var(--sans);letter-spacing:.04em;color:var(--blue);margin-bottom:6px}
+.card{min-height:202px;display:flex;flex-direction:column}
+.card .ex2{margin-bottom:10px}.card .card-actions{margin-top:auto}
+.card .tr{font-family:Arial,'Segoe UI',sans-serif;font-size:.86rem}
+.word-quiz{border-bottom:1px solid var(--line);padding:12px 0}.word-quiz:last-child{border-bottom:none}
+.word-quiz .q{font-size:1.02rem;margin:0 0 9px}.word-quiz .options{display:flex;flex-wrap:wrap;gap:6px}
+.word-quiz .option{border:1px solid var(--line);background:#F5FAF9;border-radius:5px;padding:8px 12px;cursor:pointer;font:600 .89rem var(--sans);color:var(--ink)}
+.word-quiz .option.correct{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.word-quiz .option.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.word-quiz .response{font:500 .85rem/1.5 var(--sans);margin-top:8px;color:var(--soft)}
+.info-line{border-left:3px solid var(--blue);background:var(--blue-pale);border-radius:0 5px 5px 0;padding:11px 14px;margin-bottom:13px;font:500 .88rem/1.5 var(--sans)}
+.audio-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.audio-symbol{width:50px;height:50px;border-radius:50%;background:var(--blue);color:white;display:grid;place-items:center;font:700 1.3rem var(--sans)}
+.audio-meta{flex:1}.audio-meta .title{font:700 1.1rem var(--sans)}.audio-meta .detail{font:.82rem var(--sans);color:var(--soft)}
+.audio-controls{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 7px}
+.audio-controls button{padding:9px 12px}
+.audio-status{font:.85rem var(--sans);color:var(--soft);min-height:1.3em}
+.progress-track{height:5px;background:var(--blue-pale);border-radius:99px;margin:13px 0 5px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--blue);transition:width .2s}
+.audio-settings{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:.79rem var(--sans);color:var(--soft);margin-top:10px}
+.audio-settings select{border:1px solid var(--line);border-radius:5px;padding:7px;font:inherit;max-width:260px;color:var(--ink);background:#fff}
+.audio-settings input{accent-color:var(--blue)}
+.audio-settings label{display:flex;align-items:center;gap:5px}
+.teacher-note{background:#F8FBFA;border:1px solid var(--line);border-radius:6px;padding:13px 16px;margin-top:13px}
+.teacher-note summary{font:700 .86rem var(--sans);cursor:pointer;color:var(--soft)}
+.teacher-note p{font-size:.97rem;line-height:1.75;margin:11px 0 0}
+.note-form{border-left:3px solid var(--blue);padding:7px 0 7px 14px;margin:7px 0}
+.note-form .question{font-size:1rem}.note-form input{margin-top:7px}
+.hwf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hwf-box{background:#F8FBFA;border:1px solid var(--line);border-top:4px solid var(--ok);border-radius:6px;padding:13px}
+.hwf-box:nth-child(2){border-top-color:var(--orange)}.hwf-box:nth-child(3){border-top-color:var(--sky)}
+.hwf-box .n{font:700 1.6rem var(--sans);color:var(--blue)}
+.hwf-box .subt{font:.82rem var(--sans);color:var(--soft)}
+.hwf-list{margin:12px 0 0;padding-left:1.1em;font-size:.93rem}.hwf-list li{margin:5px 0}
+.sentences-area{width:100%;min-height:230px;resize:vertical;background:#F8FBFA;border:1px solid var(--line);border-radius:5px;padding:12px;font:1.02rem/1.8 var(--serif);color:var(--ink)}
+.sentences-area:focus{outline:2px solid var(--blue);outline-offset:2px}
+.writing-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.writing-box{border:1px solid var(--line);background:#fff;border-radius:6px;padding:14px}
+.writing-box label{font:700 .84rem var(--sans);color:var(--blue)}
+.writing-box textarea{display:block;width:100%;resize:vertical;min-height:240px;font:1rem/1.7 var(--serif);padding:8px 10px;border:1px solid var(--line);border-radius:5px;margin:8px 0 0;background:#FAFCFB}
+.writing-box textarea:focus{outline:2px solid var(--blue)}
+.saved-note{font:.8rem var(--sans);color:var(--soft);margin:9px 0 0}
+@media(max-width:650px){.wu-options,.hwf,.writing-columns{grid-template-columns:1fr}.card{min-height:0}}
+
+/* Speaking game: Two Truths and a Lie */
+.truth-topics{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.truth-topic{font:700 .85rem var(--sans);padding:10px 15px;border:1px solid var(--line);color:var(--ink);background:#fff;border-radius:6px;cursor:pointer}
+.truth-topic.active{color:var(--blue);background:var(--blue-pale);border-color:var(--blue)}
+.truth-board{padding:17px 18px;background:#F7FBFA;border:1px solid var(--line);border-radius:8px}
+.truth-eyebrow{font:700 .75rem var(--sans);letter-spacing:.08em;color:var(--blue)}
+.truth-title{font-size:1.19rem;font-weight:700;margin:6px 0}
+.truth-ideas{font-family:var(--sans);font-size:.87rem;color:var(--soft);margin:0 0 13px}
+.truth-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.truth-three div{background:white;border:1px dashed #A9C4C0;border-radius:6px;min-height:91px;padding:11px 10px;font:600 .9rem/1.45 var(--sans);color:var(--soft)}
+.truth-three span{display:block;width:25px;height:25px;line-height:25px;text-align:center;border-radius:50%;background:var(--blue-pale);color:var(--blue);margin:0 0 7px}
+.truth-reminder{margin:12px 0 0;color:var(--soft);font:.83rem var(--sans)}
+.truth-investigate{margin-top:15px;border-left:4px solid var(--mark);background:#FFF8E9;padding:13px 16px;border-radius:0 6px 6px 0}
+.truth-investigate h4{margin:0;color:var(--ink);font:700 1rem var(--sans)}
+.truth-investigate p{margin:6px 0 10px;font-size:.96rem}
+.truth-helpers{margin-top:10px;font:600 .9rem/1.85 var(--sans);color:var(--blue)}
+@media(max-width:560px){.truth-three{grid-template-columns:1fr}.truth-three div{min-height:0;display:flex;align-items:center;gap:11px}.truth-three span{flex-shrink:0;margin:0}}
+
+
+/* December lesson additions */
+body{font-size:17px}
+.top-note{margin-top:5px;color:var(--soft);font-size:.92rem}
+.section-kicker{font:700 .73rem var(--sans);text-transform:uppercase;letter-spacing:.11em;color:var(--blue);margin:0 0 7px}
+.card-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+.theory-card{border:1px solid var(--line);border-radius:7px;background:#F7F9FA;padding:15px 16px}
+.theory-card h3{font-size:1.04rem;color:#554ca1;margin-bottom:8px}
+.theory-card p{margin:0 0 8px;line-height:1.55}.theory-card .fine{font:400 .78rem/1.5 var(--sans);color:var(--soft);margin-top:8px}
+.remember{border-left:4px solid #E8B54C;background:#FFF6E0;padding:13px 15px;margin:12px 0 16px;font-size:.95rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 15px}
+.signal{padding:5px 10px;background:#F1F4F7;color:#52616B;border-radius:20px;font:.77rem var(--sans)}
+.grammar-rules{border-collapse:collapse;width:100%;font-size:.93rem}
+.grammar-rules th{text-align:left;color:var(--soft);font:.75rem var(--sans);border-bottom:1px solid var(--line);padding:10px 8px}
+.grammar-rules td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+.grammar-rules tr:last-child td{border-bottom:0}
+.city-card{background:white;border:1px solid var(--line);border-radius:8px;padding:17px;margin:0 0 12px}
+.city-tag{font:700 .77rem var(--sans);letter-spacing:.06em;color:var(--blue)}
+.city-card p{font-size:1.05rem;margin:6px 0 10px;font-weight:600}
+.city-options{display:flex;gap:7px;flex-wrap:wrap}.city-options button{background:#F6FBFA;border:1px solid var(--line);border-radius:5px;padding:8px 13px;font:600 .85rem var(--sans);cursor:pointer}
+.city-options button.correct{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.city-options button.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.reveal{margin-top:10px;border-left:3px solid var(--blue);background:var(--blue-pale);padding:9px 11px;font-size:.94rem}
+.hwork-row{display:grid;grid-template-columns:36px 1fr;gap:10px;margin-bottom:9px;align-items:start}
+.hwork-number{font:700 .82rem var(--sans);color:var(--blue);padding-top:8px}
+.hwork-row textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:5px;padding:9px 11px;font:1rem var(--serif);resize:vertical}
+.homework-rule{background:#F5F9F8;padding:12px;border-radius:6px;border:1px solid var(--line);font-size:.93rem;margin-bottom:11px}
+.homework-audit{margin-top:11px;font:.88rem var(--sans);color:var(--soft)}
+.lesson-vocab .card .w{font-size:1.05rem}.lesson-vocab .card .def{font-size:.9rem}
+.activity-note{font:400 .86rem/1.55 var(--sans);color:var(--soft)}
+.mini-heading{font:700 .83rem var(--sans);color:var(--blue);margin:12px 0 8px}
+.scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.scene{background:#fff;border:1px solid var(--line);border-radius:7px;padding:14px 15px}
+.scene .time{font:700 .79rem var(--sans);color:var(--blue);margin-bottom:6px}
+.scene p{margin:4px 0}.scene .prompt{font-size:.95rem}.scene .model{font-size:.94rem;color:var(--ok);background:var(--okbg);border-radius:4px;padding:9px 11px;margin-top:8px}
+.word-quiz{border-bottom:1px solid var(--line);padding:12px 0}.word-quiz:last-child{border:0}.word-quiz .q{margin:0 0 8px;font-size:1.02rem}
+.options{display:flex;gap:7px;flex-wrap:wrap}.option{border:1px solid var(--line);border-radius:5px;background:#F8FBFA;padding:8px 11px;font:1rem var(--serif);cursor:pointer;color:var(--ink)}
+.option.correct{border-color:var(--ok);background:var(--okbg);color:var(--ok)}.option.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.response{font:.87rem/1.5 var(--sans);color:var(--soft);margin-top:6px}.response.pass{color:var(--ok)}.response.fail{color:var(--bad)}
+.gap-task{border-bottom:1px solid var(--line);padding:12px 0}.gap-task:last-child{border:0}.gap-task p{margin:0 0 8px}.gap-task input{min-width:210px;width:62%;max-width:100%;background:#FAFDFC;border:1px solid var(--line);border-bottom:2px solid #B6CCC8;padding:7px 9px;border-radius:4px;font:1rem var(--serif)}
+.gap-task input.correct{background:var(--okbg);border-color:var(--ok)}.gap-task input.wrong{background:var(--badbg);border-color:var(--bad)}
+.gap-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.gap-task .feedback{font:.85rem/1.4 var(--sans);color:var(--soft);margin-top:6px}
+.gap-task .feedback.pass{color:var(--ok)}.gap-task .feedback.fail{color:var(--bad)}
+.audio-panel{border:1px solid var(--line);background:#fff;border-radius:8px;padding:17px 18px;margin:12px 0 15px}
+.audio-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.audio-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.audio-status{font:.82rem var(--sans);color:var(--soft);margin:9px 0}
+.audio-panel select{max-width:100%;font:.83rem var(--sans);padding:8px;border:1px solid var(--line);border-radius:5px}
+.transcript{background:#F7FBFA;border:1px solid var(--line);padding:17px 18px;margin:10px 0;border-radius:7px;line-height:1.75}
+.copy-feedback{font:.85rem var(--sans);color:var(--ok)}
+.shortq{border-bottom:1px solid var(--line);padding:12px 0}.shortq:last-child{border:0}
+.shortq p{margin:0 0 6px}
+.passage-line{font-size:1.06rem;line-height:1.85;margin:0 0 9px}.passage-line .model{display:block;color:var(--ok);padding:4px 10px;margin:4px 0 0;border-left:3px solid var(--ok)}
+.clock{font-family:var(--sans);font-weight:700;font-size:2rem;color:var(--blue);margin:10px 0 2px}
+.trail{font:.88rem var(--sans);color:var(--soft)}
+@media (max-width:630px){.card-grid-2,.scene-grid{grid-template-columns:1fr}.grammar-rules{font-size:.85rem}.grammar-rules th,.grammar-rules td{padding:7px 4px}.city-card{padding:14px}.audio-top{align-items:flex-start}}
+.translation-paragraph{font-size:1.06rem;line-height:2.05;margin:0}.translation-unit{display:inline}.translation-en{font-size:.72rem;padding:3px 7px;vertical-align:baseline;line-height:1.35}.translation-answer{display:block;color:var(--ok);background:var(--okbg);border-left:3px solid var(--ok);border-radius:0 5px 5px 0;padding:7px 11px;margin:5px 0 10px;font-style:italic;line-height:1.55}
+
+
+/* Alexey 23 Dec: new interactions and study-friendly media */
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.memory-card{padding:18px;background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;box-shadow:var(--shadow)}
+.memory-card:nth-child(even){border-left-color:var(--orange)}
+.memory-index{font:700 .72rem var(--sans);letter-spacing:.07em;color:var(--blue);text-transform:uppercase}
+.memory-question{font-weight:600;font-size:1.04rem;line-height:1.45;margin:7px 0 11px}
+.memory-start{display:none;margin:8px 0 0;padding:10px 12px;background:var(--blue-pale);color:var(--blue);border-radius:5px;font:.89rem/1.5 var(--sans)}
+.memory-start.visible{display:block}
+.match-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-col h4{margin-bottom:3px}
+.match-chip{text-align:left;background:#F7FBFA;border:1px solid var(--line);border-radius:6px;padding:12px;min-height:54px;font:600 .91rem/1.5 var(--sans);color:var(--ink);cursor:pointer}
+.match-chip.selected{background:#FFF3D1;border-color:#D7A431}
+.match-chip.matched{background:var(--okbg);border-color:var(--ok);color:var(--ok);cursor:default}
+.match-chip.wrong{background:var(--badbg);border-color:var(--bad)}
+.match-score,.game-feedback{font:.86rem/1.5 var(--sans);margin-top:12px;color:var(--soft)}
+.snapshot{background:#F8FBFA;border:1px solid var(--line);border-left:5px solid var(--blue);padding:17px;border-radius:8px;margin-bottom:12px}
+.snapshot .where{font:700 .77rem var(--sans);color:var(--blue);letter-spacing:.05em;text-transform:uppercase}
+.snapshot .notes{font:600 .96rem/1.6 var(--sans);margin:7px 0}
+.snapshot .challenge{margin:6px 0 10px;font-size:.96rem}
+.snapshot .sample{background:var(--okbg);color:#205d47;padding:10px 12px;border-radius:5px;margin-top:8px;font-style:italic;display:none}
+.snapshot .sample.visible{display:block}
+.puzzle{border-bottom:1px solid var(--line);padding:16px 0}
+.puzzle:last-child{border-bottom:0}
+.puzzle-title{font:600 .86rem var(--sans);color:var(--soft);margin-bottom:8px}
+.puzzle-bank,.puzzle-answer{display:flex;flex-wrap:wrap;gap:6px;padding:9px;min-height:49px;border:1px dashed #ACC6C2;border-radius:6px;margin-bottom:8px}
+.puzzle-answer{background:#F1F8F6}
+.puzzle-token{padding:7px 10px;border:1px solid var(--line);background:#fff;border-radius:5px;cursor:pointer;font:600 .86rem var(--sans);color:var(--ink)}
+.puzzle-token:hover{border-color:var(--blue)}
+.puzzle-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.feedback{font:.86rem/1.55 var(--sans);margin:8px 0;color:var(--soft)}
+.feedback.pass{color:var(--ok)}.feedback.fail{color:var(--bad)}
+.gap-task{border-bottom:1px solid var(--line);padding:13px 0}.gap-task:last-child{border:0}
+.gap-task p{margin:0 0 8px}.gap-task input{width:min(100%,450px);border:1px solid var(--line);border-radius:5px;padding:9px 10px;background:#F8FBFA;color:var(--ink);font:1rem var(--serif)}
+.gap-task input.correct{border-color:var(--ok);background:var(--okbg)}.gap-task input.wrong{border-color:var(--bad);background:var(--badbg)}
+.dialogue-header{font:700 .72rem var(--sans);letter-spacing:.07em;color:var(--blue);text-transform:uppercase}
+.chat-bubble{border:1px solid var(--line);background:#FBFDFD;border-radius:11px 11px 11px 3px;padding:13px 14px}
+.ielts-field{font:700 .78rem var(--sans);color:var(--soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.listen-panel{padding:19px;border:1px solid var(--line);background:#fff;border-radius:8px;margin-bottom:16px}
+.listen-actions{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.listen-actions .btn{padding:9px 13px}
+.audio-fallback{margin-top:11px;border-top:1px solid var(--line);padding-top:12px}
+.audio-fallback audio{width:100%;margin-top:10px}
+.transcript-box{margin-top:10px;line-height:1.7;font-size:.96rem}
+.transcript-box p{margin:10px 0}
+.shortq{border-bottom:1px solid var(--line);padding:12px 0}.shortq:last-child{border:0}
+.shortq p{margin:0 0 8px}.reveal{margin-top:8px;padding:9px 12px;border-left:3px solid var(--blue);background:var(--blue-pale);border-radius:0 5px 5px 0}
+.translation-paragraph{font-size:1.04rem;line-height:2.1;margin:0}
+.translation-unit{display:inline}
+.translation-en{padding:2px 6px;font-size:.73rem;vertical-align:1px}
+.translation-answer{display:block;background:var(--okbg);border-left:3px solid var(--ok);color:var(--ok);padding:7px 11px;margin:5px 0 10px;font-style:italic;line-height:1.55;border-radius:0 5px 5px 0}
+@media(max-width:650px){.memory-grid,.match-layout{grid-template-columns:1fr}.match-layout{gap:9px}}
+
+
+.lesson-hero{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.year-mark{font-family:var(--sans);font-weight:800;letter-spacing:.08em;font-size:.73rem;border:1px solid var(--line);border-radius:100px;padding:5px 12px;color:var(--blue)}
+.newyear-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:13px}
+.ny-card{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;padding:17px}
+.ny-card:nth-child(even){border-top-color:var(--orange)}
+.ny-card h3{margin:0 0 8px}
+.ny-card p{margin:0 0 8px}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{border:1px solid var(--line);background:#f8fbfa;color:var(--ink);border-radius:100px;font-family:var(--sans);font-size:.77rem;padding:5px 10px;cursor:pointer}
+.chip[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.ny-starter{margin:8px 0 0;padding:8px 10px;background:var(--blue-pale);color:var(--blue);border-left:3px solid var(--blue);font-style:italic}
+.fine{font-size:.86rem;color:var(--soft)}
+.answerbox{margin:10px 0;padding:10px 13px;background:var(--blue-pale);border-left:3px solid var(--blue);font-style:italic}
+.passage{line-height:2;font-size:1.04rem}
+.passage .rusentence{display:inline}
+.passage .en-inline{display:inline-block;margin:1px 5px 2px;background:var(--blue-pale);color:var(--blue);padding:3px 8px;border-radius:4px;font-size:.91rem;line-height:1.4}
+.grammar-rules{width:100%;border-collapse:collapse;min-width:460px;font-size:.92rem}
+.grammar-rules th{text-align:left;font-family:var(--sans);font-size:.79rem;color:var(--soft);border-bottom:1px solid var(--line);padding:9px 7px}
+.grammar-rules td{border-bottom:1px solid var(--line);padding:9px 7px;vertical-align:top}
+.ielts-tag{font-family:var(--sans);font-size:.69rem;color:white;background:var(--blue);padding:3px 8px;border-radius:50px}
+.role-deck{border:1px solid var(--line);background:var(--sheet);border-radius:8px;padding:22px;border-left:5px solid var(--blue)}
+.role-time{font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--blue)}
+.role-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.role-quote{font-size:1.07rem;font-weight:700}
+.role-reveal{background:var(--blue-pale);border-left:3px solid var(--blue);padding:10px 13px;margin:14px 0}
+.dl textarea,.sentencetext{font-size:1rem;font-family:var(--serif);width:100%;min-height:62px;padding:9px 10px;background:#F7FBFA;border:1px solid var(--line);border-radius:5px;resize:vertical}
+.dl textarea:focus,.sentencetext:focus{outline:2px solid var(--blue)}
+.choice-list{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:10px 0}
+.choice{border:1px solid var(--line);background:#f8fbfa;border-radius:6px;padding:9px 12px;text-align:left;color:var(--ink);font-family:var(--serif);font-size:.98rem;cursor:pointer}
+.choice:hover{border-color:var(--blue)}
+.choice.okc{background:var(--okbg);border-color:var(--ok)}
+.choice.badc{background:var(--badbg);border-color:var(--bad)}
+.choice:disabled{cursor:default}
+.score{margin-top:12px}
+.reading-text{font-size:1.02rem;line-height:1.8}
+.reading-text p{margin:0 0 12px}
+.own-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:15px}
+.own-group{background:var(--sheet);border:1px solid var(--line);border-radius:7px;padding:15px}
+.own-group h3{margin-bottom:7px}.own-group .hint{display:block;margin-bottom:12px}
+.own-row{margin:10px 0}.own-row label{font-family:var(--sans);font-size:.76rem;color:var(--soft);display:block;margin-bottom:4px}
+.word-title{display:flex;justify-content:space-between;gap:5px}
+.word-word{font-weight:bold;font-size:1.07rem}
+.copy-feedback{font-family:var(--sans);color:var(--ok);font-size:.87rem}
+@media (max-width:560px){.lesson-hero{align-items:flex-start;flex-direction:column}.newyear-grid{grid-template-columns:1fr}}
+</style></head>
+<body><header><div class="lesson-hero"><div><h1>Alexey, English lesson</h1><p>25 December 2026 · Last lesson of the year</p></div><span class="year-mark">NEW YEAR 2027</span></div></header>
+<nav><div class="tabs" role="tablist" id="tabs" aria-label="Lesson sections"></div></nav>
+<main><section data-title="Warm-up"><p class="section-kicker">The last lesson of 2026</p><h2>Warm-up: New Year mini chat</h2><p class="task">Choose an option to start. Answer each question in just 1–3 sentences. Press <b>Answer starter</b> if you need a little help.</p><div class="newyear-grid" id="warmup"></div></section>
+<section data-title="Homework check"><h2>Homework check: translation from 23 December</h2><p class="task">Translate this connected story aloud. Press <b>EN</b> after each sentence to check your translation.</p><div class="sheet passage" id="homeworkTranslation"></div></section>
+<section data-title="Vocabulary"><h2>Vocabulary: places, travel and construction</h2><div class="subnav" role="tablist"><button class="sub">Words</button><button class="sub">Exercise 1 · Quick choice</button><button class="sub">Exercise 2 · Translate</button><button class="sub">Discussion</button></div>
+<div class="part"><p class="task">31 unique words and expressions (the repeated <i>route</i> and <i>entrance</i> are shown once). Press <b>Listen</b> to hear a word; tap <b>Russian</b> to see its meaning.</p><div class="cards" id="cards"></div></div>
+<div class="part sheet"><h3>Exercise 1. What do they mean?</h3><p class="task">Six short situations. Choose the most natural phrase. You receive feedback immediately.</p><div id="v1"></div><p class="score" id="v1score"></p></div>
+<div class="part sheet"><h3>Exercise 2. Russian → English challenge</h3><p class="task">Translate eight useful words or phrases into English. Check each answer, or use <b>Show answer</b>.</p><div id="v2"></div><p class="score" id="v2score"></p></div>
+<div class="part sheet"><h3>Let's talk</h3><ol class="qlist"><li>Did you have to <b>change your route</b> during your trip to China?</li><li>What <b>technology</b> did you use most often there?</li></ol><p class="hint">Answer each question in 1–3 sentences.</p></div></section>
+<section data-title="Grammar"><h2>Grammar: Past Continuous</h2><div class="subnav" role="tablist"><button class="sub">Theory</button><button class="sub">Exercise 1 · Interview</button><button class="sub">Exercise 2 · Correct</button><button class="sub">Exercise 3 · Choose</button></div>
+<div class="part"><div class="sheet"><h3>When do we use Past Continuous?</h3>
+<div class="card-grid-2"><div class="theory-card"><h3>1. An action in progress at a specific moment in the past</h3>
+<p>We use the Past Continuous for an <b>unfinished action at a concrete moment in the past</b>.</p>
+<p><b>A specific time:</b> I <b>was checking</b> the website <b>at two o'clock yesterday</b>.</p>
+<p><b>Another action in the Past Simple:</b> When my mother <b>came</b> home, I <b>was doing</b> homework.</p>
+<p class="fine">The Past Simple action tells us when the longer action was in progress.</p></div>
+<div class="theory-card"><h3>2. Two actions happening at the same time</h3>
+<p>We use the Past Continuous for <b>two simultaneous processes</b> in the past.</p>
+<p><b>While</b> my husband <b>was cooking</b> dinner, I <b>was watching</b> TV.</p>
+<p><b>While</b> the guide <b>was speaking</b> English, the tourists <b>were taking</b> photos.</p>
+<p class="fine">Both actions were in progress at the same time.</p></div></div>
+<div class="remember"><b>Remember:</b> “Yesterday” alone does not tell us the exact moment. Compare: <i>I watched a film yesterday</i> (a completed action) and <i>I was watching a film at 8 p.m. yesterday</i> (an action in progress at a specific time).</div>
+<h3>Indicators</h3><div class="tag-row"><span class="signal">at 2 o'clock yesterday</span><span class="signal">at that moment</span><span class="signal">when + Past Simple</span><span class="signal">while + Past Continuous</span></div>
+<h3>How do we form it?</h3><div style="overflow-x:auto"><table class="grammar-rules"><thead><tr><th>Form</th><th>Structure</th><th>Example</th></tr></thead><tbody>
+<tr><td>+ Affirmative</td><td>subject + <b>was / were</b> + verb-ing</td><td>She <b>was working</b>.</td></tr>
+<tr><td>− Negative</td><td>subject + <b>wasn't / weren't</b> + verb-ing</td><td>They <b>weren't sleeping</b>.</td></tr>
+<tr><td>? Yes/No question</td><td><b>Was / Were</b> + subject + verb-ing?</td><td><b>Were</b> you <b>reading</b>?</td></tr>
+<tr><td>? Wh-question</td><td>question word + <b>was / were</b> + subject + verb-ing?</td><td>What <b>were</b> you <b>doing</b>?</td></tr>
+</tbody></table></div>
+<p class="meaning-note"><b>Was:</b> I, he, she, it. <b>Were:</b> you, we, they. When we make a negative or question, we do <b>not</b> use <i>did</i>: <i>Were you checking?</i></p>
+</div></div>
+<div class="part sheet"><h3>Exercise 1 · Speak: The New Year detective</h3><p class="task">Imagine you are interviewing six people about what they were doing at a particular moment. Read each character's note. Ask a <b>Past Continuous</b> question aloud, then give the character's answer. Press <b>Model answer</b> to compare.</p><div id="alibi"></div></div>
+<div class="part sheet"><h3>Exercise 2 · Repair the sentences</h3><p class="task">Each sentence has <b>one Past Continuous mistake</b>. Write the complete corrected sentence. Do not change the meaning.</p><div id="g2"></div><p class="score" id="g2score"></p></div>
+<div class="part sheet"><h3>Exercise 3 · At that moment...</h3><p class="task">Read the eight short situations and choose the correct <b>Past Continuous</b> form (statements, negatives and questions).</p><div id="g3"></div><p class="score" id="g3score"></p></div></section>
+<section data-title="Reading"><h2>Reading: A New Year walk in Lisbon</h2><p class="task">Read the short story. First answer two comprehension questions, then complete six IELTS-style sentences with words from the passage.</p><div class="sheet reading-text" id="readingText"></div><div class="subnav" role="tablist"><button class="sub">Exercise 1 · Questions</button><button class="sub">Exercise 2 · IELTS</button></div>
+<div class="part sheet"><h3>Exercise 1. Answer two questions</h3><p class="task">Answer aloud in 1–2 simple sentences. Then use <b>Show answer</b>.</p><div id="r1"></div></div>
+<div class="part sheet"><h3>Exercise 2. Sentence completion <span class="ielts-tag">IELTS-STYLE</span></h3><p class="limit">Write <b>NO MORE THAN TWO WORDS</b> from the reading for each answer.</p><div id="r2"></div><p class="score" id="r2score"></p></div></section>
+<section data-title="Speaking"><h2>Speaking: IELTS-style cue card</h2><div class="cue"><p class="topic">Describe a time you had to solve a problem.</p><p style="margin:0">You should say:</p><ul><li>when and where this happened</li><li>what the problem was</li><li>what you and other people were doing at that moment</li><li>how you solved the problem</li></ul><p style="margin:10px 0 0">and explain how you felt afterwards.</p></div>
+<div class="sheet"><p class="task">Prepare for one minute and speak for 1–2 minutes. Use Past Simple for completed events and Past Continuous for actions in progress.</p><div class="audio-bar"><button class="btn solid" id="prepTimer">Preparation · 1 min</button><button class="btn solid" id="talkTimer">Speech · 2 min</button><button class="btn" id="stopTimer">Stop</button></div><div class="clock" id="timerDisplay">1:00</div><div class="phase" id="timerPhase"></div></div>
+<div class="sheet"><h3>Useful phrases</h3><ul class="qlist"><li>It happened when I was working / travelling in …</li><li>At that moment, I was …</li><li>While my colleague was …, I was …</li><li>Suddenly, we found out that …</li><li>Fortunately, we solved the problem.</li></ul></div></section>
+<section data-title="Your sentences"><h2>Your sentences: Past Continuous</h2><p class="task">Write <b>12 original sentences</b> in Past Continuous: four statements, four negatives and four questions. Use different situations from travel, work and everyday life. No translation this time.</p><div class="own-grid" id="ownSentences"></div><div class="sheet"><button class="btn solid" id="copyOwn">Copy all 12 sentences</button><span class="copy-feedback" id="copyStatus" aria-live="polite"></span><p class="hint" style="margin:9px 0 0">Remember: <b>was / were + verb-ing</b>. For questions, put <b>was / were</b> before the subject. Your teacher will check the meaning.</p></div></section></main>
+<script type="application/json" id="lesson-data">{"warmup": [["Your plans", "Where are you spending New Year’s Eve this year?", "I am spending it ... / We are ...", "At home", "With friends", "Somewhere else"], ["A tradition", "What do you usually do on New Year’s Eve?", "I usually ... / My favourite tradition is ...", "Watch a film", "Have a special dinner", "Go out"], ["Last year", "What did you do last New Year’s Eve?", "Last year, I ...", "Stayed at home", "Met friends", "Travelled"], ["A dream trip", "Where would you like to celebrate New Year: Lisbon, Venice or Japan?", "I would like to go to ... because ...", "Lisbon", "Venice", "Japan"], ["A holiday moment", "What were you doing at midnight last New Year’s Eve?", "At midnight, I was ...", "Talking", "Watching fireworks", "Having dinner"]], "hw": [["В прошлую субботу мы посетили небольшой город в Китае.", "Last Saturday we visited a small town in China."], ["В десять утра гид показывал нам древние здания, а я фотографировал статую возле входа.", "At ten in the morning, our guide was showing us ancient buildings while I was taking photos of a statue near the entrance."], ["Вдруг появился густой туман, поэтому мы решили вернуться в отель.", "Suddenly, thick fog appeared, so we decided to go back to the hotel."], ["Пока мы ждали машину, мой друг проверял маршрут на телефоне.", "While we were waiting for the car, my friend was checking the route on his phone."], ["В тот момент наш водитель разговаривал с полицейским возле аэропорта.", "At that moment, our driver was talking to a police officer near the airport."], ["К счастью, через десять минут он забрал нас, и мы продолжили путешествие.", "Fortunately, ten minutes later he picked us up, and we continued our journey."]], "vocab": [["route", "/ruːt/", "the way you travel from one place to another", "The guide was checking our route.", "маршрут"], ["to come back", "/kʌm bæk/", "to return to a place", "We came back to the hotel at ten.", "возвращаться"], ["responsible", "/rɪˈspɒnsəbl/", "having the duty to take care of something", "The engineer is responsible for this machine.", "ответственный; отвечающий за"], ["badly", "/ˈbædli/", "in a bad way or to a serious degree", "The storm badly damaged the entrance.", "плохо; сильно (о повреждении)"], ["to find something", "/faɪnd/", "to discover where an object is", "I found my phone near the entrance.", "находить что-либо"], ["to arrive in / at", "/əˈraɪv/", "to get to a city or country (in), or a particular place (at)", "We arrived in Lisbon and then arrived at the hotel.", "прибывать в город/страну (in); в место (at)"], ["Lisbon", "/ˈlɪzbən/", "the capital city of Portugal", "We walked around Lisbon last spring.", "Лиссабон"], ["town", "/taʊn/", "a place where people live, smaller than a city", "The ancient town was very quiet.", "городок, небольшой город"], ["entrance", "/ˈentrəns/", "the place where you enter a building or area", "We were waiting at the main entrance.", "вход"], ["to fix", "/fɪks/", "to repair something that does not work", "The workers were fixing the machine.", "чинить, ремонтировать"], ["suddenly", "/ˈsʌdənli/", "quickly and unexpectedly", "Suddenly, thick fog covered the road.", "вдруг, внезапно"], ["supplier", "/səˈplaɪə/", "a person or company that provides things to a business", "The supplier called the site manager.", "поставщик"], ["to deliver", "/dɪˈlɪvə/", "to take goods to a person or place", "The supplier was delivering spare parts.", "доставлять"], ["to call somebody", "/kɔːl/", "to phone someone", "I called our guide in the morning.", "звонить кому-либо"], ["to discuss something", "/dɪˈskʌs/", "to talk about a topic or problem", "We were discussing a new route.", "обсуждать что-либо"], ["to decide", "/dɪˈsaɪd/", "to choose after thinking", "We decided to stay in the town.", "решать, принимать решение"], ["to tell somebody about something", "/tel/", "to give a person information about a topic", "The guide told us about the ancient building.", "рассказывать кому-либо о чём-либо"], ["fortunately", "/ˈfɔːtʃənətli/", "used when something good happens or a bad thing does not happen", "Fortunately, we found the correct entrance.", "к счастью"], ["to solve a problem", "/sɒlv ə ˈprɒbləm/", "to find a way to deal with a difficulty", "They solved the problem with the machine.", "решить проблему"], ["preparation", "/ˌprepəˈreɪʃn/", "the work you do before an event or activity", "Our preparation for the journey took two days.", "подготовка"], ["ancient", "/ˈeɪnʃənt/", "very old; from a long time ago", "We saw an ancient statue in the town.", "древний"], ["quiet", "/ˈkwaɪət/", "making very little noise", "The streets were quiet in the morning.", "тихий, спокойный"], ["at that moment", "/æt ðæt ˈməʊmənt/", "at that exact time", "At that moment, we were waiting for the guide.", "в тот момент"], ["to find out", "/faɪnd aʊt/", "to discover new information", "We found out why the train was late.", "узнать, выяснить"], ["fog", "/fɒɡ/", "a thick cloud close to the ground", "There was fog on the road.", "туман"], ["thick", "/θɪk/", "dense; difficult to see through", "Thick fog was covering the road.", "густой; толстый"], ["Venice", "/ˈvenɪs/", "a city in Italy with canals", "My friends visited Venice last year.", "Венеция"], ["technological", "/ˌteknəˈlɒdʒɪkl/", "connected with technology", "It was a new technological solution.", "технологический"], ["technology", "/tekˈnɒlədʒi/", "machines, tools and methods used for practical purposes", "Modern technology helps travellers find routes.", "технология, технологии"], ["everywhere", "/ˈevriweə/", "in all places", "There were New Year decorations everywhere.", "везде, повсюду"], ["foreigner", "/ˈfɒrənə/", "a person from another country", "A foreigner asked the guide for help.", "иностранец"]], "v1": [{"q": "You need to ___ the time of your train.", "options": ["find out", "find", "fix"], "a": "find out", "why": "Find out = discover information. Find = locate a thing."}, {"q": "A delivery company brings parts to the site. It will ... the parts.", "options": ["decide", "deliver", "discuss"], "a": "deliver", "why": "Deliver means bring goods to a place."}, {"q": "You are late and need to phone your guide. You should ...", "options": ["call the guide", "tell the guide about the building", "arrive at the guide"], "a": "call the guide", "why": "Call somebody = phone somebody; no preposition to."}, {"q": "A machine is broken. The workers need to ... it.", "options": ["fix", "find out", "decide"], "a": "fix", "why": "Fix a machine = repair it."}, {"q": "The road is hard to see because of ... fog.", "options": ["quiet", "technological", "thick"], "a": "thick", "why": "Thick fog = dense fog."}, {"q": "A person from another country is a ...", "options": ["supplier", "foreigner", "architect"], "a": "foreigner", "why": "Foreigner = a person who comes from another country."}], "v2": [{"ru": "отвечающий за проект (одно слово)", "a": ["responsible"], "ex": "An adjective, often followed by for."}, {"ru": "прибывать в Лиссабон (вся фраза)", "a": ["arrive in Lisbon", "to arrive in Lisbon"], "ex": "City or country → arrive in."}, {"ru": "рассказать кому-либо о чём-либо (конструкция)", "a": ["tell somebody about something", "to tell somebody about something", "tell smb about smth", "to tell smb about smth"], "ex": "Use tell + person + about + topic."}, {"ru": "узнать, выяснить (информацию)", "a": ["find out", "to find out"], "ex": "Two words; means learn a fact."}, {"ru": "решить проблему", "a": ["solve a problem", "to solve a problem"], "ex": "Verb starts with s."}, {"ru": "везде, повсюду", "a": ["everywhere"], "ex": "One word."}, {"ru": "в тот момент", "a": ["at that moment"], "ex": "Three words; at + ... + moment."}, {"ru": "технологический (прилагательное)", "a": ["technological"], "ex": "An adjective; technology is a noun."}], "alibis": [{"role": "The guide", "time": "9:00 p.m.", "context": "You were speaking to foreign visitors near an ancient statue.", "q": "What were you doing at nine o’clock?", "a": "I was speaking to foreign visitors near an ancient statue."}, {"role": "The supplier", "time": "8:30 a.m.", "context": "You were delivering parts to a construction site.", "q": "Were you delivering parts at half past eight?", "a": "Yes, I was delivering parts to a construction site."}, {"role": "The driver", "time": "7:15 a.m.", "context": "You were waiting near the airport entrance. You were not driving.", "q": "Were you driving at seven fifteen?", "a": "No, I wasn’t. I was waiting near the airport entrance."}, {"role": "Two engineers", "time": "11:00 a.m.", "context": "One engineer was fixing a machine, while the other was discussing a problem.", "q": "What were the engineers doing at eleven?", "a": "One engineer was fixing a machine, while the other was discussing a problem."}, {"role": "A traveller", "time": "midnight", "context": "You were talking to a friend while people were celebrating New Year outside.", "q": "What were you doing at midnight?", "a": "I was talking to a friend while people were celebrating New Year outside."}, {"role": "The workers", "time": "3:00 p.m.", "context": "You were not working outside because thick fog was covering the road.", "q": "Were you working outside at three?", "a": "No, we weren’t. We weren’t working outside at three."}], "g2": [{"wrong": "The workers was fixing the entrance at six.", "answers": ["The workers were fixing the entrance at six."], "hint": "workers = they → were"}, {"wrong": "I were waiting for the supplier at that moment.", "answers": ["I was waiting for the supplier at that moment."], "hint": "I → was"}, {"wrong": "She was discuss the route with the guide.", "answers": ["She was discussing the route with the guide."], "hint": "was + verb-ing"}, {"wrong": "Were your friend checking the road?", "answers": ["Was your friend checking the road?"], "hint": "your friend = he / she → Was"}, {"wrong": "The machines wasn’t working at noon.", "answers": ["The machines weren’t working at noon."], "hint": "machines = they → weren’t"}, {"wrong": "What did you doing at seven?", "answers": ["What were you doing at seven?"], "hint": "Past Continuous question: What were you doing?"}, {"wrong": "They were not talked to the police.", "answers": ["They were not talking to the police.", "They weren’t talking to the police."], "hint": "were not + verb-ing"}, {"wrong": "My colleagues were fixxing the machine.", "answers": ["My colleagues were fixing the machine."], "hint": "fix → fixing (no extra x)"}], "g3": [{"q": "At 9:00, the guide ___ to the visitors.", "opts": ["was talking", "were talking", "was talk"], "a": "was talking", "ex": "The guide = she/he; was talking."}, {"q": "At 9:15, the workers ___ a broken machine.", "opts": ["was fixing", "were fixing", "were fix"], "a": "were fixing", "ex": "Workers = they; were fixing."}, {"q": "At that moment, I ___ for the driver.", "opts": ["were waiting", "was wait", "was waiting"], "a": "was waiting", "ex": "I was waiting."}, {"q": "___ you discussing the route at ten?", "opts": ["Was", "Were", "Did"], "a": "Were", "ex": "Were you discussing ...?"}, {"q": "Our supplier ___ parts that morning. (negative)", "opts": ["weren’t delivering", "wasn’t delivering", "wasn’t deliver"], "a": "wasn’t delivering", "ex": "Our supplier wasn’t delivering parts."}, {"q": "While Alex was reading the map, his friends ___ photos.", "opts": ["were taking", "was taking", "were take"], "a": "were taking", "ex": "His friends were taking photos."}, {"q": "What ___ the engineers doing at three?", "opts": ["was", "did", "were"], "a": "were", "ex": "What were the engineers doing?"}, {"q": "The foreigner ___ at the wrong entrance. (negative)", "opts": ["weren’t waiting", "wasn’t waiting", "wasn’t wait"], "a": "wasn’t waiting", "ex": "The foreigner wasn’t waiting at the wrong entrance."}], "paras": ["Last winter, Alex and his friend were spending a few days in Lisbon. On the morning before New Year’s Eve, they were walking through the old town. Thick fog was covering the streets, but the area was quiet and beautiful. At nine o’clock, their guide was waiting near the main entrance to a small museum. Some foreign visitors were looking at an ancient statue while the guide was checking the route on her phone.", "Suddenly, a delivery van stopped outside the museum. A supplier was bringing a spare part for a machine inside. Two workers were fixing the machine, and the museum manager asked the visitors to wait. The guide called a colleague to find out what was happening. Fortunately, the workers solved the problem quickly.", "At ten o’clock, the group was exploring the museum. The guide was telling them about the old building, and Alex was taking photos of the architecture. Outside, people were getting ready for New Year. There were decorations everywhere. At the end of the tour, Alex decided to come back to Lisbon one day."], "readingQs": [["Why did the visitors have to wait outside the museum?", "Because the workers were fixing a machine inside the museum."], ["What was Alex doing while the guide was talking about the building?", "He was taking photos of the architecture."]], "r2": [{"q": "On the morning before New Year’s Eve, Alex and his friend were walking through the ___.", "a": ["old town"], "ex": "Paragraph A: through the old town."}, {"q": "The weather was foggy: ___ was covering the streets.", "a": ["thick fog"], "ex": "Paragraph A: Thick fog was covering the streets."}, {"q": "At nine, the guide was standing near the main ___ to the museum.", "a": ["entrance"], "ex": "Paragraph A: the main entrance."}, {"q": "Some visitors were looking at an ancient ___.", "a": ["statue"], "ex": "Paragraph A: an ancient statue."}, {"q": "The supplier brought a ___ for the machine.", "a": ["spare part"], "ex": "Paragraph B: a spare part."}, {"q": "At ten, Alex was taking photos of the ___.", "a": ["architecture"], "ex": "Paragraph C: photos of the architecture."}]}</script><script>"use strict";
+const D = JSON.parse(document.getElementById('lesson-data').textContent);
+const $ = id=>document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const norm = s=>String(s).toLowerCase().replace(/[‘’`]/g,"'").replace(/[.!?,;:]/g,'').replace(/\s+/g,' ').trim();
+const scores={};
+function progress(k,total){const p=scores[k]||{};$(k+'score').textContent = `Correct on the first attempt: ${Object.values(p).filter(v=>v).length} of ${total} · ${Object.keys(p).length} answered`;}
+function register(k,i,ok){scores[k]??={};if(!(i in scores[k]))scores[k][i]=ok;progress(k,k==='v1'?D.v1.length: D[k].length);}
+function flip(btn,target){const el=$(target);const isHidden=el.classList.toggle('hidden');btn.setAttribute('aria-expanded',String(!isHidden));}
+function addReveal(parent,answer){const btn=document.createElement('button');btn.className='btn';btn.textContent='Show answer';const out=document.createElement('div');out.className='answerbox hidden';out.textContent=answer;btn.onclick=()=>{flip(btn,out.id);btn.textContent=out.classList.contains('hidden')?'Show answer':'Hide answer';};out.id='reveal'+(++window._revId);parent.append(btn,out);}
+window._revId=0;
+function setupTabs(){
+ const sections=[...document.querySelectorAll('main > section')];const nav=$('tabs');
+ sections.forEach((section,i)=>{let b=document.createElement('button');b.className='tab';b.textContent=section.dataset.title;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0?'true':'false');section.classList.toggle('active',i===0);b.onclick=()=>{stopTimer();stopSpeech();sections.forEach(s=>s.classList.remove('active'));section.classList.add('active');[...nav.children].forEach(t=>t.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');window.scrollTo({top:0,behavior:'instant'});};nav.append(b);
+ const subs=[...section.querySelectorAll('.sub')],parts=[...section.querySelectorAll('.part')]; if(subs.length){subs.forEach((sub,j)=>{sub.setAttribute('aria-selected',j===0?'true':'false');sub.onclick=()=>{parts.forEach((p,k)=>p.classList.toggle('active',j===k));subs.forEach((t,k)=>t.setAttribute('aria-selected',j===k?'true':'false'));};});parts.forEach((p,j)=>p.classList.toggle('active',j===0));}
+ });
+}
+function setupWarmup(){const box=$('warmup'); D.warmup.forEach((item,i)=>{const [tag,q,start,...opts]=item;const card=document.createElement('article');card.className='ny-card';card.innerHTML=`<h4>${esc(String(i+1).padStart(2,'0')+' · '+tag)}</h4><h3>${esc(q)}</h3><div class="chipset"></div><button class="btn">Answer starter</button><p class="ny-starter hidden">${esc(start)}</p>`;
+ const chips=card.querySelector('.chipset');opts.forEach(o=>{const b=document.createElement('button');b.className='chip';b.textContent=o;b.setAttribute('aria-pressed','false');b.onclick=()=>{chips.querySelectorAll('.chip').forEach(t=>t.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');};chips.append(b);});const btn=card.querySelector('.btn'),starter=card.querySelector('.ny-starter');btn.onclick=()=>{starter.classList.toggle('hidden');btn.textContent=starter.classList.contains('hidden')?'Answer starter':'Hide starter';};box.append(card);});}
+function renderParagraph(id,items){const el=$(id);items.forEach(([ru,en],i)=>{const span=document.createElement('span');span.className='rusentence';span.textContent=ru+' ';const toggle=document.createElement('button');toggle.className='btn';toggle.textContent='EN';toggle.setAttribute('aria-expanded','false');const out=document.createElement('span');out.className='en-inline hidden';out.textContent=en;toggle.onclick=()=>{out.classList.toggle('hidden');toggle.setAttribute('aria-expanded',out.classList.contains('hidden')?'false':'true');};el.append(span,toggle,out,document.createTextNode(' '));});}
+let voice=null;
+function chooseVoice(){if(!('speechSynthesis' in window))return;const voices=speechSynthesis.getVoices();voice=voices.find(v=>v.lang==='en-GB')||voices.find(v=>/^en/i.test(v.lang))||null;}
+function stopSpeech(){if('speechSynthesis' in window) speechSynthesis.cancel();}
+function speak(text){if(!('speechSynthesis' in window)){alert('Browser speech is unavailable here.');return;}stopSpeech();chooseVoice();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-GB';utterance.rate=.86;if(voice)utterance.voice=voice;speechSynthesis.speak(utterance);}
+function setupCards(){const el=$('cards');D.vocab.forEach(([word,pron,meaning,example,ru])=>{const item=document.createElement('article');item.className='card';item.innerHTML=`<div class="word-title"><span class="word-word">${esc(word)}</span></div><div class="tr">${esc(pron)}</div><p class="def">${esc(meaning)}</p><p class="ex2">${esc(example)}</p>`;
+ const listen=document.createElement('button');listen.className='btn';listen.textContent='▶ Listen';listen.onclick=()=>speak(word.replace(/^to /,''));const translate=document.createElement('button');translate.className='btn';translate.textContent='Tap for Russian';const tr=document.createElement('span');tr.className='ru hidden';tr.textContent=' '+ru;translate.onclick=()=>{tr.classList.toggle('hidden');translate.setAttribute('aria-expanded',String(!tr.classList.contains('hidden')));};item.append(listen,translate,tr);el.append(item);}); if('speechSynthesis' in window){chooseVoice();speechSynthesis.addEventListener?.('voiceschanged',chooseVoice);}}
+function makeChoice(parent,options,answer,onPick){const wrap=document.createElement('div');wrap.className='choice-list';options.forEach(opt=>{const b=document.createElement('button');b.className='choice';b.textContent=opt;b.onclick=()=>{wrap.querySelectorAll('button').forEach(btn=>{btn.disabled=true;btn.classList.toggle('okc',btn.textContent===answer);});if(opt!==answer)b.classList.add('badc');onPick(opt===answer);};wrap.append(b);});parent.append(wrap);}
+function setupV1(){const el=$('v1');D.v1.forEach((v,i)=>{const row=document.createElement('div');row.className='dl';row.innerHTML=`<p><b>${i+1}.</b> ${esc(v.q)}</p>`;const fb=document.createElement('div');fb.className='fb';makeChoice(row,v.options,v.a,(ok)=>{register('v1',i,ok);fb.textContent=(ok?'✓ Correct. ':'✗ Not quite. ')+v.why;fb.classList.add(ok?'okc':'badc');});row.append(fb);el.append(row);});}
+function setupTyped(key,arr,fields){const el=$(key);arr.forEach((v,i)=>{const row=document.createElement('div');row.className='dl';const q=document.createElement('p');q.innerHTML=`<b>${i+1}.</b> ${esc(v[fields.question])}`;const inp=document.createElement('input');inp.className='gap';inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('aria-label','Answer '+(i+1));inp.style.marginTop='7px';const check=document.createElement('button');check.className='btn solid';check.textContent='Check';const ans=document.createElement('button');ans.className='btn';ans.textContent='Show answer';const fb=document.createElement('div');fb.className='fb';const attempts=v[fields.answers];function checkIt(){if(!inp.value.trim()){fb.textContent='Please enter an answer.';return;}const ok=attempts.map(norm).includes(norm(inp.value));register(key,i,ok);inp.classList.remove('okc','badc');inp.classList.add(ok?'okc':'badc');fb.className='fb '+(ok?'okc':'badc');fb.textContent=ok?'✓ Correct!':(v[fields.hint]?'Try again. Hint: '+v[fields.hint]:'Try again.');}
+ check.onclick=checkIt;inp.addEventListener('keydown',e=>{if(e.key==='Enter')checkIt();});ans.onclick=()=>{register(key,i,false);inp.value=attempts[0];inp.classList.remove('badc');inp.classList.add('okc');fb.className='fb okc';fb.textContent='Answer: '+attempts[0];ans.disabled=true;};row.append(q,inp,check,ans,fb);el.append(row);});}
+function setupV2(){const d=D.v2.map(x=>({...x,question:x.ru,answers:x.a,hint:x.ex})); D.v2=d;setupTyped('v2',d,{question:'question',answers:'answers',hint:'hint'});}
+let activeAlibi=0;
+function drawAlibi(){const a=D.alibis[activeAlibi];const el=$('alibi');el.replaceChildren();const card=document.createElement('div');card.className='role-deck';card.innerHTML=`<div class="role-head"><h4>${esc(a.role)}</h4><span class="role-time">${esc(a.time)}</span></div><p class="role-quote">${esc(a.context)}</p><p class="hint">Ask a question beginning <b>What / Where / Was / Were…?</b> Then answer as this person.</p>`;const btn=document.createElement('button');btn.className='btn';btn.textContent='Model answer';const next=document.createElement('button');next.className='btn solid';next.textContent='Next person →';const counter=document.createElement('span');counter.className='hint';counter.textContent=` ${activeAlibi+1} of ${D.alibis.length}`;const reveal=document.createElement('div');reveal.className='role-reveal hidden';reveal.innerHTML=`<p><b>Question:</b> ${esc(a.q)}</p><p><b>Answer:</b> ${esc(a.a)}</p>`;btn.onclick=()=>{reveal.classList.remove('hidden');btn.disabled=true;};next.onclick=()=>{activeAlibi=(activeAlibi+1)%D.alibis.length;drawAlibi();};card.append(btn,next,counter,reveal);el.append(card);}
+function setupG2(){const data=D.g2.map(x=>({...x,question:x.wrong,answers:x.answers,hint:x.hint}));D.g2=data; setupTyped('g2',data,{question:'question',answers:'answers',hint:'hint'});}
+function setupG3(){const el=$('g3'); D.g3.forEach((v,i)=>{const row=document.createElement('div');row.className='dl';row.innerHTML=`<p><b>${i+1}.</b> ${esc(v.q)}</p>`;const fb=document.createElement('div');fb.className='fb';makeChoice(row,v.opts,v.a,ok=>{register('g3',i,ok);fb.textContent=(ok?'✓ Correct. ':'✗ Check the subject and verb form. ')+v.ex;fb.className='fb '+(ok?'okc':'badc');});row.append(fb);el.append(row);});}
+function setupReading(){const text=$('readingText');D.paras.forEach((para,i)=>{const p=document.createElement('p');const b=document.createElement('b');b.textContent=String.fromCharCode(65+i)+'. ';p.append(b,document.createTextNode(para));text.append(p);}); const r1=$('r1');D.readingQs.forEach(([q,a],i)=>{const div=document.createElement('div');div.className='dl';const p=document.createElement('p');p.innerHTML=`<b>${i+1}.</b> ${esc(q)}`;div.append(p);addReveal(div,a);r1.append(div);});D.r2=D.r2.map(x=>({...x,question:x.q,answers:x.a,hint:x.ex}));setupTyped('r2',D.r2,{question:'question',answers:'answers',hint:'hint'});}
+let timerId=null;
+function stopTimer(){if(timerId!==null){clearInterval(timerId);timerId=null;}}
+function setClock(n){$('timerDisplay').textContent=`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;}
+function runTimer(sec,label){stopTimer();let left=sec;setClock(left);$('timerPhase').textContent=label;timerId=setInterval(()=>{left=Math.max(0,left-1);setClock(left);if(left===0){stopTimer();$('timerPhase').textContent='Time is up!';}},1000);}
+function setupSpeaking(){$('prepTimer').onclick=()=>runTimer(60,'Preparation: make notes');$('talkTimer').onclick=()=>runTimer(120,'Speaking');$('stopTimer').onclick=()=>{stopTimer();$('timerPhase').textContent='Stopped';};}
+function setupOwn(){const el=$('ownSentences');[['Statements','+','Write four affirmative sentences.'],['Negatives','−','Write four negative sentences.'],['Questions','?','Write four questions.']].forEach(([name,sign,guide],group)=>{const panel=document.createElement('div');panel.className='own-group';const head=document.createElement('h3');head.textContent=(sign==='+'?'＋ ':sign==='−'?'− ':'? ')+name;const cap=document.createElement('span');cap.className='hint';cap.textContent=guide;panel.append(head,cap);for(let n=0;n<4;n++){const num=group*4+n+1;const row=document.createElement('div');row.className='own-row';const label=document.createElement('label');label.textContent='Sentence '+num;label.setAttribute('for','own'+num);const area=document.createElement('textarea');area.id='own'+num;area.className='sentencetext';area.rows=2;area.placeholder=group===0?'I was ... / They were ...':group===1?'I wasn’t ... / We weren’t ...':'Was he ...? / What were you ...?';row.append(label,area);panel.append(row);}el.append(panel);});$('copyOwn').onclick=async()=>{const text=['Alexey · 25 December 2026 · Your sentences — Past Continuous',...Array.from({length:12},(_,i)=>`${i+1}. ${$('own'+(i+1)).value.trim()}`)].join('\n');try{await navigator.clipboard.writeText(text);$('copyStatus').textContent='Copied!';}catch(err){const textarea=document.createElement('textarea');textarea.value=text;document.body.append(textarea);textarea.select();document.execCommand('copy');textarea.remove();$('copyStatus').textContent='Copied!';}};}
+setupTabs();setupWarmup();renderParagraph('homeworkTranslation',D.hw);setupCards();setupV1();setupV2();drawAlibi();setupG2();setupG3();setupReading();setupSpeaking();setupOwn();
+</script>
+</body></html>
